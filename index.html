@@ -126,6 +126,14 @@
 
   .hidden { display:none; }
 
+  .quick-row { display:flex; gap:10px; align-items:flex-start; margin-top:6px; }
+  .quick-row input { flex:1; }
+  .quick-note { margin-top:8px; }
+
+  details.adv { margin-top:20px; }
+  details.adv summary { cursor:pointer; color:var(--muted); font-size:.9em; padding:8px 0; user-select:none; }
+  details.adv summary:hover { color:var(--gold-soft); }
+
   .tabs { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
   .tab { padding:10px 22px; border-radius:12px; cursor:pointer; background:rgba(255,255,255,.06);
          font-size:.9em; font-weight:600; margin:0; box-shadow:none; color:var(--muted);
@@ -293,15 +301,37 @@
 
       <hr>
       <h2>Закинуть подарок в вишлист</h2>
-      <label>Ссылка на товар</label>
-      <input id="wLink" placeholder="вставь ссылку с WB или Ozon">
-      <label>Картинка (ссылка или файл с компа, по желанию)</label>
-      <input id="wImg" placeholder="https://.../photo.jpg">
-      <input type="file" id="wFile" accept="image/*" style="margin-top:10px;" onchange="pickFile(this)">
-      <label>Комментарий (необязательно)</label>
-      <input id="wNote" placeholder="размер, цвет, «не дарить носки»">
-      <button onclick="addWish()">Добавить</button>
-      <div id="wishMsg" class="msg"></div>
+
+      <label>Быстрое добавление: вставь ссылку и жми Enter</label>
+      <div class="quick-row">
+        <input id="quickLink" placeholder="https://www.wildberries.ru/catalog/..." onkeydown="quickEnter(event)">
+      </div>
+      <input id="quickNote" class="quick-note" placeholder="заметка (необязательно): размер, цвет...">
+      <p class="hint">Маркетплейс определится сам по ссылке. Хочешь больше подарков сразу — см. «Пакетное добавление» ниже.</p>
+      <button class="ghost" onclick="quickAdd()">Добавить по ссылке</button>
+      <div id="quickMsg" class="msg"></div>
+
+      <details class="adv">
+        <summary>Пакетное добавление: несколько ссылок сразу</summary>
+        <label>Вставь ссылки, каждую с новой строки</label>
+        <textarea id="bulkLinks" rows="5" placeholder="https://www.ozon.ru/product/111
+https://www.wildberries.ru/catalog/222
+https://..."></textarea>
+        <label>Общая заметка для всех (необязательно)</label>
+        <input id="bulkNote" placeholder="например: «всё в размере M»">
+        <button onclick="bulkAdd()">Добавить все ссылки</button>
+        <div id="bulkMsg" class="msg"></div>
+      </details>
+
+      <details class="adv">
+        <summary>Подробное добавление: с картинкой и файлом</summary>
+        <label>Картинка (ссылка или файл с компа, по желанию)</label>
+        <input id="wImg" placeholder="https://.../photo.jpg">
+        <input type="file" id="wFile" accept="image/*" style="margin-top:10px;" onchange="pickFile(this)">
+        <button onclick="advancedAdd()">Добавить с картинкой</button>
+        <div id="wishMsg" class="msg"></div>
+      </details>
+
       <div id="myWishes"></div>
     </div>
 
@@ -377,7 +407,6 @@ function loadLocal(){
 }
 function loadDB(){ return dbCache; }
 
-/* Запись: в локальную копию сразу, в Google-скрипт — очередью */
 let saveQueue = Promise.resolve();
 function saveDB(db){
   dbCache = db;
@@ -391,7 +420,6 @@ function saveDB(db){
   ).catch(() => {});
 }
 
-/* Слияние локальной и серверной копий — чтобы ничего не потерялось */
 function mergeDB(local, remote){
   const users = {};
   const names = new Set([
@@ -461,7 +489,7 @@ function refreshCurrentView(){
   }
 }
 
-/* ================= СЕССИЯ: вход сохраняется после обновления ================= */
+/* ================= СЕССИЯ ================= */
 function saveSession(isAdmin, name){
   localStorage.setItem(SESSION_KEY, JSON.stringify({ isAdmin, name: name || '' }));
 }
@@ -783,7 +811,68 @@ function saveProfile(){
   showMsg('profMsg','Сохранено и улетело в облако', true);
 }
 
-/* ================= ВИШЛИСТ ================= */
+/* ================= БЫСТРОЕ И ПАКЕТНОЕ ДОБАВЛЕНИЕ ================= */
+function detectMP(link){
+  const l = link.toLowerCase();
+  if (l.includes('wildberries') || l.includes('wb.ru') || l.includes('wwb')) return 'Wildberries';
+  if (l.includes('ozon')) return 'Ozon';
+  return null;
+}
+
+function pushWish(w){
+  currentUser.wishes.push(w);
+  const db = loadDB();
+  db.users[currentUser.name] = currentUser;
+  saveDB(db);
+  renderMyWishes();
+}
+
+/* Быстрая строка: Enter добавляет сразу */
+function quickEnter(e){
+  if (e.key === 'Enter'){ e.preventDefault(); quickAdd(); }
+}
+
+function quickAdd(){
+  const link = document.getElementById('quickLink').value.trim();
+  const note = document.getElementById('quickNote').value.trim();
+  if (!link) return showMsg('quickMsg','Вставь ссылку на товар', false);
+
+  pushWish({ link, img:'', note });
+
+  const mp = detectMP(link);
+  if (mp && mp !== document.getElementById('mp').value){
+    document.getElementById('mp').value = mp;
+    currentUser.mp = mp;
+    saveDB(loadDB());
+  }
+
+  document.getElementById('quickLink').value = '';
+  document.getElementById('quickNote').value = '';
+  document.getElementById('quickLink').focus();
+  showMsg('quickMsg', mp ? `Добавлено · маркетплейс: ${mp}` : 'Добавлено (маркетплейс по ссылке не определился — поправь в профиле)', true);
+}
+
+/* Пакет: несколько ссылок за один клик */
+function bulkAdd(){
+  const raw = document.getElementById('bulkLinks').value;
+  const note = document.getElementById('bulkNote').value.trim();
+  const links = raw.split('\n').map(s => s.trim()).filter(s => s.length > 5 && /^https?:\/\//i.test(s));
+
+  if (!links.length) return showMsg('bulkMsg','Не нашла ни одной ссылки. Проверь, что каждая начинается с http', false);
+
+  let detected = 0;
+  links.forEach(l => {
+    pushWish({ link:l, img:'', note });
+    if (detectMP(l)) detected++;
+  });
+
+  document.getElementById('bulkLinks').value = '';
+  document.getElementById('bulkNote').value = '';
+  showMsg('bulkMsg',`Добавлено подарков: ${links.length}` + (detected ? ` · маркетплейс определился у ${detected}` : ''), true);
+  showToast(`В вишлист прилетело подарков: ${links.length}`);
+}
+
+/* Подробное добавление с картинкой — осталось как было */
 let pickedImage = '';
 
 function pickFile(input){
@@ -794,24 +883,16 @@ function pickFile(input){
   reader.readAsDataURL(f);
 }
 
-function addWish(){
-  const link = document.getElementById('wLink').value.trim();
+function advancedAdd(){
   const img  = pickedImage || document.getElementById('wImg').value.trim();
-  const note = document.getElementById('wNote').value.trim();
-  if (!link && !img) return showMsg('wishMsg','Добавьте хотя бы ссылку или картинку', false);
+  if (!img) return showMsg('wishMsg','Добавьте картинку — ссылку или файл', false);
 
-  currentUser.wishes.push({ link, img, note });
-  const db = loadDB();
-  db.users[currentUser.name] = currentUser;
-  saveDB(db);
+  pushWish({ link:'', img, note:'' });
 
-  document.getElementById('wLink').value = '';
   document.getElementById('wImg').value = '';
-  document.getElementById('wNote').value = '';
   document.getElementById('wFile').value = '';
   pickedImage = '';
-  renderMyWishes();
-  showMsg('wishMsg','Подарок добавлен и уже виден админу', true);
+  showMsg('wishMsg','Подарок с картинкой добавлен', true);
 }
 
 function removeWish(i){
@@ -838,7 +919,7 @@ function renderMyWishes(){
   const box = document.getElementById('myWishes');
   box.innerHTML = currentUser.wishes.length
     ? currentUser.wishes.map((w,i) => wishHTML(w, true, i)).join('')
-    : '<p class="hint">Вишлист пока пуст. Добавьте первый подарок.</p>';
+    : '<p class="hint">Вишлист пока пуст. Вставь первую ссылку сверху — это дело десяти секунд.</p>';
 }
 
 function renderMyAssign(){
