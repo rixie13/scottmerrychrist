@@ -21,7 +21,6 @@
       linear-gradient(180deg,#070b18 0%, #0b1224 50%, #0f1a33 100%);
     background-attachment:fixed;
   }
-
   .star { position:fixed; background:#fff; border-radius:50%; z-index:0;
           animation: twinkle 3s infinite alternate; pointer-events:none; }
   @keyframes twinkle { from { opacity:.15; } to { opacity:.7; } }
@@ -238,11 +237,10 @@
     <div id="registerSecretRow">
       <label>Секретное слово (для восстановления пароля на всякий случай) — только для нового аккаунта</label>
       <input id="loginSecret" placeholder="Например: кличка кота. Не рассказывай никому!">
-      <p class="hint">Если забыли пароль — введёте это слово и зададите новый. Регистрировавшимся раньше — советую дописать слово через «Секретное слово» в кабинете.</p>
+      <p class="hint">Если забыли пароль — введёте это слово и зададите новый.</p>
     </div>
     <button onclick="loginOrRegister()">Я готов(а) расчехлять свой кэш</button>
     <div id="authMsg" class="msg"></div>
-    <p class="hint">Новичок? Придумай имя, пароль и секретное слово — аккаунт создастся сам. Олд? Входи как обычно (секретное поле игнорируй). После обновления страницы вход сохраняется — не придётся вводить заново.</p>
     <hr>
     <button class="ghost" onclick="openRecovery()">Забыли пароль? Восстановить</button>
   </div>
@@ -285,17 +283,15 @@
       <hr>
       <label>Ссылка на твой VK-профиль (чтобы Санта мог написать)</label>
       <input id="myVk" placeholder="https://vk.com/твой_логин">
-      <p class="hint">После жеребьёвки администратору будет удобно отправить тебе уведомление по этой ссылке.</p>
 
       <hr>
       <label>Секретное слово (для восстановления пароля)</label>
-      <input id="mySecret" type="password" placeholder="Задайте или обновите — пригодится, если пароль забудется">
-      <p class="hint">Сохраняется вместе с профилем. Уже заданное слово можно поменять.</p>
+      <input id="mySecret" type="password" placeholder="Задайте или обновите">
 
       <button onclick="saveProfile()">Сохранить</button>
       <div id="profMsg" class="msg"></div>
 
-      <hr style="border:none; border-top:1px solid rgba(255,255,255,.1); margin:20px 0;">
+      <hr>
       <h2>Закинуть подарок в вишлист</h2>
       <label>Ссылка на товар</label>
       <input id="wLink" placeholder="вставь ссылку с WB или Ozon">
@@ -311,7 +307,7 @@
 
     <div class="card">
       <h2>Твой тайный санта</h2>
-      <div id="myAssign" class="assign">Пока секрет: мать ещё не тасовала шапки. Жди жеребьёвку!</div>
+      <div id="myAssign" class="assign">Пока секрет: админ ещё не тасовал шапки. Жди жеребьёвку!</div>
     </div>
 
     <button class="red" onclick="logout()">Слинься (выйти)</button>
@@ -321,7 +317,7 @@
   <div id="adminPanel" class="hidden">
     <div class="card">
       <h2>Панель верховного босса</h2>
-      <p class="hint">Здесь видно ВСЁ: пароли, адреса, VK и вишлисты всех участников — с компа и с телефона. Данные приходят из общего облака и автообновляются каждые 30 секунд.</p>
+      <p class="hint">Здесь видно ВСЁ: пароли, адреса, VK и вишлисты всех участников — с любого устройства. Данные приходят из Google-скрипта и автообновляются каждые 30 секунд.</p>
       <button class="ghost admin-btn" onclick="refreshAdmin()">Обновить данные сейчас</button>
     </div>
 
@@ -335,27 +331,22 @@
       <div id="allWishes"></div>
       <hr>
       <button class="red" onclick="clearAllWishes()">Удалить все вишлисты</button>
-      <p class="hint">Стирает подарки у всех участников сразу. Аккаунты, пароли и жеребьёвка останутся. Действие необратимо — приложение попросит подтвердить.</p>
       <hr>
       <button class="red" onclick="clearAllUsers()">Удалить всех пользователей</button>
-      <p class="hint">Полный сброс: удаляет все аккаунты вместе с паролями, вишлистами и жеребьёвкой. Включайте только для начала нового раунда игры с чистого листа. Действие необратимо — приложение попросит подтвердить дважды.</p>
     </div>
 
     <div id="adminTab1" class="hidden card">
       <h2>Жеребьёвка</h2>
-      <p class="hint">Алгоритм честный: случайно и так, чтобы никто не дарил сам себе.</p>
       <div class="btn-row">
         <button onclick="runDraw()">Тасовать шапки!</button>
-        <button class="ghost" onclick="resetDraw()">Сбросить результаты жеребьёвки</button>
+        <button class="ghost" onclick="resetDraw()">Сбросить результаты</button>
       </div>
       <div id="drawMsg" class="msg"></div>
       <div id="drawResult"></div>
-      <p class="hint">Сброс удаляет все пары: у участников снова будет «жди жеребьёвку», а уведомления в VK очистятся. Вишлисты при этом не трогаются.</p>
     </div>
 
     <div class="card">
       <h2>Уведомления в VK</h2>
-      <p class="hint">После жеребьёвки здесь появится готовое сообщение для каждого участника: кому дарит и вишлист получателя. Нажмите «Копировать сообщение», затем «Открыть чат в VK» — и отправьте текст участнику.</p>
       <div id="notifyBlock"></div>
     </div>
 
@@ -368,46 +359,39 @@
 
 <script>
 /* =====================================================================
-   ХРАНИЛИЩЕ + ОБЛАКО.
-   Данные живут в общей корзине jsonbin.io, а при открытии сайта
-   и каждые 30 секунд оттуда подтягиваются. Если BIN_ID и BIN_KEY
-   пустые — приложение работает только с localStorage.
+   ХРАНИЛИЩЕ: ваш Google Apps Script (данные лежат в Google Таблице).
    ===================================================================== */
-const DB_KEY = 'secretSantaDB';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzkeezG_-Ndht5aoTqV7qvoMLEo6ZYHgXAWF3JQZZJlfPaOrYxCke2WcJiJe4DOgkEn/exec';
 
-/* ====== ВСТАВЬТЕ СВОИ ДАННЫЕ ОТ JSONBIN ====== */
-const BIN_ID  = '6b201c8b75de94618d5a77d3';   /* ID корзины */
-const BIN_KEY = '$2a$10$SAUapN92IcMrvbuAC/DGq.QaHvkejX48tygQEKpT6Z5DYWT2HqUn.';   /* X-Master-Key из личного кабинета jsonbin */
-const BIN_URL = (BIN_ID && BIN_KEY) ? ('https://api.jsonbin.io/v3/b/' + BIN_ID) : null;
+const DB_KEY = 'secretSantaDB';
+const SESSION_KEY = 'secretSantaSession';
+const ADMIN_LOGIN = 'admin';
+const ADMIN_PASSWORD = 'santa2026';
+
+let currentUser = null;
+let dbCache = loadLocal();
 
 function loadLocal(){
   try { return JSON.parse(localStorage.getItem(DB_KEY) || '{"users":{},"draw":{}}'); }
   catch(e){ return { users:{}, draw:{} }; }
 }
-
-let dbCache = loadLocal();
-
 function loadDB(){ return dbCache; }
 
+/* Запись: в локальную копию сразу, в Google-скрипт — очередью */
+let saveQueue = Promise.resolve();
 function saveDB(db){
   dbCache = db;
   localStorage.setItem(DB_KEY, JSON.stringify(db));
-  pushRemote(db);
-}
-
-let saveQueue = Promise.resolve();
-function pushRemote(db){
-  if (!BIN_URL) return;
   const snapshot = JSON.parse(JSON.stringify(db));
   saveQueue = saveQueue.then(() =>
-    fetch(BIN_URL, {
-      method:'PUT',
-      headers:{ 'Content-Type':'application/json', 'X-Master-Key': BIN_KEY },
-      body: JSON.stringify(snapshot)
+    fetch(API_URL, {
+      method: 'POST',
+      body: JSON.stringify({ action:'sync', data: snapshot })
     })
   ).catch(() => {});
 }
 
+/* Слияние локальной и серверной копий — чтобы ничего не потерялось */
 function mergeDB(local, remote){
   const users = {};
   const names = new Set([
@@ -440,14 +424,13 @@ function mergeDB(local, remote){
 }
 
 async function pullRemote(alertOnFail){
-  if (!BIN_URL) { setCloudPill('облако: не настроено (локальный режим)', true); return; }
   setCloudPill('облако: синхронизация...', false);
   try {
-    const res = await fetch(BIN_URL + '/latest', { headers:{ 'X-Master-Key': BIN_KEY } });
+    const res = await fetch(API_URL + '?t=' + Date.now());
     if (!res.ok) throw new Error('bad status');
     const data = await res.json();
-    if (data && data.record){
-      const merged = mergeDB(loadLocal(), data.record);
+    if (data && data.users){
+      const merged = mergeDB(loadLocal(), data);
       dbCache = merged;
       localStorage.setItem(DB_KEY, JSON.stringify(merged));
       refreshCurrentView();
@@ -455,7 +438,7 @@ async function pullRemote(alertOnFail){
     }
   } catch(e){
     setCloudPill('облако: недоступно, локальный режим', true);
-    if (alertOnFail) showToast('Не удалось достучаться до облака — работаю с локальной копией');
+    if (alertOnFail) showToast('Не удалось связаться с Google-скриптом — данные показаны из локальной копии');
   }
 }
 
@@ -472,32 +455,22 @@ function refreshCurrentView(){
     renderNotify(dbCache);
   } else {
     const fresh = dbCache.users[currentUser.name];
-    if (fresh){ currentUser = fresh; currentUser.name = Object.keys(dbCache.users).find(n => dbCache.users[n] === fresh) || currentUser.name; }
+    if (fresh) currentUser = fresh;
     renderMyWishes();
     renderMyAssign();
   }
 }
 
-/* =====================================================================
-   СЕССИЯ. После обновления страницы вход сохраняется:
-   приложение сразу открывает кабинет или админку, а данные
-   подтягиваются из облака. Сбрасывается только кнопкой «Выйти».
-   ===================================================================== */
-const SESSION_KEY = 'secretSantaSession';
-
+/* ================= СЕССИЯ: вход сохраняется после обновления ================= */
 function saveSession(isAdmin, name){
   localStorage.setItem(SESSION_KEY, JSON.stringify({ isAdmin, name: name || '' }));
 }
-
-function clearSession(){
-  localStorage.removeItem(SESSION_KEY);
-}
+function clearSession(){ localStorage.removeItem(SESSION_KEY); }
 
 function restoreSession(){
   let s = null;
   try { s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch(e){ s = null; }
   if (!s) return;
-
   if (s.isAdmin){
     currentUser = { __admin:true, name:'Администратор' };
     document.getElementById('authCard').classList.add('hidden');
@@ -508,7 +481,6 @@ function restoreSession(){
     showToast('С возвращением! Админка открыта');
     return;
   }
-
   const u = dbCache.users[s.name];
   if (u){
     currentUser = u;
@@ -525,19 +497,9 @@ function restoreSession(){
     renderMyAssign();
     showToast(`С возвращением, ${s.name}!`);
   } else {
-    /* аккаунт удалили из облака — сессию сбрасываем */
     clearSession();
   }
 }
-
-/* Автообновление: сразу после загрузки и каждые 30 секунд */
-pullRemote(true);
-restoreSession();
-setInterval(() => pullRemote(false), 30000);
-
-/* ====== ДАННЫЕ АДМИНА (смените при желании) ====== */
-const ADMIN_LOGIN    = 'admin';      // логин администратора
-const ADMIN_PASSWORD = 'santa2026';  // пароль администратора
 
 /* ================= ОБРАТНЫЙ ОТСЧЁТ ================= */
 function tick(){
@@ -563,7 +525,7 @@ for (let i = 0; i < 60; i++){
   document.body.appendChild(st);
 }
 
-/* ================= ГИРЛЯНДА (клик = музыка) ================= */
+/* ================= ГИРЛЯНДА ================= */
 (function makeGarland(){
   const colors = ['#f5c95c','#8fc4ff','#9df0c6','#ff9aa5','#c9a6ff','#7fe8dd'];
   const garland = document.getElementById('garland');
@@ -579,7 +541,6 @@ for (let i = 0; i < 60; i++){
     b.style.cssText = `left:${x - 7}px;top:${22 + sag}px;background:${colors[i % colors.length]};color:${colors[i % colors.length]};`;
     b.style.animationDelay = (i % 6) * 0.4 + 's';
     b.onclick = playRandom;
-    b.title = 'Кликни — песня включится сама';
     garland.appendChild(b);
   }
 })();
@@ -598,7 +559,7 @@ for (let i = 0; i < 45; i++){
   document.body.appendChild(s);
 }
 
-/* ============ ПЛЕЙЛИСТ (файлы лежат в корне рядом с HTML) ============ */
+/* ================= ПЛЕЕР ================= */
 const MUSIC = [
   { artist:'aespa',        title:'Jingle Bell Rock',          file:'aespa - Jingle Bell Rock.mp3' },
   { artist:'KISS OF LIFE', title:'Greedy',                    file:'KISS OF LIFE - Greedy.mp3' },
@@ -607,7 +568,6 @@ const MUSIC = [
   { artist:'Ariana Grande',title:'Santa Tell Me',             file:'Ariana Grande - Santa Tell Me.mp3' },
 ];
 
-/* ============ ПЛЕЕР: полная песня + автозапуск + непрерывный плейлист ============ */
 let musicOn = false, currentSong = -1, audioEl = null, failStreak = 0;
 
 function setBell(playing){
@@ -687,7 +647,6 @@ function showToast(text){
   toastTimer = setTimeout(() => el.classList.remove('show'), 4000);
 }
 
-/* ================= СООБЩЕНИЯ ================= */
 function showMsg(id, text, ok){
   const el = document.getElementById(id);
   el.className = 'msg ' + (ok ? 'ok' : 'err');
@@ -702,7 +661,6 @@ function loginOrRegister(){
 
   const db = loadDB();
 
-  /* --- вход администратора: логин + пароль --- */
   if (name === ADMIN_LOGIN && pass === ADMIN_PASSWORD){
     currentUser = { __admin:true, name:'Администратор' };
     saveSession(true, 'admin');
@@ -716,7 +674,6 @@ function loginOrRegister(){
     return;
   }
 
-  /* --- обычный вход / регистрация --- */
   if (db.users[name]){
     if (db.users[name].pass !== pass) return showMsg('authMsg','Пароль неверный (если забыли — ниже есть «Забыли пароль?»)', false);
   } else {
@@ -775,8 +732,7 @@ function recoveryStep1(){
   if (!name) return showMsg('recMsg1','Введите имя', false);
 
   const db = loadDB();
-  if (!db.users[name]) return showMsg('recMsg1','Такого имени нет. Проверьте написание — имена чувствительны к пробелам и регистру', false);
-
+  if (!db.users[name]) return showMsg('recMsg1','Такого имени нет. Проверьте написание', false);
   if (!db.users[name].secret){
     return showMsg('recMsg1','У этого аккаунта нет секретного слова. Попросите администратора сбросить пароль через панель', false);
   }
@@ -824,7 +780,7 @@ function saveProfile(){
   const db = loadDB();
   db.users[currentUser.name] = currentUser;
   saveDB(db);
-  showMsg('profMsg','Данные сохранены и улетели в облако', true);
+  showMsg('profMsg','Сохранено и улетело в облако', true);
 }
 
 /* ================= ВИШЛИСТ ================= */
@@ -855,7 +811,7 @@ function addWish(){
   document.getElementById('wFile').value = '';
   pickedImage = '';
   renderMyWishes();
-  showMsg('wishMsg','Подарок добавлен и улетел в облако', true);
+  showMsg('wishMsg','Подарок добавлен и уже виден админу', true);
 }
 
 function removeWish(i){
@@ -924,34 +880,25 @@ function clearAllWishes(){
   const db = loadDB();
   const names = Object.keys(db.users);
   if (!names.length) return alert('Пользователей пока нет — удалять нечего');
-  const total = names.reduce((sum, n) => sum + (db.users[n].wishes || []).length, 0);
-  if (!total) return alert('Все вишлисты и так пусты');
-
-  if (!confirm(`Удалить все подарки у ${names.length} участников (всего ${total} позиций)?\nОтменить это будет нельзя.`)) return;
-
+  if (!confirm(`Удалить все подарки у ${names.length} участников?\nОтменить будет нельзя.`)) return;
   names.forEach(n => db.users[n].wishes = []);
   saveDB(db);
   renderAdmin();
   renderNotify(db);
-  showToast(`Все вишлисты очищены (${total} позиций)`);
+  showToast('Все вишлисты очищены');
 }
 
 function clearAllUsers(){
   const db = loadDB();
-  const names = Object.keys(db.users);
-  if (!names.length) return alert('Пользователей и так нет');
-
-  if (!confirm(`Удалить всех пользователей (${names.length} чел.)?\n` +
-      `Вместе с ними сотрутся пароли, вишлисты и результаты жеребьёвки.\nОтменить это будет нельзя.`)) return;
-
+  if (!Object.keys(db.users).length) return alert('Пользователей и так нет');
+  if (!confirm('Удалить ВСЕХ пользователей с паролями, вишлистами и жеребьёвкой?\nОтменить будет нельзя.')) return;
   if (!confirm('Точно удаляем ВСЁ? Последний шанс передумать.')) return;
-
   db.users = {};
   db.draw = {};
   saveDB(db);
   renderAdmin();
   renderNotify(db);
-  showToast('Все пользователи и жеребьёвка удалены. Чистый лист');
+  showToast('Все пользователи и жеребьёвка удалены');
 }
 
 function renderAdmin(){
@@ -971,7 +918,7 @@ function renderAdmin(){
         h += `<button class="ghost admin-btn" onclick="resetUserPass('${name.replace(/'/g, "\\'")}')">сбросить пароль</button>`;
         return h;
       }).join('')
-    : '<p class="hint">Пользователей пока нет. Данные появятся здесь, как только участники зарегистрируются — с любого устройства.</p>';
+    : '<p class="hint">Пользователей пока нет. Как только кто-то зарегистрируется с телефона — он появится здесь сам.</p>';
 
   const res = document.getElementById('drawResult');
   const keys = Object.keys(db.draw);
@@ -981,7 +928,6 @@ function renderAdmin(){
 }
 
 /* ================= УВЕДОМЛЕНИЯ В VK ================= */
-
 function vkEsc(name){
   return String(name).replace(/[^a-zA-Zа-яА-Я0-9]/g, '_');
 }
@@ -1000,7 +946,7 @@ function renderNotify(db){
   const box = document.getElementById('notifyBlock');
   const keys = Object.keys(db.draw);
   if (!keys.length){
-    box.innerHTML = '<p class="hint">Уведомления появятся после жеребьёвки. Ссылки на VK участники указывают в своём кабинете.</p>';
+    box.innerHTML = '<p class="hint">Уведомления появятся после жеребьёвки.</p>';
     return;
   }
 
@@ -1018,7 +964,7 @@ function renderNotify(db){
         <button class="ghost admin-btn" style="margin-top:0" onclick="copyMsg(this,'ta_${id}')">Копировать сообщение</button>
         ${vk
           ? `<a class="ghost admin-btn" style="margin-top:0" href="${vkHref}" target="_blank">Открыть чат в VK</a>`
-          : '<span class="hint" style="margin-top:0;padding:4px 0;">нет VK-ссылки — участник не заполнил профиль</span>'}
+          : '<span class="hint" style="margin-top:0;padding:4px 0;">нет VK-ссылки</span>'}
       </div>
       <textarea id="ta_${id}" class="hidden-clipboard">${msg}</textarea>
     </div>`;
@@ -1054,26 +1000,28 @@ function runDraw(){
   for (let i = 0; i < names.length; i++) draw[shuffled[i]] = shuffled[(i + 1) % names.length];
   db.draw = draw;
   saveDB(db);
-  showMsg('drawMsg','Жеребьёвка проведена и сохранена в облако. Уведомления — в блоке «Уведомления в VK» ниже', true);
+  showMsg('drawMsg','Жеребьёвка проведена и сохранена в облако. Уведомления — в блоке ниже', true);
   renderAdmin();
   renderNotify(db);
 }
 
 function resetDraw(){
   const db = loadDB();
-  const keys = Object.keys(db.draw);
-  if (!keys.length) return showMsg('drawMsg','Жеребьёвка и так не проводилась', false);
-
-  if (!confirm(`Сбросить результаты жеребьёвки (${keys.length} пар)?\n` +
-      `Участники снова увидят «жди жеребьёвку», а уведомления в VK очистятся.\nВишлисты и аккаунты не пострадают. Отменить будет нельзя.`)) return;
-
+  if (!Object.keys(db.draw).length) return showMsg('drawMsg','Жеребьёвка и так не проводилась', false);
+  if (!confirm('Сбросить результаты жеребьёвки?')) return;
   db.draw = {};
   saveDB(db);
-  showMsg('drawMsg','Результаты жеребьёвки сброшены. Можно тасовать шапки заново', true);
+  showMsg('drawMsg','Результаты сброшены. Можно тасовать заново', true);
   renderAdmin();
   renderNotify(db);
   showToast('Результаты жеребьёвки сброшены');
 }
+
+/* ================= СТАРТ ================= */
+pullRemote(true);
+restoreSession();
+setInterval(() => pullRemote(false), 30000);
+window.addEventListener('focus', () => pullRemote(false));
 </script>
 </body>
 </html>
