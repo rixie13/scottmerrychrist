@@ -380,7 +380,7 @@ https://..."></textarea>
 /* =====================================================================
    ХРАНИЛИЩЕ: ваш Google Apps Script (данные лежат в Google Таблице).
    ===================================================================== */
-const API_URL = 'https://script.google.com/macros/s/AKfycbzkeezG_-Ndht5aoTqV7qvoMLEo6ZYHgXAWF3JQZZJlfPaOrYxCke2WcJiJe4DOgkEn/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxoir3X739_K1b_ZK8OeK1JsqbbYmNULk7GE-tQ3Ubf92uPdIadFPySj08p_unercjS/exec';
 
 const DB_KEY = 'secretSantaDB';
 const SESSION_KEY = 'secretSantaSession';
@@ -397,6 +397,7 @@ window.addEventListener('error', e => {
 
 /* Приводим пользователя к полной форме — чтобы ничего не падало на старых данных */
 function ensureUser(u){
+  if (!u || typeof u !== 'object') return { pass:'', secret:'', mp:'Wildberries', addr:'', vk:'', wishes:[] };
   u.pass   = u.pass   || '';
   u.secret = u.secret || '';
   u.mp     = u.mp     || 'Wildberries';
@@ -422,7 +423,10 @@ function saveDB(db){
       method: 'POST',
       body: JSON.stringify({ action:'sync', data: snapshot })
     })
-  ).catch(err => {
+  ).then(r => {
+    if (!r.ok) throw new Error('bad status ' + r.status);
+    setCloudPill('облако: синхронизировано', false);
+  }).catch(err => {
     console.error('Не удалось отправить данные в облако:', err);
     setCloudPill('облако: не удалось отправить изменения (данные сохранены локально)', true);
   });
@@ -827,7 +831,7 @@ function saveProfile(){
   }
 }
 
-/* ================= ВИШЛИСТ: ОДНА ФОРМА ДЛЯ ВСЕГО ================= */
+/* ================= ВИШЛИСТ ================= */
 function detectMP(link){
   const l = link.toLowerCase();
   if (l.includes('wildberries') || l.includes('wb.ru')) return 'Wildberries';
