@@ -157,7 +157,7 @@
 
   .admin-btn { margin-top:8px; padding:6px 14px; font-size:.78em; }
 
-  /* ============ КОНВЕРТ С ПИСЬМОМ ============ */
+  /* ============ КНОПКА ПИСЬМА ============ */
   .letter-btn {
     display:inline-flex; align-items:center; gap:10px;
     margin-top:16px; padding:14px 30px; border:none; border-radius:16px; cursor:pointer;
@@ -167,6 +167,7 @@
   }
   .letter-btn:hover { filter:brightness(1.08); transform:translateY(-3px) scale(1.02); }
 
+  /* ============ КОНВЕРТ И ПИСЬМО ============ */
   .letter-modal {
     position:fixed; inset:0; z-index:9999;
     background:rgba(3,6,14,.88); backdrop-filter:blur(10px);
@@ -176,13 +177,13 @@
   .letter-modal.show { opacity:1; visibility:visible; }
 
   .letter-container {
-    position:relative; width:100%; max-width:500px; height:min(620px, 92vh);
+    position:relative; width:100%; max-width:520px; height:min(680px, 94vh);
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     perspective:1200px;
   }
 
   .envelope-outer {
-    position:absolute; width:92%; height:70%;
+    position:absolute; width:92%; height:64%;
     display:flex; justify-content:center; align-items:center;
     cursor:pointer; transition:opacity .4s; z-index:10;
   }
@@ -211,8 +212,7 @@
   .envelope-body {
     position:absolute; bottom:0; left:0; width:100%; height:50%;
     display:flex; align-items:center; justify-content:center;
-    padding:20px; z-index:4;
-    transition:opacity .3s;
+    padding:20px; z-index:4; transition:opacity .3s;
   }
   .envelope-outer.open .envelope-flap { transform:rotateX(-180deg); z-index:2; }
   .envelope-outer.open .envelope-body { opacity:0; }
@@ -243,32 +243,59 @@
 
   .letter-content {
     position:absolute; top:0; left:0; width:100%; height:100%;
-    padding:34px 30px; overflow-y:auto;
+    padding:30px 26px; overflow-y:auto;
     background:linear-gradient(180deg,#fffdf5,#faf3df);
     color:#3d3524; text-align:center;
     border-radius:10px;
-    display:flex; flex-direction:column; justify-content:center; align-items:center;
     z-index:8; transform:scale(.9) translateY(24px); opacity:0;
     transition:all .55s ease .15s;
   }
   .letter-content.show { transform:scale(1) translateY(0); opacity:1; }
 
   .letter-content h1 {
-    color:#8a6d1f; margin-bottom:8px; font-size:1.7em; font-weight:800;
+    color:#8a6d1f; margin-bottom:8px; font-size:1.6em; font-weight:800;
     text-shadow:0 0 14px rgba(245,201,92,.45);
   }
-  .letter-content .lc-sub { color:#a29372; font-size:.9em; margin-bottom:18px; }
+  .letter-content .lc-sub { color:#a29372; font-size:.9em; margin-bottom:16px; }
   .letter-content p { line-height:1.65; margin-bottom:12px; }
   .letter-content b { color:#8a6d1f; }
+
   .gift-hint {
     background:rgba(245,201,92,.14); border:1.5px dashed #c9a94e;
     padding:16px 18px; border-radius:14px; margin:14px 0 6px; width:100%;
   }
+  .gift-hint .gh-label { font-size:.78em; letter-spacing:2px; text-transform:uppercase; color:#a29372; }
   .gift-hint .gh-name { font-size:1.35em; font-weight:800; color:#8a6d1f; display:block; margin-top:4px; }
-  .letter-footer { font-size:.8em; color:#a29372; margin-top:22px; letter-spacing:1px; }
+
+  /* Вишлист внутри письма */
+  .wish-list-box {
+    background:rgba(255,255,255,.55);
+    border:1px solid rgba(201,169,78,.4);
+    border-radius:14px; padding:16px; margin-top:16px; width:100%;
+    text-align:left;
+  }
+  .wish-list-box .wl-title {
+    font-weight:700; color:#8a6d1f; margin-bottom:10px; font-size:1em; text-align:center;
+  }
+  .wish-list-item {
+    display:flex; gap:12px; align-items:flex-start;
+    background:rgba(245,201,92,.09); border:1px solid rgba(201,169,78,.25);
+    border-radius:12px; padding:10px; margin-bottom:10px;
+  }
+  .wish-list-item img {
+    width:64px; height:64px; object-fit:cover; border-radius:10px; flex-shrink:0;
+    border:1px solid rgba(201,169,78,.5);
+  }
+  .wish-list-info { flex:1; min-width:0; }
+  .wish-list-info a { color:#7a6a3a; font-weight:700; word-break:break-all; text-decoration:none; }
+  .wish-list-info a:hover { text-decoration:underline; }
+  .wish-list-note { font-size:.82em; color:#6d6047; margin-top:4px; }
+  .wish-list-empty { text-align:center; color:#6d6047; font-size:.92em; }
+
+  .letter-footer { font-size:.8em; color:#a29372; margin-top:20px; letter-spacing:1px; text-align:center; }
 
   .close-letter-btn {
-    position:absolute; bottom:0; margin-top:0;
+    position:absolute; bottom:0;
     background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.3);
     color:#eef2fa; padding:10px 24px; border-radius:50px; cursor:pointer;
     font-size:.9em; backdrop-filter:blur(6px); transition:all .2s;
@@ -300,7 +327,7 @@
   .audio-panel audio { display:block; width:100%; }
 
   .song-toast {
-    position:fixed; bottom:24px; left:24px; z-index:300; max-width:calc(100vw - 48px);
+    position:fixed; bottom:24px; left:24px; z-index:10000; max-width:calc(100vw - 48px);
     background:rgba(7,11,24,.95); border:1px solid rgba(245,201,92,.5); border-radius:14px;
     padding:12px 18px; color:var(--gold-soft); font-size:.95em; font-weight:600;
     box-shadow:0 8px 26px rgba(0,0,0,.5);
@@ -329,8 +356,9 @@
     .audio-panel { width:calc(100vw - 32px); right:16px; }
     .music-btn { right:16px; bottom:18px; }
     .song-toast { left:16px; bottom:18px; }
-    .letter-content { padding:24px 18px; }
-    .letter-content h1 { font-size:1.35em; }
+    .letter-content { padding:22px 16px; }
+    .letter-content h1 { font-size:1.3em; }
+    .letter-container { height:min(640px, 96vh); }
   }
 </style>
 </head>
@@ -376,12 +404,17 @@
       <div class="lc-sub">Тайный Санта · сезон 2026 · Скоттерсон</div>
 
       <p>Привет, <b id="letterName">друг</b>!</p>
-      <p>Шапки затасованы, и жеребьёвка определила твою тайную миссию на этот Новый год. Храни её в секрете — никто не должен знать, кому ты даришь!</p>
+      <p>Шапки затасованы, и жеребьёвка определила твою тайную миссию. Храни её в секрете — никто не должен знать, кому ты даришь!</p>
 
       <div class="gift-hint" id="giftHint">
-        <span style="font-size:.8em;letter-spacing:2px;text-transform:uppercase;color:#a29372;">Твоя миссия</span>
+        <span class="gh-label">Твоя миссия</span>
         <span class="gh-name" id="assigneeName">…</span>
-        <span class="small" style="color:#a29372;display:block;margin-top:6px;">Загляни в вишлист подопечного в админке или спроси у босса 🎁</span>
+        <span class="small" style="color:#a29372;display:block;margin-top:6px;">ниже — вишлист этого человека 🎁</span>
+      </div>
+
+      <div class="wish-list-box" id="letterWishlistBox">
+        <div class="wl-title">🎁 Вишлист подопечного</div>
+        <div id="letterWishlistItems"></div>
       </div>
 
       <p style="font-size:.92em;">Пусть этот подарок попадёт в точку, а год будет полон чудес ✨</p>
@@ -497,7 +530,8 @@ https://..."></textarea>
     <div class="card" style="text-align:center;">
       <h2>Твой тайный санта</h2>
       <div class="assign" id="myAssign">Пока секрет: админ ещё не тасовал шапки. Жди жеребьёвку!</div>
-      <button class="letter-btn" onclick="openSantaLetter()">💌 Открыть письмо от Санты</button>
+      <button class="letter-btn hidden" id="getLetterBtn" onclick="openSantaLetter()">💌 Открыть письмо от Санты</button>
+      <p class="hint" id="letterHint">Письмо прилетит само, как только админ проведёт жеребьёвку.</p>
     </div>
 
     <button class="red" onclick="logout()">Слинься (выйти)</button>
@@ -531,7 +565,7 @@ https://..."></textarea>
         <button onclick="runDraw()">Тасовать шапки!</button>
         <button class="ghost" onclick="resetDraw()">Сбросить результаты</button>
       </div>
-      <p class="hint">После жеребьёвки у каждого участника в личном кабинете появится кнопка «Открыть письмо от Санты». Также можно открыть письмо любого участника прямо здесь — кнопка «письмо» в его карточке. Покажите конверт на экране, пусть вскрывает сам!</p>
+      <p class="hint">После жеребьёвки у каждого участника письмо прилетит автоматически (при следующей синхронизации — до 30 секунд, или просто обновите страницу). Кнопка «письмо» в карточке открывает конверт конкретного участника — удобно показать на экране, пусть вскрывает сам!</p>
       <div id="drawMsg" class="msg"></div>
       <div id="drawResult"></div>
     </div>
@@ -578,6 +612,13 @@ function loadLocal(){
   catch(e){ return { users:{}, draw:{} }; }
 }
 function loadDB(){ return dbCache; }
+
+function escapeHtml(str){
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
 
 let saveQueue = Promise.resolve();
 function saveDB(db){
@@ -645,6 +686,10 @@ async function pullRemote(alertOnFail){
       refreshCurrentView();
       setCloudPill('облако: синхронизировано', false);
 
+      /* письмо прилетает само: если у участника появилась пара,
+         а это письмо он ещё не открывал — вскрываем конверт */
+      checkAutoLetter();
+
       if (wasBroken) saveDB(dbCache);
     }
   } catch(e){
@@ -696,6 +741,7 @@ function restoreSession(){
     currentUser = ensureUser(JSON.parse(JSON.stringify(u)));
     currentUser.name = s.name;
     openUserPanel(s.name);
+    checkAutoLetter();
   } else {
     clearSession();
   }
@@ -1128,8 +1174,8 @@ function wishHTML(w, canDelete, idx){
   h += '<div>';
   if (w.link) h += `<a href="${w.link}" target="_blank">Ссылка на товар</a>`;
   else h += '<span class="small">ссылки нет — интрига</span>';
-  if (w.note) h += `<div class="small">Заметка: ${w.note}</div>`;
-  if (w.wish) h += `<div class="small" style="color:var(--gold-soft)">💝 Пожелание: ${w.wish}</div>`;
+  if (w.note) h += `<div class="small">Заметка: ${escapeHtml(w.note)}</div>`;
+  if (w.wish) h += `<div class="small" style="color:var(--gold-soft)">💝 Пожелание: ${escapeHtml(w.wish)}</div>`;
   if (canDelete) h += `<button class="red" style="margin-top:8px;padding:6px 14px;font-size:.75em" onclick="removeWish(${idx})">Удалить</button>`;
   h += '</div></div>';
   return h;
@@ -1146,13 +1192,20 @@ function renderMyWishes(){
 function renderMyAssign(){
   const db = loadDB();
   const box = document.getElementById('myAssign');
-  if (db.draw[currentUser.name])
-    box.innerHTML = `Жеребьёвка прошла! Открой письмо от Санты — там твоя миссия. Веди себя естественно 🤫`;
-  else
+  const btn = document.getElementById('getLetterBtn');
+  const hint = document.getElementById('letterHint');
+  if (db.draw[currentUser.name]){
+    box.innerHTML = `Жеребьёвка прошла! Открой письмо от Санты — там твоя миссия и вишлист. Веди себя естественно 🤫`;
+    btn.classList.remove('hidden');
+    hint.textContent = 'Письмо уже здесь — вскрывай!';
+  } else {
     box.innerHTML = 'Пока секрет: админ ещё не тасовал шапки. Жди жеребьёвку!';
+    btn.classList.add('hidden');
+    hint.textContent = 'Письмо прилетит само, как только админ проведёт жеребьёвку.';
+  }
 }
 
-/* ================= АДМИНКА: КАРТОЧКИ УЧАСТНИКОВ ================= */
+/* ================= АДМИНКА ================= */
 function adminTab(n, el){
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   el.classList.add('active');
@@ -1233,16 +1286,18 @@ function renderAdmin(){
     ? names.map(name => {
         const u = ensureUser(db.users[name]);
         const cover = u.wishes.find(w => w.img);
+        const pair = db.draw[name] || null;
 
         let h = '<div class="user-block">';
-        h += `<h3 class="user">👤 ${name} · <span class="adm-pass">пароль: ${u.pass || '—'}</span></h3>`;
+        h += `<h3 class="user">👤 ${escapeHtml(name)} · <span class="adm-pass">пароль: ${escapeHtml(u.pass || '—')}</span></h3>`;
         h += `<div class="user-info">
-                Маркетплейс: <b>${u.mp}</b><br>
-                Адрес (ПВЗ): <b>${u.addr ? u.addr : 'инкогнито'}</b>
-                ${u.addr ? `<button class="ghost admin-btn copy-addr" style="margin-top:0" onclick="copyText(this, '${u.addr.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')">скопировать адрес</button>` : ''}
+                Маркетплейс: <b>${escapeHtml(u.mp)}</b><br>
+                Адрес (ПВЗ): <b>${u.addr ? escapeHtml(u.addr) : 'инкогнито'}</b>
+                ${u.addr ? `<button class="ghost admin-btn copy-addr" style="margin-top:0" onclick="copyText(this, '${u.addr.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')">скопировать адрес</button>` : ''}<br>
+                Пара: <b>${pair ? escapeHtml(pair) : 'не назначена'}</b>
               </div>`;
 
-        if (cover && cover.img) h += `<img class="adm-cover" src="${cover.img}" alt="обложка вишлиста ${name}">`;
+        if (cover && cover.img) h += `<img class="adm-cover" src="${cover.img}" alt="обложка вишлиста ${escapeHtml(name)}">`;
 
         h += u.wishes.length
           ? u.wishes.map(w => wishHTML(w, false, -1)).join('')
@@ -1259,35 +1314,69 @@ function renderAdmin(){
   const res = document.getElementById('drawResult');
   const keys = Object.keys(db.draw);
   res.innerHTML = keys.length
-    ? keys.map(k => `<div class="pair-line"><b>${k}</b> дарит: <b>${db.draw[k]}</b></div>`).join('')
+    ? keys.map(k => `<div class="pair-line"><b>${escapeHtml(k)}</b> дарит: <b>${escapeHtml(db.draw[k])}</b></div>`).join('')
     : '<p class="hint">Жеребьёвка не проводилась.</p>';
 }
 
 /* ================= КОНВЕРТ С ПИСЬМОМ ================= */
+
+/* Заполняем конверт и письмо данными участника.
+   forName — имя участника (из админки), для обычного пользователя — он сам */
 function openSantaLetter(forName){
   const db = loadDB();
-  /* имя участника: переданное (из админки) или текущего пользователя */
   const name = forName || (currentUser && currentUser.name) || '';
+  if (!name || name === 'Администратор') return;
   const assignment = db.draw ? db.draw[name] : null;
 
-  document.getElementById('envelopeTo').textContent = name || '…';
-  document.getElementById('letterName').textContent = name || 'друг';
-  document.getElementById('assigneeName').textContent =
-    assignment ? assignment : 'Жеребьёвка ещё не проводилась';
+  if (!assignment){
+    showToast(forName
+      ? `У участника «${forName}» ещё нет пары — сначала проведите жеребьёвку`
+      : 'Жеребьёвка ещё не проводилась — жди админа');
+    return;
+  }
 
-  const hint = document.getElementById('giftHint');
-  if (!assignment) hint.style.borderColor = 'rgba(138,109,31,.4)';
+  fillLetter(name, assignment);
 
   const modal = document.getElementById('santaLetterModal');
   const env = document.getElementById('envelopeOuter');
   const content = document.getElementById('letterContent');
 
-  /* сбрасываем к закрытому конверту */
   env.classList.remove('open');
   env.style.display = 'flex';
   content.classList.remove('show');
 
   modal.classList.add('show');
+
+  /* помечаем, что письмо открыто — больше само не вылетит */
+  markLetterOpened(name, assignment);
+}
+
+function fillLetter(name, assignment){
+  document.getElementById('envelopeTo').textContent = assignment;
+  document.getElementById('letterName').textContent = name;
+  document.getElementById('assigneeName').textContent = assignment;
+
+  /* вишлист подопечного */
+  const db = loadDB();
+  const target = ensureUser(db.users[assignment]);
+  const wItems = document.getElementById('letterWishlistItems');
+
+  if (!target.wishes.length){
+    wItems.innerHTML = '<div class="wish-list-empty">Вишлист подопечного пока пуст — выбери подарок сам! 🎅</div>';
+  } else {
+    wItems.innerHTML = target.wishes.map((w, i) => {
+      return `<div class="wish-list-item">
+        ${w.img ? `<img src="${w.img}" alt="подарок">` : ''}
+        <div class="wish-list-info">
+          ${w.link
+            ? `<a href="${escapeHtml(w.link)}" target="_blank">Подарок ${i + 1} — открыть ссылку</a>`
+            : `<b>Подарок ${i + 1}</b> <span class="wish-list-note">(без ссылки — интрига)</span>`}
+          ${w.note ? `<div class="wish-list-note">📝 Заметка: ${escapeHtml(w.note)}</div>` : ''}
+          ${w.wish ? `<div class="wish-list-note" style="color:#a5641c;">💝 Пожелание: ${escapeHtml(w.wish)}</div>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+  }
 }
 
 function openEnvelope(){
@@ -1315,6 +1404,34 @@ document.getElementById('santaLetterModal').addEventListener('click', e => {
   if (e.target === e.currentTarget) closeSantaLetter();
 });
 
+/* === Автописьмо: вылетает один раз на каждую жеребьёвку === */
+function letterKey(name, assignment){
+  return 'letterSeen_' + name + '_' + assignment;
+}
+function markLetterOpened(name, assignment){
+  try { localStorage.setItem(letterKey(name, assignment), '1'); } catch(e){}
+}
+function checkAutoLetter(){
+  /* только для обычного пользователя, не админа */
+  if (!currentUser || currentUser.__admin) return;
+  const db = loadDB();
+  const assignment = db.draw ? db.draw[currentUser.name] : null;
+  if (!assignment) return;
+  if (localStorage.getItem(letterKey(currentUser.name, assignment))) return;
+
+  fillLetter(currentUser.name, assignment);
+
+  const modal = document.getElementById('santaLetterModal');
+  const env = document.getElementById('envelopeOuter');
+  const content = document.getElementById('letterContent');
+  env.classList.remove('open');
+  env.style.display = 'flex';
+  content.classList.remove('show');
+  modal.classList.add('show');
+  markLetterOpened(currentUser.name, assignment);
+  showToast('🎁 Прилетело письмо от Санты!');
+}
+
 /* ================= ЖЕРЕБЬЁВКА ================= */
 function runDraw(){
   const db = loadDB();
@@ -1330,7 +1447,7 @@ function runDraw(){
   for (let i = 0; i < names.length; i++) draw[shuffled[i]] = shuffled[(i + 1) % names.length];
   db.draw = draw;
   saveDB(db);
-  showMsg('drawMsg','Жеребьёвка проведена! Теперь у каждого участника в кабинете есть письмо от Санты с его миссией', true);
+  showMsg('drawMsg','Жеребьёвка проведена! У участников письмо прилетит само (в течение 30 секунд или при обновлении страницы)', true);
   renderAdmin();
 }
 
