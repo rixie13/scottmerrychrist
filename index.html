@@ -158,6 +158,7 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
     </div>
     <p class="n-end">Храни в секрете, кому ты даришь, и выбери подарок с душой ✨</p>
     <button class="letter-btn" style="margin-top:8px" id="noticeCopyBtn" onclick="copyNotice()">📋 Скопировать сообщение для ВК</button>
+    <div id="noticeVKBtn"></div>
     <p class="hint" style="color:#8a7a55">Текст скопируется — вставь его человеку в личку ВК, если уведомление не долетело.</p>
     <div class="letter-footer">❄️ ❄️ ❄️<br>С любовью, Тайный Санта</div>
   </div>
@@ -224,6 +225,8 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
       </select>
       <label>Адрес (ближайший ПВЗ)</label>
       <textarea id="addr" rows="2" placeholder="Город, улица, адрес ПВЗ"></textarea>
+      <label>Ссылка на твою страницу ВК (чтобы Санта мог написать)</label>
+      <input id="vkLink" placeholder="https://vk.com/твой_id или https://vk.com/имя">
       <hr>
       <label>Секретное слово (для восстановления пароля)</label>
       <input id="mySecret" type="password" placeholder="Задайте или обновите">
@@ -318,8 +321,9 @@ let dbCache = loadLocal();
 window.addEventListener('error', e => { if (e && e.message) showToast('Ошибка: ' + e.message); });
 
 function ensureUser(u){
-  if (!u || typeof u !== 'object') return { pass:'', secret:'', mp:'Wildberries', addr:'', wishes:[] };
-  u.pass = u.pass || ''; u.secret = u.secret || ''; u.mp = u.mp || 'Wildberries'; u.addr = u.addr || '';
+  if (!u || typeof u !== 'object') return { pass:'', secret:'', mp:'Wildberries', addr:'', vk:'', wishes:[] };
+  u.pass = u.pass || ''; u.secret = u.secret || ''; u.mp = u.mp || 'Wildberries';
+  u.addr = u.addr || ''; u.vk = u.vk || '';
   u.wishes = Array.isArray(u.wishes) ? u.wishes : [];
   return u;
 }
@@ -435,6 +439,7 @@ function openUserPanel(name){
   document.getElementById('userName').textContent = name;
   document.getElementById('mp').value = currentUser.mp;
   document.getElementById('addr').value = currentUser.addr;
+  document.getElementById('vkLink').value = currentUser.vk || '';
   document.getElementById('mySecret').value = currentUser.secret;
   renderMyWishes(); renderMyAssign();
   showToast('С возвращением, ' + name + '!');
@@ -647,6 +652,7 @@ function saveProfile(){
   try {
     currentUser.mp = document.getElementById('mp').value;
     currentUser.addr = document.getElementById('addr').value.trim();
+    currentUser.vk = document.getElementById('vkLink').value.trim();
     const sec = document.getElementById('mySecret').value.trim();
     if (sec) currentUser.secret = sec;
     const db = loadDB();
@@ -787,11 +793,18 @@ function renderMyAssign(){
   const db = loadDB();
   const box = document.getElementById('myAssign');
   const a = db.draw ? db.draw[currentUser.name] : null;
-  if (a)
-    box.innerHTML = 'Жеребьёвка прошла! Ты даришь подарок: <b>' + escapeHtml(a) + '</b>. Открой «Моя миссия» — там вишлист. Веди себя естественно 🤫';
-  else
+  if (a){
+    const target = ensureUser(db.users[a]);
+    const vkBtn = target.vk
+      ? '<a class="letter-btn" style="text-decoration:none;margin-top:12px;padding:10px 22px;font-size:.85em" href="' + escapeHtml(target.vk) + '" target="_blank">Написать в ВК подопечному</a>'
+      : '';
+    box.innerHTML = 'Жеребьёвка прошла! Ты даришь подарок: <b>' + escapeHtml(a) + '</b>. Открой «Моя миссия» — там вишлист. Веди себя естественно 🤫' +
+      (vkBtn ? '<br>' + vkBtn : '<div class="hint">Подопечный не оставил ссылку ВК — спроси у него в общем чате 😄</div>');
+  } else {
     box.innerHTML = 'Пока секрет: админ ещё не тасовал шапки. Жди жеребьёвку!';
+  }
 }
+
 
 /* ================= АДМИНКА ================= */
 function adminTab(n, el){
@@ -857,7 +870,8 @@ function renderAdmin(){
         const pair = db.draw[name] || null;
         let h = '<div class="user-block">';
         h += '<h3 class="user">👤 ' + escapeHtml(name) + ' · <span class="adm-pass">пароль: ' + escapeHtml(u.pass || '—') + '</span></h3>';
-        h += '<div class="user-info">Маркетплейс: <b>' + escapeHtml(u.mp) + '</b><br>Адрес (ПВЗ): <b>' + (u.addr ? escapeHtml(u.addr) : 'инкогнито') + '</b>' +
+                h += '<div class="user-info">Маркетплейс: <b>' + escapeHtml(u.mp) + '</b><br>Адрес (ПВЗ): <b>' + (u.addr ? escapeHtml(u.addr) : 'инкогнито') + '</b>' +
+             '<br>ВК: ' + (u.vk ? '<a href="' + escapeHtml(u.vk) + '" target="_blank" style="color:var(--accent)">' + escapeHtml(u.vk) + '</a>' : '<b>не указан</b>') +
              (u.addr ? '<button class="ghost admin-btn copy-addr" style="margin-top:0" onclick="copyText(this, \'' + escapeHtml(u.addr).replace(/'/g,"\\'") + '\')">скопировать адрес</button>' : '') +
              '<br>Пара: <b>' + (pair ? escapeHtml(pair) : 'не назначена') + '</b></div>';
         if (cover && cover.img) h += '<img class="adm-cover" src="' + cover.img + '" alt="обложка вишлиста">';
@@ -913,6 +927,11 @@ function showNotice(name){
       '</div></div>').join('');
   }
   document.getElementById('noticeCopyBtn').setAttribute('data-name', name || '');
+    const tgt = target; // target уже определён выше в showNotice
+  const nB = document.getElementById('noticeVKBtn');
+  nB.innerHTML = (tgt && tgt.vk)
+    ? '<a class="letter-btn" style="text-decoration:none;margin-top:6px;padding:10px 22px;font-size:.85em" href="' + escapeHtml(tgt.vk) + '" target="_blank">Написать подопечному в ВК</a>'
+    : '<p class="hint" style="color:#8a7a55">Подопечный не оставил ссылку ВК — спроси в общем чате.</p>';
   document.getElementById('santaLetterModal').classList.add('show');
 }
 
@@ -930,6 +949,8 @@ function buildNoticeText(name, assignment){
       t += '\n';
     });
   }
+  
+if (target.vk) t += '\nСтраница подопечного в ВК: ' + target.vk + '\n';
   t += '\nХрани в секрете, кому ты даришь! ✨';
   return t;
 }
