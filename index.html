@@ -4,165 +4,245 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HAPPY NEW YEAR SCOTTERSON</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-:root{--gold:#f5c95c;--gold-soft:#ffe9b8;--accent:#8fc4ff;--green:#9df0c6;--red:#ff9aa5;--text:#eef2fa;--muted:#9aa8c7}
-body{min-height:100vh;color:var(--text);overflow-x:hidden;padding-bottom:90px;background:radial-gradient(ellipse 900px 500px at 50% -10%,rgba(120,200,255,.10) 0%,transparent 60%),radial-gradient(ellipse 700px 400px at 10% 20%,rgba(245,201,92,.08) 0%,transparent 55%),radial-gradient(ellipse 800px 500px at 90% 80%,rgba(110,230,170,.07) 0%,transparent 55%),radial-gradient(ellipse 900px 600px at 30% 100%,rgba(120,90,255,.08) 0%,transparent 60%),linear-gradient(180deg,#070b18 0%,#0b1224 50%,#0f1a33 100%);background-attachment:fixed}
-.star{position:fixed;background:#fff;border-radius:50%;z-index:0;animation:twinkle 3s infinite alternate;pointer-events:none}
-@keyframes twinkle{from{opacity:.15}to{opacity:.7}}
-.top-garland{position:absolute;top:0;left:0;right:0;height:84px;overflow:hidden;z-index:99}
-.bulb{position:absolute;width:15px;height:15px;border-radius:50%;filter:drop-shadow(0 0 8px currentColor);animation:pulse 2.6s infinite alternate;cursor:pointer;pointer-events:auto;transition:transform .18s}
-.bulb::before{content:'';position:absolute;top:-6px;left:50%;width:2px;height:8px;background:#2b3552;transform:translateX(-50%)}
-.bulb:hover{transform:scale(1.5)}
-.bulb.playing{animation:pulse .6s infinite alternate}
-@keyframes pulse{0%{opacity:.45}100%{opacity:1}}
-.snow{position:fixed;top:-30px;z-index:0;color:#fff;opacity:.3;animation:fall linear infinite;pointer-events:none;user-select:none;filter:blur(.3px)}
-@keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
-.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:24px}
-h1{text-align:center;font-size:clamp(2.2em,6vw,3.4em);margin:28px 0 6px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(90deg,#ffe9b8,#f5c95c,#fff6dd,#f5c95c,#ffe9b8);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldShine 7s ease-in-out infinite}
-@keyframes goldShine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
-h1 small{display:block;font-size:.32em;font-weight:600;letter-spacing:3px;color:#5a6588;background:none;-webkit-text-fill-color:#5a6588;text-transform:uppercase;margin-top:6px}
-.sub{text-align:center;margin-bottom:16px;color:var(--muted);font-size:1.02em}
-.top-line{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:28px}
-.countdown{font-size:.95em;font-weight:600;color:var(--gold-soft);background:rgba(245,201,92,.08);border:1px solid rgba(245,201,92,.35);padding:9px 24px;border-radius:30px}
-.music-pill{font-size:.85em;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);padding:9px 18px;border-radius:30px}
-.music-pill b{color:var(--green)}
-.cloud-pill{font-size:.85em;color:var(--accent);background:rgba(143,196,255,.08);border:1px solid rgba(143,196,255,.3);padding:9px 18px;border-radius:30px}
-.cloud-pill.err{color:var(--red);border-color:rgba(255,110,130,.45)}
-.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px;margin-bottom:20px;box-shadow:0 12px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(12px);position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
-.card::before{content:'';position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(245,201,92,.55),transparent)}
-.card:hover{transform:translateY(-2px);border-color:rgba(245,201,92,.28)}
-h2{margin:0 0 16px;font-size:1.25em;font-weight:700;color:var(--gold-soft)}
-h3.user{margin:0 0 8px;color:var(--gold-soft);font-size:1.15em;line-height:1.5}
-h3.user .adm-pass{color:var(--green);font-size:.85em}
-label{display:block;margin:14px 0 6px;font-size:.9em;color:var(--muted);font-weight:600}
-input,select,textarea{width:100%;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:rgba(5,9,20,.45);color:var(--text);font-size:1em;outline:none;transition:all .2s}
-input::placeholder,textarea::placeholder{color:#4d5876}
-input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,201,92,.12)}
-select option{color:#000}
-.pass-wrap{position:relative}
-.pass-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;margin:0;padding:4px;cursor:pointer;line-height:0;z-index:2}
-input[type="password"]{padding-right:46px}
-button{margin-top:16px;padding:12px 28px;border:none;border-radius:14px;cursor:pointer;font-size:.95em;font-weight:700;color:#1a1206;background:linear-gradient(180deg,#ffe9a8,#f0bd4e);transition:all .2s;box-shadow:0 5px 18px rgba(240,189,78,.25)}
-button:hover{filter:brightness(1.07);transform:translateY(-2px)}
-button.ghost{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.22);color:var(--text);box-shadow:none}
-button.ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
-button.red{background:rgba(255,110,130,.13);border:1px solid rgba(255,110,130,.45);color:var(--red);box-shadow:none}
-button.red:hover{background:rgba(255,110,130,.25)}
-.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
-.btn-row>*{margin-top:16px}
-.hint{font-size:.85em;color:var(--muted);margin-top:8px;line-height:1.55}
-hr{border:none;border-top:1px solid rgba(255,255,255,.09);margin:22px 0}
-.msg{margin-top:12px;padding:12px 16px;border-radius:12px;display:none;font-size:.95em}
-.msg.ok{display:block;background:rgba(110,230,170,.1);border:1px solid rgba(110,230,170,.35);color:var(--green)}
-.msg.err{display:block;background:rgba(255,110,130,.1);border:1px solid rgba(255,110,130,.35);color:var(--red)}
-.wish-item{background:rgba(5,9,20,.4);border-radius:16px;padding:14px;margin-top:14px;display:flex;gap:14px;align-items:flex-start;border:1px solid rgba(255,255,255,.08);transition:border-color .2s}
-.wish-item:hover{border-color:rgba(245,201,92,.3)}
-.wish-item img{width:92px;height:92px;object-fit:cover;border-radius:12px;flex-shrink:0;border:1px solid rgba(245,201,92,.35)}
-.wish-item a{color:var(--accent);word-break:break-all;text-decoration:none;font-weight:600}
-.wish-item a:hover{text-decoration:underline}
-.small{font-size:.85em;color:var(--muted);margin-top:5px}
-.user-block{background:rgba(5,9,20,.25);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px;margin-top:16px}
-.user-info{font-size:.9em;color:var(--muted);line-height:1.7;margin-top:6px}
-.user-info b{color:var(--text)}
-.user-info .copy-addr{margin:4px 0 0 8px;padding:2px 10px;font-size:.78em;cursor:pointer}
-.adm-cover{width:100%;max-height:260px;object-fit:cover;border-radius:14px;border:1px solid rgba(245,201,92,.4);margin-top:12px;display:block}
-.assign{background:linear-gradient(120deg,rgba(245,201,92,.1),rgba(255,140,150,.06));border:1px dashed rgba(245,201,92,.5);border-radius:16px;padding:18px;margin-top:10px;font-size:1.12em}
-.assign b{color:var(--gold)}
-.hidden{display:none}
-details.adv{margin-top:20px}
-details.adv summary{cursor:pointer;color:var(--muted);font-size:.9em;padding:8px 0;user-select:none}
-details.adv summary:hover{color:var(--gold-soft)}
-.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
-.tab{padding:10px 22px;border-radius:12px;cursor:pointer;background:rgba(255,255,255,.06);font-size:.9em;font-weight:600;margin:0;box-shadow:none;color:var(--muted);border:1px solid transparent;transition:all .2s}
-.tab.active{background:rgba(245,201,92,.14);color:var(--gold-soft);border-color:rgba(245,201,92,.4)}
-.pair-line{padding:10px;border-bottom:1px solid rgba(255,255,255,.07);font-size:1.05em}
-.pair-line b{color:var(--gold)}
-.admin-btn{margin-top:8px;padding:6px 14px;font-size:.78em}
-.letter-btn{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:14px 30px;border:none;border-radius:16px;cursor:pointer;font-size:1em;font-weight:700;color:#1a1206;background:linear-gradient(180deg,#ffe9a8,#f0bd4e);box-shadow:0 6px 22px rgba(240,189,78,.35);transition:all .25s}
-.letter-btn:hover{filter:brightness(1.08);transform:translateY(-3px) scale(1.02)}
-/* ===== УВЕДОМЛЕНИЕ ПОСЛЕ ЖЕРЕБЬЁВКИ (вместо письма) ===== */
-.letter-modal{position:fixed;inset:0;z-index:9999;background:rgba(3,6,14,.88);backdrop-filter:blur(10px);display:flex;justify-content:center;align-items:center;padding:16px;opacity:0;visibility:hidden;transition:all .3s ease}
-.letter-modal.show{opacity:1;visibility:visible}
-.notice-card{position:relative;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#fffdf5,#faf3df);color:#3d3524;text-align:center;border-radius:18px;padding:30px 24px 24px;box-shadow:0 18px 60px rgba(0,0,0,.6);animation:cardIn .35s ease}
-@keyframes cardIn{from{transform:translateY(26px) scale(.95);opacity:0}}
-.n-icon{font-size:2.6em}
-.n-title{color:#8a6d1f;font-size:1.5em;font-weight:800;margin:6px 0 4px;background:none;-webkit-text-fill-color:#8a6d1f;animation:none}
-.lc-sub{color:#a29372;font-size:.9em;margin-bottom:14px}
-.notice-card p{line-height:1.65;margin-bottom:10px}
-.notice-card b{color:#8a6d1f}
-.gift-hint{background:rgba(245,201,92,.14);border:1.5px dashed #c9a94e;padding:14px 18px;border-radius:14px;margin:12px 0}
-.gift-hint .gh-label{font-size:.78em;letter-spacing:2px;text-transform:uppercase;color:#a29372}
-.gift-hint .gh-name{font-size:1.35em;font-weight:800;color:#8a6d1f;display:block;margin-top:4px}
-.wish-list-box{background:rgba(255,255,255,.55);border:1px solid rgba(201,169,78,.4);border-radius:14px;padding:16px;margin-top:14px;width:100%;text-align:left}
-.wish-list-box .wl-title{font-weight:700;color:#8a6d1f;margin-bottom:10px;font-size:1em;text-align:center}
-.wish-list-item{display:flex;gap:12px;align-items:flex-start;background:rgba(245,201,92,.09);border:1px solid rgba(201,169,78,.25);border-radius:12px;padding:10px;margin-bottom:10px}
-.wish-list-item img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex-shrink:0;border:1px solid rgba(201,169,78,.5)}
-.wish-list-info{flex:1;min-width:0}
-.wish-list-info a{color:#7a6a3a;font-weight:700;word-break:break-all;text-decoration:none}
-.wish-list-info a:hover{text-decoration:underline}
-.wish-list-note{font-size:.82em;color:#6d6047;margin-top:4px}
-.wish-list-empty{text-align:center;color:#6d6047;font-size:.92em}
-.n-end{font-size:.92em}
-.letter-footer{font-size:.8em;color:#a29372;margin-top:16px;letter-spacing:1px;text-align:center}
-.close-letter-btn{position:absolute;top:10px;right:10px;margin:0;background:rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.2);color:#5a4d2e;padding:6px 12px;border-radius:50px;cursor:pointer;font-size:.8em;box-shadow:none}
-.close-letter-btn:hover{background:rgba(0,0,0,.16)}
-.music-btn{position:fixed;bottom:24px;right:24px;z-index:300;width:56px;height:56px;border-radius:50%;border:1px solid rgba(245,201,92,.6);background:rgba(7,11,24,.92);color:var(--gold);font-size:1.3em;margin:0;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:transform .2s}
-.music-btn:hover{transform:scale(1.1)}
-.music-btn.playing{animation:musicPulse 1.4s infinite alternate}
-@keyframes musicPulse{from{box-shadow:0 6px 20px rgba(0,0,0,.45)}to{box-shadow:0 0 26px rgba(245,201,92,.6)}}
-.audio-panel{position:fixed;bottom:96px;right:24px;z-index:290;width:340px;max-width:calc(100vw - 32px);background:rgba(7,11,24,.96);border:1px solid rgba(245,201,92,.5);border-radius:18px;overflow:hidden;box-shadow:0 10px 36px rgba(0,0,0,.55)}
-.audio-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;color:var(--gold-soft);font-size:.92em;font-weight:700}
-.audio-close{margin:0;padding:2px 11px;font-size:1em;border-radius:8px;cursor:pointer;background:rgba(255,110,130,.2);color:var(--red);border:1px solid rgba(255,110,130,.4);box-shadow:none}
-.audio-panel audio{display:block;width:100%}
-.song-toast{position:fixed;bottom:24px;left:24px;z-index:300;max-width:calc(100vw - 48px);background:rgba(7,11,24,.95);border:1px solid rgba(245,201,92,.5);border-radius:14px;padding:12px 18px;color:var(--gold-soft);font-size:.95em;font-weight:600;box-shadow:0 8px 26px rgba(0,0,0,.5);opacity:0;transform:translateY(12px);transition:all .4s;pointer-events:none}
-.song-toast.show{opacity:1;transform:translateY(0)}
-.equalizer{display:none;position:fixed;bottom:88px;right:30px;z-index:300;gap:4px;align-items:flex-end;height:26px}
-.equalizer.on{display:flex}
-.equalizer i{width:4px;border-radius:3px;background:var(--gold);animation:eq .8s infinite alternate ease-in-out}
-.equalizer i:nth-child(2){animation-delay:.15s}
-.equalizer i:nth-child(3){animation-delay:.3s}
-.equalizer i:nth-child(4){animation-delay:.45s}
-@keyframes eq{from{height:6px;opacity:.5}to{height:24px;opacity:1}}
-footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color:#3d4a6e;user-select:none;text-transform:uppercase}
-.credits{text-align:center;color:#4a5578;font-size:.8em;margin-top:12px}
-@media (max-width:640px){.card{padding:18px;border-radius:18px}.wrap{padding:16px}.wish-item img{width:64px;height:64px}.audio-panel{width:calc(100vw - 32px);right:16px}.music-btn{right:16px;bottom:18px}.song-toast{left:16px;bottom:18px}.notice-card{padding:24px 16px 18px}.n-title{font-size:1.3em}}
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif; }
+  :root {
+    --gold:#f5c95c; --gold-soft:#ffe9b8; --accent:#8fc4ff;
+    --green:#9df0c6; --red:#ff9aa5; --text:#eef2fa; --muted:#9aa8c7;
+  }
+  body {
+    min-height:100vh; color:var(--text); overflow-x:hidden; padding-bottom:90px;
+    background:
+      radial-gradient(ellipse 900px 500px at 50% -10%, rgba(120,200,255,.10) 0%, transparent 60%),
+      radial-gradient(ellipse 700px 400px at 10% 20%, rgba(245,201,92,.08) 0%, transparent 55%),
+      radial-gradient(ellipse 800px 500px at 90% 80%, rgba(110,230,170,.07) 0%, transparent 55%),
+      radial-gradient(ellipse 900px 600px at 30% 100%, rgba(120,90,255,.08) 0%, transparent 60%),
+      linear-gradient(180deg,#070b18 0%, #0b1224 50%, #0f1a33 100%);
+    background-attachment:fixed;
+  }
+  .star { position:fixed; background:#fff; border-radius:50%; z-index:0;
+          animation: twinkle 3s infinite alternate; pointer-events:none; }
+  @keyframes twinkle { from { opacity:.15; } to { opacity:.7; } }
+
+  .top-garland { position:absolute; top:0; left:0; right:0; height:84px; overflow:hidden; z-index:99; }
+  .bulb { position:absolute; width:15px; height:15px; border-radius:50%;
+          filter:drop-shadow(0 0 8px currentColor); animation:pulse 2.6s infinite alternate;
+          cursor:pointer; pointer-events:auto; transition:transform .18s; }
+  .bulb::before { content:''; position:absolute; top:-6px; left:50%; width:2px; height:8px;
+                  background:#2b3552; transform:translateX(-50%); }
+  .bulb:hover { transform:scale(1.5); }
+  .bulb.playing { animation:pulse .6s infinite alternate; }
+  @keyframes pulse { 0% { opacity:.45; } 100% { opacity:1; } }
+
+  .snow { position:fixed; top:-30px; z-index:0; color:#fff; opacity:.3;
+          animation: fall linear infinite; pointer-events:none; user-select:none; filter:blur(.3px); }
+  @keyframes fall { to { transform: translateY(112vh) rotate(360deg); } }
+
+  .wrap { position:relative; z-index:1; max-width:900px; margin:0 auto; padding:24px; }
+
+  h1 { text-align:center; font-size:clamp(2.2em,6vw,3.4em); margin:28px 0 6px;
+       font-weight:800; letter-spacing:-.5px;
+       background:linear-gradient(90deg,#ffe9b8,#f5c95c,#fff6dd,#f5c95c,#ffe9b8);
+       background-size:250% 100%;
+       -webkit-background-clip:text; background-clip:text; color:transparent;
+       animation: goldShine 7s ease-in-out infinite; }
+  @keyframes goldShine { 0%,100% { background-position:0% 0; } 50% { background-position:100% 0; } }
+  h1 small { display:block; font-size:.32em; font-weight:600; letter-spacing:3px; color:#5a6588;
+             background:none; -webkit-text-fill-color:#5a6588; text-transform:uppercase; margin-top:6px; }
+  .sub { text-align:center; margin-bottom:16px; color:var(--muted); font-size:1.02em; }
+
+  .top-line { display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:28px; }
+  .countdown { font-size:.95em; font-weight:600; color:var(--gold-soft);
+               background:rgba(245,201,92,.08); border:1px solid rgba(245,201,92,.35);
+               padding:9px 24px; border-radius:30px; }
+  .music-pill { font-size:.85em; color:var(--muted); background:rgba(255,255,255,.05);
+                border:1px solid rgba(255,255,255,.14); padding:9px 18px; border-radius:30px; }
+  .music-pill b { color:var(--green); }
+  .cloud-pill { font-size:.85em; color:var(--accent); background:rgba(143,196,255,.08);
+                border:1px solid rgba(143,196,255,.3); padding:9px 18px; border-radius:30px; }
+  .cloud-pill.err { color:var(--red); border-color:rgba(255,110,130,.45); }
+
+  .card {
+    background:linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:22px; padding:28px; margin-bottom:20px;
+    box-shadow:0 12px 44px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter:blur(12px); position:relative; overflow:hidden;
+    transition:transform .25s, border-color .25s;
+  }
+  .card::before { content:''; position:absolute; top:0; left:15%; right:15%; height:1px;
+                  background:linear-gradient(90deg, transparent, rgba(245,201,92,.55), transparent); }
+  .card:hover { transform:translateY(-2px); border-color:rgba(245,201,92,.28); }
+
+  h2 { margin:0 0 16px; font-size:1.25em; font-weight:700; color:var(--gold-soft); }
+  h3.user { margin:0 0 8px; color:var(--gold-soft); font-size:1.15em; line-height:1.5; }
+  h3.user .adm-pass { color:var(--green); font-size:.85em; }
+
+  label { display:block; margin:14px 0 6px; font-size:.9em; color:var(--muted); font-weight:600; }
+  input, select, textarea {
+    width:100%; padding:12px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.15);
+    background:rgba(5,9,20,.45); color:var(--text); font-size:1em; outline:none; transition:all .2s;
+  }
+  input::placeholder, textarea::placeholder { color:#4d5876; }
+  input:focus, select:focus, textarea:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(245,201,92,.12); }
+  select option { color:#000; }
+
+  /* Глазик для паролей: SVG-иконка, видна всегда */
+  .pass-wrap { position:relative; }
+  .pass-toggle {
+    position:absolute; right:8px; top:50%; transform:translateY(-50%);
+    background:none; border:none; margin:0; padding:4px;
+    cursor:pointer; line-height:0; z-index:2;
+  }
+  input[type="password"] { padding-right:46px; }
+
+  button {
+    margin-top:16px; padding:12px 28px; border:none; border-radius:14px; cursor:pointer;
+    font-size:.95em; font-weight:700; color:#1a1206;
+    background:linear-gradient(180deg,#ffe9a8,#f0bd4e); transition:all .2s;
+    box-shadow:0 5px 18px rgba(240,189,78,.25);
+  }
+  button:hover { filter:brightness(1.07); transform:translateY(-2px); }
+  button.ghost { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.22); color:var(--text); box-shadow:none; }
+  button.ghost:hover { border-color:var(--gold); color:var(--gold-soft); }
+  button.red { background:rgba(255,110,130,.13); border:1px solid rgba(255,110,130,.45); color:var(--red); box-shadow:none; }
+  button.red:hover { background:rgba(255,110,130,.25); }
+  .btn-row { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-start; }
+  .btn-row > * { margin-top:16px; }
+
+  .hint { font-size:.85em; color:var(--muted); margin-top:8px; line-height:1.55; }
+  hr { border:none; border-top:1px solid rgba(255,255,255,.09); margin:22px 0; }
+
+  .msg { margin-top:12px; padding:12px 16px; border-radius:12px; display:none; font-size:.95em; }
+  .msg.ok  { display:block; background:rgba(110,230,170,.1); border:1px solid rgba(110,230,170,.35); color:var(--green); }
+  .msg.err { display:block; background:rgba(255,110,130,.1); border:1px solid rgba(255,110,130,.35); color:var(--red); }
+
+  .notice {
+    background:rgba(245,201,92,.12); border:1px solid rgba(245,201,92,.4);
+    border-radius:12px; padding:12px 14px; margin-top:14px;
+    font-size:.88em; line-height:1.55; color:var(--text);
+  }
+
+  .wish-item { background:rgba(5,9,20,.4); border-radius:16px; padding:14px; margin-top:14px;
+               display:flex; gap:14px; align-items:flex-start; border:1px solid rgba(255,255,255,.08);
+               transition:border-color .2s; }
+  .wish-item:hover { border-color:rgba(245,201,92,.3); }
+  .wish-item img { width:92px; height:92px; object-fit:cover; border-radius:12px; flex-shrink:0;
+                   border:1px solid rgba(245,201,92,.35); }
+  .wish-item a { color:var(--accent); word-break:break-all; text-decoration:none; font-weight:600; }
+  .wish-item a:hover { text-decoration:underline; }
+  .small { font-size:.85em; color:var(--muted); margin-top:5px; }
+
+  .user-block { background:rgba(5,9,20,.25); border:1px solid rgba(255,255,255,.08);
+                border-radius:18px; padding:18px; margin-top:16px; }
+  .user-info { font-size:.9em; color:var(--muted); line-height:1.7; margin-top:6px; }
+  .user-info b { color:var(--text); }
+  .user-info .copy-addr { margin:4px 0 0 8px; padding:2px 10px; font-size:.78em; cursor:pointer; }
+  .adm-cover { width:100%; max-height:260px; object-fit:cover; border-radius:14px;
+               border:1px solid rgba(245,201,92,.4); margin-top:12px; display:block; }
+
+  .assign { background:linear-gradient(120deg, rgba(245,201,92,.1), rgba(255,140,150,.06));
+            border:1px dashed rgba(245,201,92,.5); border-radius:16px;
+            padding:18px; margin-top:10px; font-size:1.12em; }
+  .assign b { color:var(--gold); }
+
+  .hidden { display:none; }
+
+  details.adv { margin-top:20px; }
+  details.adv summary { cursor:pointer; color:var(--muted); font-size:.9em; padding:8px 0; user-select:none; }
+  details.adv summary:hover { color:var(--gold-soft); }
+
+  .tabs { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+  .tab { padding:10px 22px; border-radius:12px; cursor:pointer; background:rgba(255,255,255,.06);
+         font-size:.9em; font-weight:600; margin:0; box-shadow:none; color:var(--muted);
+         border:1px solid transparent; transition:all .2s; }
+  .tab.active { background:rgba(245,201,92,.14); color:var(--gold-soft); border-color:rgba(245,201,92,.4); }
+
+  .pair-line { padding:10px; border-bottom:1px solid rgba(255,255,255,.07); font-size:1.05em; }
+  .pair-line b { color:var(--gold); }
+
+  .admin-btn { margin-top:8px; padding:6px 14px; font-size:.78em; }
+
+  .notify-msg { margin-top:6px; white-space:pre-wrap; font-size:.9em; color:var(--muted);
+                background:rgba(0,0,0,.3); border-radius:10px; padding:10px; }
+  .notify-actions { display:flex; gap:8px; margin-top:6px; flex-wrap:wrap; align-items:center; }
+  .notify-actions a { display:inline-block; text-decoration:none; padding:6px 14px; }
+  .hidden-clipboard { position:absolute; left:-9999px; width:1px; height:1px; }
+
+  .music-btn {
+    position:fixed; bottom:24px; right:24px; z-index:300;
+    width:56px; height:56px; border-radius:50%; border:1px solid rgba(245,201,92,.6);
+    background:rgba(7,11,24,.92); color:var(--gold); font-size:1.3em; margin:0;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 20px rgba(0,0,0,.45); transition:transform .2s;
+  }
+  .music-btn:hover { transform:scale(1.1); }
+  .music-btn.playing { animation:musicPulse 1.4s infinite alternate; }
+  @keyframes musicPulse { from { box-shadow:0 6px 20px rgba(0,0,0,.45); }
+                          to   { box-shadow:0 0 26px rgba(245,201,92,.6); } }
+
+  .audio-panel {
+    position:fixed; bottom:96px; right:24px; z-index:290;
+    width:340px; max-width:calc(100vw - 32px);
+    background:rgba(7,11,24,.96); border:1px solid rgba(245,201,92,.5);
+    border-radius:18px; overflow:hidden; box-shadow:0 10px 36px rgba(0,0,0,.55);
+  }
+  .audio-head { display:flex; justify-content:space-between; align-items:center; padding:10px 14px;
+                color:var(--gold-soft); font-size:.92em; font-weight:700; }
+  .audio-close { margin:0; padding:2px 11px; font-size:1em; border-radius:8px; cursor:pointer;
+                 background:rgba(255,110,130,.2); color:var(--red); border:1px solid rgba(255,110,130,.4); box-shadow:none; }
+  .audio-panel audio { display:block; width:100%; }
+
+  .song-toast {
+    position:fixed; bottom:24px; left:24px; z-index:300; max-width:calc(100vw - 48px);
+    background:rgba(7,11,24,.95); border:1px solid rgba(245,201,92,.5); border-radius:14px;
+    padding:12px 18px; color:var(--gold-soft); font-size:.95em; font-weight:600;
+    box-shadow:0 8px 26px rgba(0,0,0,.5);
+    opacity:0; transform:translateY(12px); transition:all .4s; pointer-events:none;
+  }
+  .song-toast.show { opacity:1; transform:translateY(0); }
+
+  .equalizer { display:none; position:fixed; bottom:88px; right:30px; z-index:300;
+               gap:4px; align-items:flex-end; height:26px; }
+  .equalizer.on { display:flex; }
+  .equalizer i { width:4px; border-radius:3px; background:var(--gold);
+                 animation:eq .8s infinite alternate ease-in-out; }
+  .equalizer i:nth-child(2) { animation-delay:.15s; }
+  .equalizer i:nth-child(3) { animation-delay:.3s; }
+  .equalizer i:nth-child(4) { animation-delay:.45s; }
+  @keyframes eq { from { height:6px; opacity:.5; } to { height:24px; opacity:1; } }
+
+  footer { text-align:center; margin-top:40px; font-size:.9em; letter-spacing:4px;
+           color:#3d4a6e; user-select:none; text-transform:uppercase; }
+  .credits { text-align:center; color:#4a5578; font-size:.8em; margin-top:12px; }
+
+  @media (max-width: 640px) {
+    .card { padding:18px; border-radius:18px; }
+    .wrap { padding:16px; }
+    .wish-item img { width:64px; height:64px; }
+    .audio-panel { width:calc(100vw - 32px); right:16px; }
+    .music-btn { right:16px; bottom:18px; }
+    .song-toast { left:16px; bottom:18px; }
+  }
 </style>
 </head>
 <body>
 
 <div class="top-garland" id="garland"></div>
+
 <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Включить/выключить музыку">&#9834;</button>
 <div class="equalizer" id="equalizer"><i></i><i></i><i></i><i></i></div>
+
 <div class="audio-panel hidden" id="audioPanel">
-  <div class="audio-head"><span id="audioTitle">Скоты FM</span><button class="audio-close" onclick="stopMusic()">&#10005;</button></div>
+  <div class="audio-head">
+    <span id="audioTitle">Скоты FM</span>
+    <button class="audio-close" onclick="stopMusic()">&#10005;</button>
+  </div>
   <div id="audioBox"></div>
 </div>
-<div class="song-toast" id="songToast"></div>
 
-<!-- ======== УВЕДОМЛЕНИЕ ПОСЛЕ ЖЕРЕБЬЁВКИ ======== -->
-<div id="santaLetterModal" class="letter-modal">
-  <div class="notice-card">
-    <button class="close-letter-btn" onclick="closeSantaLetter(event)">✕ Закрыть</button>
-    <div class="n-icon">🎄</div>
-    <h1 class="n-title">Жеребьёвка прошла!</h1>
-    <div class="lc-sub">Тайный Санта · сезон 2026 · Скоттерсон</div>
-    <p>Привет, <b id="letterName">друг</b>!</p>
-    <div class="gift-hint">
-      <span class="gh-label">Ты даришь подарок</span>
-      <span class="gh-name" id="assigneeName">…</span>
-    </div>
-    <div class="wish-list-box">
-      <div class="wl-title">🎁 Вишлист подопечного</div>
-      <div id="letterWishlistItems"></div>
-    </div>
-    <p class="n-end">Храни в секрете, кому ты даришь, и выбери подарок с душой ✨</p>
-    <button class="letter-btn" style="margin-top:8px" id="noticeCopyBtn" onclick="copyNotice()">📋 Скопировать сообщение для ВК</button>
-    <div id="noticeVKBtn"></div>
-    <p class="hint" style="color:#8a7a55">Текст скопируется — вставь его человеку в личку ВК, если уведомление не долетело.</p>
-    <div class="letter-footer">❄️ ❄️ ❄️<br>С любовью, Тайный Санта</div>
-  </div>
-</div>
+<div class="song-toast" id="songToast"></div>
 
 <div class="wrap">
   <h1>HAPPY NEW YEAR SCOTTERSON<small>сезон 2026 · все права на подарки защищены</small></h1>
@@ -223,17 +303,31 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
         <option value="Wildberries">Wildberries</option>
         <option value="Ozon">Ozon</option>
       </select>
+
       <label>Адрес (ближайший ПВЗ)</label>
       <textarea id="addr" rows="2" placeholder="Город, улица, адрес ПВЗ"></textarea>
-      <label>Ссылка на твою страницу ВК (чтобы Санта мог написать)</label>
-      <input id="vkLink" placeholder="https://vk.com/твой_id или https://vk.com/имя">
+
+      <hr>
+      <div class="notice">
+        <b>⚠️ Чтобы получить письмо от Санты в личку VK:</b> зайдите в наше сообщество и нажмите кнопку <b>«Разрешить сообщения»</b> под шапкой (или просто напишите туда «привет»). Без этого VK не даст системе отправить вам сообщение — результат жеребьёвки не дойдёт.
+      </div>
+      <label>Ссылка на твой VK-профиль (чтобы Санта мог написать)</label>
+      <input id="myVk" placeholder="https://vk.com/твой_логин">
+
+      <hr>
+      <label>Email (сюда придёт письмо, кому ты дарить)</label>
+      <input id="myEmail" type="email" placeholder="you@mail.ru">
+
       <hr>
       <label>Секретное слово (для восстановления пароля)</label>
       <input id="mySecret" type="password" placeholder="Задайте или обновите">
+
       <button onclick="saveProfile()">Сохранить</button>
       <div id="profMsg" class="msg"></div>
+
       <hr>
       <h2>Закинуть подарок в вишлист</h2>
+
       <label>Ссылка на товар — можно вставить и сразу нажать Enter</label>
       <input id="wLink" placeholder="https://www.wildberries.ru/catalog/..." onkeydown="wishEnter(event)">
       <label>Заметка (необязательно)</label>
@@ -246,23 +340,25 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
       <p class="hint" id="imgStatus"></p>
       <button onclick="addWish()">Добавить подарок</button>
       <div id="wishMsg" class="msg"></div>
+
       <details class="adv">
         <summary>Пакетное добавление: несколько ссылок сразу</summary>
         <label>Вставь ссылки, каждую с новой строки</label>
-        <textarea id="bulkLinks" rows="5" placeholder="https://www.ozon.ru/product/111&#10;https://www.wildberries.ru/catalog/222&#10;https://..."></textarea>
+        <textarea id="bulkLinks" rows="5" placeholder="https://www.ozon.ru/product/111
+https://www.wildberries.ru/catalog/222
+https://..."></textarea>
         <label>Общая заметка для всех (необязательно)</label>
         <input id="bulkNote" placeholder="например: «всё в размере M»">
         <button onclick="bulkAdd()">Добавить все ссылки</button>
         <div id="bulkMsg" class="msg"></div>
       </details>
+
       <div id="myWishes"></div>
     </div>
 
-    <div class="card" style="text-align:center;">
+    <div class="card">
       <h2>Твой тайный санта</h2>
       <div class="assign" id="myAssign">Пока секрет: админ ещё не тасовал шапки. Жди жеребьёвку!</div>
-      <button class="letter-btn" onclick="openSantaLetter()">🎁 Моя миссия</button>
-      <p class="hint">Уведомление не исчезает: закрыл — открой снова в любой момент, пока админ не сбросил жеребьёвку.</p>
     </div>
 
     <button class="red" onclick="logout()">Слинься (выйти)</button>
@@ -272,7 +368,7 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
   <div id="adminPanel" class="hidden">
     <div class="card">
       <h2>Панель верховного босса</h2>
-      <p class="hint">Здесь видно ВСЁ: имена, картинки, адреса ПВЗ и вишлисты всех участников — с любого устройства. Данные приходят из Google-скрипта и автообновляются каждые 30 секунд.</p>
+      <p class="hint">Здесь видно ВСЁ: имена, картинки, адреса ПВЗ, маркетплейсы, VK, email и вишлисты всех участников — с любого устройства. Данные приходят из Google-скрипта и автообновляются каждые 30 секунд.</p>
       <button class="ghost admin-btn" onclick="refreshAdmin()">Обновить данные сейчас</button>
     </div>
 
@@ -296,9 +392,22 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
         <button onclick="runDraw()">Тасовать шапки!</button>
         <button class="ghost" onclick="resetDraw()">Сбросить результаты</button>
       </div>
-      <p class="hint">После жеребьёвки у каждого участника в кабинете появится уведомление «Моя миссия» — оно не исчезает. Кнопка «👁 миссия» в карточке открывает уведомление любого участника, а «📋 ВК» копирует готовый текст и открывает сообщения ВК — отправь вручную, если у кого-то не долетело.</p>
       <div id="drawMsg" class="msg"></div>
       <div id="drawResult"></div>
+    </div>
+
+    <div class="card">
+      <h2>Уведомления Санте</h2>
+      <div class="btn-row">
+        <button onclick="sendDrawEmails()">Разослать письма на почту</button>
+        <button class="ghost" onclick="sendDrawVk()">Разослать сообщения в VK</button>
+        <button class="ghost" onclick="retryVk()">Повторить VK для ошибок</button>
+      </div>
+      <p class="hint">Письмо с новогодним дизайном уйдёт на email каждому, у кого он указан в профиле. Сообщение в VK придёт в личку от сообщества — каждому, кто один раз нажал «Разрешить сообщения» в группе. Ниже — живой отчёт по VK-рассылке: у кого доставлено, у кого ошибка и почему. Кнопка «Повторить VK для ошибок» отправляет заново только неудачным — никому дважды лишнего не уйдёт.</p>
+      <div id="vkStatusBlock"></div>
+      <hr>
+      <p class="hint">А это запасные сообщения для VK: кнопка копирует текст и открывает чат — удобно, если у кого-то автосообщение не ушло.</p>
+      <div id="notifyBlock"></div>
     </div>
 
     <button class="red" onclick="logout()">Выйти</button>
@@ -309,7 +418,15 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
 </div>
 
 <script>
+/* =====================================================================
+   ХРАНИЛИЩЕ: Google Apps Script (Google Таблица).
+   A1 — данные (users + draw), B1 — текстовый отчёт VK-рассылки,
+   C1 — машинный отчёт VK-рассылки (кто получил, у кого ошибка).
+   Облако — единственный источник истины. Авто-ремонт чинит безымянные
+   записи (undefined) при каждой загрузке и сохраняет исправления.
+   ===================================================================== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbxoir3X739_K1b_ZK8OeK1JsqbbYmNULk7GE-tQ3Ubf92uPdIadFPySj08p_unercjS/exec';
+
 const DB_KEY = 'secretSantaDB';
 const SESSION_KEY = 'secretSantaSession';
 const ADMIN_LOGIN = 'admin';
@@ -317,40 +434,55 @@ const ADMIN_PASSWORD = 'santa2026';
 
 let currentUser = null;
 let dbCache = loadLocal();
+let vkStatus = null; /* отчёт последней VK-рассылки из облака */
 
-window.addEventListener('error', e => { if (e && e.message) showToast('Ошибка: ' + e.message); });
+window.addEventListener('error', e => {
+  if (e && e.message) showToast('Ошибка: ' + e.message);
+});
 
 function ensureUser(u){
-  if (!u || typeof u !== 'object') return { pass:'', secret:'', mp:'Wildberries', addr:'', vk:'', wishes:[] };
-  u.pass = u.pass || ''; u.secret = u.secret || ''; u.mp = u.mp || 'Wildberries';
-  u.addr = u.addr || ''; u.vk = u.vk || '';
+  if (!u || typeof u !== 'object') return { pass:'', secret:'', mp:'Wildberries', addr:'', vk:'', email:'', wishes:[] };
+  u.pass   = u.pass   || '';
+  u.secret = u.secret || '';
+  u.mp     = u.mp     || 'Wildberries';
+  u.addr   = u.addr   || '';
+  u.vk     = u.vk     || '';
+  u.email  = u.email  || '';
   u.wishes = Array.isArray(u.wishes) ? u.wishes : [];
   return u;
 }
+
 function loadLocal(){
   try { return JSON.parse(localStorage.getItem(DB_KEY) || '{"users":{},"draw":{}}'); }
   catch(e){ return { users:{}, draw:{} }; }
 }
 function loadDB(){ return dbCache; }
-function escapeHtml(str){
-  if (str === null || str === undefined) return '';
-  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
-}
 
+/* Отправка в облако: no-cors гарантированно доносит запрос,
+   затем контрольное чтение таблицы подтверждает сохранение */
 let saveQueue = Promise.resolve();
 function saveDB(db){
   dbCache = db;
   localStorage.setItem(DB_KEY, JSON.stringify(db));
   const snapshot = JSON.parse(JSON.stringify(db));
   saveQueue = saveQueue.then(() =>
-    fetch(API_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:'sync', data: snapshot }) })
-  ).then(() => { setCloudPill('облако: отправляю...', false); setTimeout(() => pullRemote(false), 3000); })
-  .catch(err => {
+    fetch(API_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action:'sync', data: snapshot })
+    })
+  ).then(() => {
+    setCloudPill('облако: отправляю...', false);
+    setTimeout(() => pullRemote(false), 3000);
+  }).catch(err => {
     console.error('Не удалось отправить данные в облако:', err);
     setCloudPill('облако: не удалось отправить изменения (данные сохранены локально)', true);
   });
 }
 
+/* Авто-ремонт: безымянные записи (undefined, пустые) переклеиваем
+   в правильный аккаунт и вычищаем из облака навсегда */
 function sanitizeDB(db){
   let changed = false;
   const garbage = Object.keys(db.users).filter(n => !n || n === 'undefined' || n === 'null');
@@ -360,13 +492,19 @@ function sanitizeDB(db){
     let target = null;
     if (b.pass) target = real.find(n => db.users[n].pass === b.pass) || null;
     if (!target && real.length === 1) target = real[0];
+
     if (target){
       const t = db.users[target];
-      t.addr = t.addr || b.addr || ''; t.pass = t.pass || b.pass || '';
-      t.secret = t.secret || b.secret || ''; t.wishes = (t.wishes || []).concat(b.wishes || []);
-      showToast('Данные безымянной записи перенесены: ' + target);
+      t.addr   = t.addr   || b.addr   || '';
+      t.vk     = t.vk     || b.vk     || '';
+      t.email  = t.email  || b.email  || '';
+      t.pass   = t.pass   || b.pass   || '';
+      t.secret = t.secret || b.secret || '';
+      t.wishes = (t.wishes || []).concat(b.wishes || []);
+      showToast(`Данные безымянной записи перенесены: ${target}`);
     }
-    delete db.users[g]; changed = true;
+    delete db.users[g];
+    changed = true;
   });
   return changed;
 }
@@ -378,17 +516,22 @@ async function pullRemote(alertOnFail){
     if (!res.ok) throw new Error('bad status');
     const data = await res.json();
     if (data && data.users){
-      const localData = loadLocal();
-      const remoteUsers = {};
-      Object.keys(data.users).forEach(n => { remoteUsers[n] = ensureUser(JSON.parse(JSON.stringify(data.users[n]))); });
-      const mergedUsers = Object.assign({}, localData.users, remoteUsers);
-      const mergedDraw = Object.assign({}, localData.draw || {}, data.draw || {});
-      dbCache = { users: mergedUsers, draw: mergedDraw };
+      dbCache = { users:{}, draw:{} };
+      Object.keys(data.users).forEach(n => {
+        dbCache.users[n] = ensureUser(JSON.parse(JSON.stringify(data.users[n])));
+      });
+      dbCache.draw = JSON.parse(JSON.stringify(data.draw || {}));
+
       const wasBroken = sanitizeDB(dbCache);
+
       localStorage.setItem(DB_KEY, JSON.stringify(dbCache));
       refreshCurrentView();
       setCloudPill('облако: синхронизировано', false);
-      checkAutoLetter();
+
+      /* отчёт VK-рассылки приходит из ячейки C1 */
+      vkStatus = data.vkStatus || null;
+      renderVkStatus();
+
       if (wasBroken) saveDB(dbCache);
     }
   } catch(e){
@@ -396,23 +539,34 @@ async function pullRemote(alertOnFail){
     if (alertOnFail) showToast('Не удалось связаться с Google-скриптом — данные показаны из локальной копии');
   }
 }
+
 function setCloudPill(text, isErr){
-  const el = document.getElementById('cloudPill'); if (!el) return;
-  el.textContent = text; el.classList.toggle('err', isErr);
+  const el = document.getElementById('cloudPill');
+  if (!el) return;
+  el.textContent = text;
+  el.classList.toggle('err', isErr);
 }
+
 function refreshCurrentView(){
   if (!currentUser) return;
-  if (currentUser.__admin) renderAdmin();
-  else {
+  if (currentUser.__admin){
+    renderAdmin();
+    renderNotify(dbCache);
+    renderVkStatus();
+  } else {
     const fresh = dbCache.users[currentUser.name];
     if (fresh) currentUser = ensureUser(JSON.parse(JSON.stringify(fresh)));
-    renderMyWishes(); renderMyAssign();
+    renderMyWishes();
+    renderMyAssign();
   }
 }
 
 /* ================= СЕССИЯ ================= */
-function saveSession(isAdmin, name){ localStorage.setItem(SESSION_KEY, JSON.stringify({ isAdmin, name: name || '' })); }
+function saveSession(isAdmin, name){
+  localStorage.setItem(SESSION_KEY, JSON.stringify({ isAdmin, name: name || '' }));
+}
 function clearSession(){ localStorage.removeItem(SESSION_KEY); }
+
 function restoreSession(){
   let s = null;
   try { s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch(e){ s = null; }
@@ -422,7 +576,10 @@ function restoreSession(){
     document.getElementById('authCard').classList.add('hidden');
     document.getElementById('recoveryCard').classList.add('hidden');
     document.getElementById('adminPanel').classList.remove('hidden');
-    renderAdmin(); showToast('С возвращением! Админка открыта');
+    renderAdmin();
+    renderNotify(dbCache);
+    renderVkStatus();
+    showToast('С возвращением! Админка открыта');
     return;
   }
   const u = dbCache.users[s.name];
@@ -430,8 +587,11 @@ function restoreSession(){
     currentUser = ensureUser(JSON.parse(JSON.stringify(u)));
     currentUser.name = s.name;
     openUserPanel(s.name);
-  } else clearSession();
+  } else {
+    clearSession();
+  }
 }
+
 function openUserPanel(name){
   document.getElementById('authCard').classList.add('hidden');
   document.getElementById('recoveryCard').classList.add('hidden');
@@ -439,10 +599,12 @@ function openUserPanel(name){
   document.getElementById('userName').textContent = name;
   document.getElementById('mp').value = currentUser.mp;
   document.getElementById('addr').value = currentUser.addr;
-  document.getElementById('vkLink').value = currentUser.vk || '';
+  document.getElementById('myVk').value = currentUser.vk;
+  document.getElementById('myEmail').value = currentUser.email || '';
   document.getElementById('mySecret').value = currentUser.secret;
-  renderMyWishes(); renderMyAssign();
-  showToast('С возвращением, ' + name + '!');
+  renderMyWishes();
+  renderMyAssign();
+  showToast(`С возвращением, ${name}!`);
 }
 
 /* ================= ОБРАТНЫЙ ОТСЧЁТ ================= */
@@ -450,8 +612,12 @@ function tick(){
   const now = new Date();
   const ny = new Date(now.getFullYear() + 1, 0, 1);
   const diff = ny - now;
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor(diff % 86400000 / 3600000);
+  const m = Math.floor(diff % 3600000 / 60000);
+  const s = Math.floor(diff % 60000 / 1000);
   document.getElementById('countdown').textContent =
-    'До Нового года: ' + Math.floor(diff/86400000) + ' дн. ' + Math.floor(diff%86400000/3600000) + ' ч. ' + Math.floor(diff%3600000/60000) + ' мин. ' + Math.floor(diff%60000/1000) + ' сек.';
+    `До Нового года: ${d} дн. ${h} ч. ${m} мин. ${s} сек.`;
 }
 setInterval(tick, 1000); tick();
 
@@ -460,7 +626,8 @@ for (let i = 0; i < 60; i++){
   const st = document.createElement('div');
   st.className = 'star';
   const size = 1 + Math.random() * 2.2;
-  st.style.cssText = 'left:' + (Math.random()*100) + 'vw;top:' + (Math.random()*70) + 'vh;width:' + size + 'px;height:' + size + 'px;animation-delay:' + (Math.random()*3) + 's;';
+  st.style.cssText = `left:${Math.random()*100}vw;top:${Math.random()*70}vh;` +
+    `width:${size}px;height:${size}px;animation-delay:${Math.random()*3}s;`;
   document.body.appendChild(st);
 }
 
@@ -473,11 +640,11 @@ for (let i = 0; i < 60; i++){
     const x = 20 + i * 45;
     const sag = 10 + Math.sin(i * 1.1) * 12;
     const wire = document.createElement('div');
-    wire.style.cssText = 'position:absolute;left:' + x + 'px;top:' + (8+sag) + 'px;width:1.5px;height:14px;background:#2b3552;';
+    wire.style.cssText = `position:absolute;left:${x}px;top:${8 + sag}px;width:1.5px;height:14px;background:#2b3552;`;
     garland.appendChild(wire);
     const b = document.createElement('div');
     b.className = 'bulb';
-    b.style.cssText = 'left:' + (x-7) + 'px;top:' + (22+sag) + 'px;background:' + colors[i%colors.length] + ';color:' + colors[i%colors.length] + ';';
+    b.style.cssText = `left:${x - 7}px;top:${22 + sag}px;background:${colors[i % colors.length]};color:${colors[i % colors.length]};`;
     b.style.animationDelay = (i % 6) * 0.4 + 's';
     b.onclick = playRandom;
     garland.appendChild(b);
@@ -500,12 +667,13 @@ for (let i = 0; i < 45; i++){
 
 /* ================= ПЛЕЕР ================= */
 const MUSIC = [
-  { artist:'aespa', title:'Jingle Bell Rock', file:'aespa - Jingle Bell Rock.mp3' },
-  { artist:'KISS OF LIFE', title:'Greedy', file:'KISS OF LIFE - Greedy.mp3' },
-  { artist:'TWICE', title:'Merry & Happy', file:'TWICE - Merry & Happy.mp3' },
-  { artist:'Mariah Carey', title:'All I Want For Christmas', file:'Mariah Carey - All I Want For Christmas Is You.mp3' },
-  { artist:'Ariana Grande', title:'Santa Tell Me', file:'Ariana Grande - Santa Tell Me.mp3' },
+  { artist:'aespa',        title:'Jingle Bell Rock',          file:'aespa - Jingle Bell Rock.mp3' },
+  { artist:'KISS OF LIFE', title:'Greedy',                    file:'KISS OF LIFE - Greedy.mp3' },
+  { artist:'TWICE',        title:'Merry & Happy',             file:'TWICE - Merry & Happy.mp3' },
+  { artist:'Mariah Carey', title:'All I Want For Christmas',  file:'Mariah Carey - All I Want For Christmas Is You.mp3' },
+  { artist:'Ariana Grande',title:'Santa Tell Me',             file:'Ariana Grande - Santa Tell Me.mp3' },
 ];
+
 let musicOn = false, currentSong = -1, audioEl = null, failStreak = 0;
 
 function setBell(playing){
@@ -515,49 +683,81 @@ function setBell(playing){
   document.getElementById('equalizer').classList.toggle('on', playing);
   document.querySelectorAll('.bulb').forEach(b => b.classList.toggle('playing', playing));
 }
+
 function playRandom(){
   let idx, attempts = 0;
-  do { idx = Math.floor(Math.random() * MUSIC.length); attempts++; }
-  while (MUSIC.length > 1 && idx === currentSong && attempts < 20);
+  do {
+    idx = Math.floor(Math.random() * MUSIC.length);
+    attempts++;
+  } while (MUSIC.length > 1 && idx === currentSong && attempts < 20);
+
   if (audioEl){ audioEl.pause(); audioEl = null; }
-  currentSong = idx; musicOn = true; setBell(true);
+
+  currentSong = idx;
+  musicOn = true;
+  setBell(true);
+
   const s = MUSIC[idx];
   document.getElementById('audioPanel').classList.remove('hidden');
-  document.getElementById('audioTitle').textContent = 'Играет: ' + s.artist + ' — ' + s.title;
-  document.getElementById('audioBox').innerHTML = '<audio id="naudio" src="' + encodeURI(s.file) + '" controls autoplay preload="auto" style="width:100%;display:block;"></audio>';
+  document.getElementById('audioTitle').textContent = `Играет: ${s.artist} — ${s.title}`;
+
+  document.getElementById('audioBox').innerHTML =
+    `<audio id="naudio" src="${encodeURI(s.file)}" controls autoplay preload="auto"
+        style="width:100%; display:block;"></audio>`;
+
   audioEl = document.getElementById('naudio');
   audioEl.volume = 0.8;
+
   audioEl.onerror = () => {
     failStreak++;
-    if (failStreak >= MUSIC.length){ showToast('Ни один файл не нашёлся. Проверьте имена файлов на GitHub'); stopMusic(); return; }
-    showToast('Файл «' + s.file + '» не найден — включаю другую песню');
-    currentSong = -1; playRandom();
+    if (failStreak >= MUSIC.length){
+      showToast('Ни один файл не нашёлся. Проверьте имена файлов на GitHub');
+      stopMusic();
+      return;
+    }
+    showToast(`Файл «${s.file}» не найден — включаю другую песню`);
+    currentSong = -1;
+    playRandom();
   };
+
   audioEl.onended = () => { failStreak = 0; if (musicOn) playRandom(); };
+
   audioEl.play().then(() => { failStreak = 0; }).catch(() => {
     showToast('Нажмите кнопку воспроизведения в плеере — автозапуск заблокирован настройками браузера');
   });
-  showToast('Играет: ' + s.artist + ' — ' + s.title);
+
+  showToast(`Играет: ${s.artist} — ${s.title}`);
 }
+
 function stopMusic(){
-  musicOn = false; currentSong = -1; failStreak = 0;
+  musicOn = false;
+  currentSong = -1;
+  failStreak = 0;
   if (audioEl){ audioEl.pause(); audioEl = null; }
   setBell(false);
   document.getElementById('audioBox').innerHTML = '';
   document.getElementById('audioPanel').classList.add('hidden');
 }
-function toggleMusic(){ if (musicOn){ stopMusic(); return; } playRandom(); }
+
+function toggleMusic(){
+  if (musicOn) { stopMusic(); return; }
+  playRandom();
+}
 
 let toastTimer = null;
 function showToast(text){
   const el = document.getElementById('songToast');
-  el.textContent = text; el.classList.add('show');
+  el.textContent = text;
+  el.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('show'), 4000);
 }
+
 function showMsg(id, text, ok){
-  const el = document.getElementById(id); if (!el) return;
-  el.className = 'msg ' + (ok ? 'ok' : 'err'); el.textContent = text;
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.className = 'msg ' + (ok ? 'ok' : 'err');
+  el.textContent = text;
 }
 
 /* ================= АВТОРИЗАЦИЯ ================= */
@@ -565,24 +765,33 @@ function loginOrRegister(){
   const name = document.getElementById('loginName').value.trim();
   const pass = document.getElementById('loginPass').value;
   if (!name || !pass) return showMsg('authMsg','Введите имя и пароль', false);
-  if (name === 'undefined' || name === 'null') return showMsg('authMsg','Такое имя нельзя — придумайте настоящее', false);
+  if (name === 'undefined' || name === 'null'){
+    return showMsg('authMsg','Такое имя нельзя — придумайте настоящее', false);
+  }
+
   const db = loadDB();
+
   if (name === ADMIN_LOGIN && pass === ADMIN_PASSWORD){
     currentUser = { __admin:true, name:'Администратор' };
     saveSession(true, 'admin');
     document.getElementById('authCard').classList.add('hidden');
     document.getElementById('recoveryCard').classList.add('hidden');
     document.getElementById('adminPanel').classList.remove('hidden');
-    renderAdmin(); pullRemote(false); showToast('Панель администратора открыта');
+    renderAdmin();
+    renderNotify(loadDB());
+    renderVkStatus();
+    pullRemote(false);
+    showToast('Панель администратора открыта');
     return;
   }
+
   if (db.users[name]){
     if (db.users[name].pass !== pass) return showMsg('authMsg','Пароль неверный (если забыли — ниже есть «Забыли пароль?»)', false);
   } else {
     const secret = document.getElementById('loginSecret').value.trim();
-    db.users[name] = ensureUser({ pass, secret, mp:'Wildberries', addr:'', wishes:[] });
+    db.users[name] = ensureUser({ pass, secret, mp:'Wildberries', addr:'', vk:'', email:'', wishes:[] });
     saveDB(db);
-    showToast('Добро пожаловать в игру, ' + name + '!');
+    showToast(`Добро пожаловать в игру, ${name}!`);
   }
   currentUser = ensureUser(JSON.parse(JSON.stringify(db.users[name])));
   currentUser.name = name;
@@ -590,8 +799,10 @@ function loginOrRegister(){
   openUserPanel(name);
   pullRemote(false);
 }
+
 function logout(){
-  currentUser = null; clearSession();
+  currentUser = null;
+  clearSession();
   document.getElementById('userPanel').classList.add('hidden');
   document.getElementById('adminPanel').classList.add('hidden');
   document.getElementById('recoveryCard').classList.add('hidden');
@@ -602,6 +813,7 @@ function logout(){
 
 /* ================= ВОССТАНОВЛЕНИЕ ПАРОЛЯ ================= */
 let recoveryUser = null;
+
 function openRecovery(){
   document.getElementById('authCard').classList.add('hidden');
   document.getElementById('recoveryCard').classList.remove('hidden');
@@ -610,32 +822,44 @@ function openRecovery(){
   document.getElementById('recName').value = '';
   showMsg('recMsg1','', true);
 }
+
 function backToAuth(){
   document.getElementById('recoveryCard').classList.add('hidden');
   document.getElementById('authCard').classList.remove('hidden');
   recoveryUser = null;
 }
+
 function recoveryStep1(){
   const name = document.getElementById('recName').value.trim();
   if (!name) return showMsg('recMsg1','Введите имя', false);
+
   const db = loadDB();
   if (!db.users[name]) return showMsg('recMsg1','Такого имени нет. Проверьте написание', false);
-  if (!db.users[name].secret) return showMsg('recMsg1','У этого аккаунта нет секретного слова. Попросите администратора сбросить пароль через панель', false);
+  if (!db.users[name].secret){
+    return showMsg('recMsg1','У этого аккаунта нет секретного слова. Попросите администратора сбросить пароль через панель', false);
+  }
+
   recoveryUser = name;
   document.getElementById('recoveryStep1').classList.add('hidden');
   document.getElementById('recoveryStep2').classList.remove('hidden');
   showMsg('recMsg2','', true);
 }
+
 function recoveryFinish(){
   const secret = document.getElementById('recSecret').value;
   const p1 = document.getElementById('recNewPass').value;
   const p2 = document.getElementById('recNewPass2').value;
+
   const db = loadDB();
   const u = db.users[recoveryUser];
+
   if (secret !== u.secret) return showMsg('recMsg2','Секретное слово не совпало', false);
   if (!p1 || p1.length < 3) return showMsg('recMsg2','Новый пароль — минимум 3 символа', false);
   if (p1 !== p2) return showMsg('recMsg2','Пароли не совпадают', false);
-  u.pass = p1; saveDB(db);
+
+  u.pass = p1;
+  saveDB(db);
+
   document.getElementById('recSecret').value = '';
   document.getElementById('recNewPass').value = '';
   document.getElementById('recNewPass2').value = '';
@@ -643,6 +867,7 @@ function recoveryFinish(){
   document.getElementById('recoveryStep1').classList.remove('hidden');
   document.getElementById('recName').value = '';
   recoveryUser = null;
+
   showToast('Пароль обновлён. Теперь входите с новым');
   backToAuth();
 }
@@ -652,7 +877,8 @@ function saveProfile(){
   try {
     currentUser.mp = document.getElementById('mp').value;
     currentUser.addr = document.getElementById('addr').value.trim();
-    currentUser.vk = document.getElementById('vkLink').value.trim();
+    currentUser.vk = document.getElementById('myVk').value.trim();
+    currentUser.email = document.getElementById('myEmail').value.trim();
     const sec = document.getElementById('mySecret').value.trim();
     if (sec) currentUser.secret = sec;
     const db = loadDB();
@@ -673,43 +899,53 @@ function detectMP(link){
   if (l.includes('ozon')) return 'Ozon';
   return null;
 }
+
 function pushWish(w){
   ensureUser(currentUser);
   currentUser.wishes.push(w);
   const db = loadDB();
   db.users[currentUser.name] = currentUser;
-  saveDB(db); renderMyWishes();
+  saveDB(db);
+  renderMyWishes();
 }
-function wishEnter(e){ if (e.key === 'Enter'){ e.preventDefault(); addWish(); } }
+
+function wishEnter(e){
+  if (e.key === 'Enter'){ e.preventDefault(); addWish(); }
+}
 
 let pickedImage = '', imageReady = true;
+
 function pickFile(input){
   const f = input.files && input.files[0];
   if (!f){ pickedImage = ''; imageReady = true; return; }
   imageReady = false;
   document.getElementById('imgStatus').textContent = 'Читаю файл...';
+
   const reader = new FileReader();
   reader.onload = e => {
     shrinkImage(e.target.result, 520, ready => {
-      pickedImage = ready; imageReady = true;
+      pickedImage = ready;
+      imageReady = true;
       document.getElementById('imgStatus').textContent = 'Картинка готова — жми «Добавить подарок»';
       showToast('Картинка готова к добавлению');
     });
   };
   reader.onerror = () => {
-    imageReady = true; pickedImage = '';
+    imageReady = true;
+    pickedImage = '';
     document.getElementById('imgStatus').textContent = '';
     showToast('Файл не прочитался — попробуйте другой');
   };
   reader.readAsDataURL(f);
 }
+
 function shrinkImage(dataUrl, maxSide, done){
   const img = new Image();
   img.onload = () => {
     try {
       const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
       const c = document.createElement('canvas');
-      c.width = Math.max(1, Math.round(img.width * scale));
+      c.width  = Math.max(1, Math.round(img.width  * scale));
       c.height = Math.max(1, Math.round(img.height * scale));
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       done(c.toDataURL('image/jpeg', 0.72));
@@ -718,20 +954,25 @@ function shrinkImage(dataUrl, maxSide, done){
   img.onerror = () => done(dataUrl);
   img.src = dataUrl;
 }
+
 function addWish(){
   try {
     const link = document.getElementById('wLink').value.trim();
     const note = document.getElementById('wNote').value.trim();
     const wish = document.getElementById('wWish').value.trim();
-    const img = pickedImage || document.getElementById('wImg').value.trim();
+    const img  = pickedImage || document.getElementById('wImg').value.trim();
+
     if (!link && !img) return showMsg('wishMsg','Вставь ссылку, выбери картинку или и то и другое', false);
-    if (!imageReady) return showMsg('wishMsg','Картинка ещё обрабатывается — подожди секунду', false);
+    if (!imageReady)   return showMsg('wishMsg','Картинка ещё обрабатывается — подожди секунду', false);
+
     pushWish({ link, img, note, wish });
+
     const mp = link ? detectMP(link) : null;
     if (mp && mp !== document.getElementById('mp').value){
       document.getElementById('mp').value = mp;
       currentUser.mp = mp;
     }
+
     document.getElementById('wLink').value = '';
     document.getElementById('wNote').value = '';
     document.getElementById('wWish').value = '';
@@ -740,6 +981,7 @@ function addWish(){
     pickedImage = '';
     document.getElementById('imgStatus').textContent = '';
     document.getElementById('wLink').focus();
+
     showMsg('wishMsg','Подарок добавлен и уже летит в облако', true);
     showToast('Подарок добавлен!');
   } catch(err){
@@ -747,41 +989,49 @@ function addWish(){
     showMsg('wishMsg','Не получилось добавить: ' + err.message, false);
   }
 }
+
 function bulkAdd(){
   try {
     const raw = document.getElementById('bulkLinks').value;
     const note = document.getElementById('bulkNote').value.trim();
     const links = raw.split('\n').map(s => s.trim()).filter(s => s.length > 5 && /^https?:\/\//i.test(s));
+
     if (!links.length) return showMsg('bulkMsg','Не нашла ни одной ссылки. Проверь, что каждая начинается с http', false);
+
     links.forEach(l => pushWish({ link:l, img:'', note, wish:'' }));
+
     document.getElementById('bulkLinks').value = '';
     document.getElementById('bulkNote').value = '';
-    showMsg('bulkMsg','Добавлено подарков: ' + links.length, true);
-    showToast('В вишлист прилетело подарков: ' + links.length);
+    showMsg('bulkMsg',`Добавлено подарков: ${links.length}`, true);
+    showToast(`В вишлист прилетело подарков: ${links.length}`);
   } catch(err){
     console.error('Ошибка пакетного добавления:', err);
     showMsg('bulkMsg','Не получилось: ' + err.message, false);
   }
 }
+
 function removeWish(i){
   ensureUser(currentUser);
   currentUser.wishes.splice(i,1);
   const db = loadDB();
   db.users[currentUser.name] = currentUser;
-  saveDB(db); renderMyWishes();
+  saveDB(db);
+  renderMyWishes();
 }
+
 function wishHTML(w, canDelete, idx){
   let h = '<div class="wish-item">';
-  if (w.img) h += '<img src="' + escapeHtml(w.img) + '" alt="фото">';
+  if (w.img) h += `<img src="${w.img}" alt="фото">`;
   h += '<div>';
-  if (w.link) h += '<a href="' + escapeHtml(w.link) + '" target="_blank">Ссылка на товар</a>';
+  if (w.link) h += `<a href="${w.link}" target="_blank">Ссылка на товар</a>`;
   else h += '<span class="small">ссылки нет — интрига</span>';
-  if (w.note) h += '<div class="small">Заметка: ' + escapeHtml(w.note) + '</div>';
-  if (w.wish) h += '<div class="small" style="color:var(--gold-soft)">💝 Пожелание: ' + escapeHtml(w.wish) + '</div>';
-  if (canDelete) h += '<button class="red" style="margin-top:8px;padding:6px 14px;font-size:.75em" onclick="removeWish(' + idx + ')">Удалить</button>';
+  if (w.note) h += `<div class="small">Заметка: ${w.note}</div>`;
+  if (w.wish) h += `<div class="small" style="color:var(--gold-soft)">💝 Пожелание: ${w.wish}</div>`;
+  if (canDelete) h += `<button class="red" style="margin-top:8px;padding:6px 14px;font-size:.75em" onclick="removeWish(${idx})">Удалить</button>`;
   h += '</div></div>';
   return h;
 }
+
 function renderMyWishes(){
   ensureUser(currentUser);
   const box = document.getElementById('myWishes');
@@ -789,76 +1039,92 @@ function renderMyWishes(){
     ? currentUser.wishes.map((w,i) => wishHTML(w, true, i)).join('')
     : '<p class="hint">Вишлист пока пуст. Вставь первую ссылку — и Enter.</p>';
 }
+
 function renderMyAssign(){
   const db = loadDB();
   const box = document.getElementById('myAssign');
-  const a = db.draw ? db.draw[currentUser.name] : null;
-  if (a){
-    const target = ensureUser(db.users[a]);
-    const vkBtn = target.vk
-      ? '<a class="letter-btn" style="text-decoration:none;margin-top:12px;padding:10px 22px;font-size:.85em" href="' + escapeHtml(target.vk) + '" target="_blank">Написать в ВК подопечному</a>'
-      : '';
-    box.innerHTML = 'Жеребьёвка прошла! Ты даришь подарок: <b>' + escapeHtml(a) + '</b>. Открой «Моя миссия» — там вишлист. Веди себя естественно 🤫' +
-      (vkBtn ? '<br>' + vkBtn : '<div class="hint">Подопечный не оставил ссылку ВК — спроси у него в общем чате 😄</div>');
-  } else {
+  if (db.draw[currentUser.name])
+    box.innerHTML = `Ты даришь подарок: <b>${db.draw[currentUser.name]}</b>. Веди себя естественно, это всего лишь миссия`;
+  else
     box.innerHTML = 'Пока секрет: админ ещё не тасовал шапки. Жди жеребьёвку!';
-  }
 }
 
-
-/* ================= АДМИНКА ================= */
+/* ================= АДМИНКА: КАРТОЧКИ УЧАСТНИКОВ ================= */
 function adminTab(n, el){
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   el.classList.add('active');
   document.getElementById('adminTab0').classList.toggle('hidden', n !== 0);
   document.getElementById('adminTab1').classList.toggle('hidden', n !== 1);
 }
-function refreshAdmin(){ pullRemote(false); showToast('Запрашиваю свежие данные из облака...'); }
+
+function refreshAdmin(){
+  pullRemote(false);
+  showToast('Запрашиваю свежие данные из облака...');
+}
+
 function copyText(btn, text){
   navigator.clipboard.writeText(text).then(() => {
     const old = btn.textContent;
     btn.textContent = 'Скопировано';
     setTimeout(() => btn.textContent = old, 1500);
-  }).catch(() => showToast('Браузер не дал скопировать — выделите текст вручную'));
+  }).catch(() => {
+    showToast('Браузер не дал скопировать — выделите текст вручную');
+  });
 }
+
 function resetUserPass(name){
-  const newPass = prompt('Новый пароль для ' + name + ':');
+  const newPass = prompt(`Новый пароль для ${name}:`);
   if (!newPass) return;
   if (newPass.length < 3) return alert('Пароль слишком короткий — минимум 3 символа');
   const db = loadDB();
   if (db.users[name]){
     db.users[name].pass = newPass;
     saveDB(db);
-    showToast('Пароль для ' + name + ' сброшен. Скажите ему новый!');
+    showToast(`Пароль для ${name} сброшен. Скажите ему новый!`);
     renderAdmin();
   }
 }
+
 function deleteUser(name){
-  if (!confirm('Удалить участника «' + name + '» со всеми подарками?\nОтменить будет нельзя.')) return;
+  if (!confirm(`Удалить участника «${name}» со всеми подарками?\nОтменить будет нельзя.`)) return;
   const db = loadDB();
   delete db.users[name];
   const draw = {};
-  Object.keys(db.draw).forEach(g => { if (g !== name && db.draw[g] !== name) draw[g] = db.draw[g]; });
+  Object.keys(db.draw).forEach(g => {
+    if (g !== name && db.draw[g] !== name) draw[g] = db.draw[g];
+  });
   db.draw = draw;
-  saveDB(db); renderAdmin();
-  showToast('Участник ' + name + ' удалён');
+  saveDB(db);
+  renderAdmin();
+  renderNotify(db);
+  showToast(`Участник ${name} удалён`);
 }
+
 function clearAllWishes(){
   const db = loadDB();
   const names = Object.keys(db.users);
   if (!names.length) return alert('Пользователей пока нет — удалять нечего');
-  if (!confirm('Удалить все подарки у ' + names.length + ' участников?\nОтменить будет нельзя.')) return;
+  if (!confirm(`Удалить все подарки у ${names.length} участников?\nОтменить будет нельзя.`)) return;
   names.forEach(n => db.users[n].wishes = []);
-  saveDB(db); renderAdmin(); showToast('Все вишлисты очищены');
+  saveDB(db);
+  renderAdmin();
+  renderNotify(db);
+  showToast('Все вишлисты очищены');
 }
+
 function clearAllUsers(){
   const db = loadDB();
   if (!Object.keys(db.users).length) return alert('Пользователей и так нет');
   if (!confirm('Удалить ВСЕХ пользователей с паролями, вишлистами и жеребьёвкой?\nОтменить будет нельзя.')) return;
   if (!confirm('Точно удаляем ВСЁ? Последний шанс передумать.')) return;
-  db.users = {}; db.draw = {};
-  saveDB(db); renderAdmin(); showToast('Все пользователи и жеребьёвка удалены');
+  db.users = {};
+  db.draw = {};
+  saveDB(db);
+  renderAdmin();
+  renderNotify(db);
+  showToast('Все пользователи и жеребьёвка удалены');
 }
+
 function renderAdmin(){
   const db = loadDB();
   const box = document.getElementById('allWishes');
@@ -866,137 +1132,180 @@ function renderAdmin(){
   box.innerHTML = names.length
     ? names.map(name => {
         const u = ensureUser(db.users[name]);
+        const vkLink = u.vk
+          ? `<a href="${u.vk.startsWith('http') ? u.vk : 'https://' + u.vk}" target="_blank" style="color:var(--accent)">открыть VK участника</a>`
+          : 'VK не указан';
         const cover = u.wishes.find(w => w.img);
-        const pair = db.draw[name] || null;
+
         let h = '<div class="user-block">';
-        h += '<h3 class="user">👤 ' + escapeHtml(name) + ' · <span class="adm-pass">пароль: ' + escapeHtml(u.pass || '—') + '</span></h3>';
-                h += '<div class="user-info">Маркетплейс: <b>' + escapeHtml(u.mp) + '</b><br>Адрес (ПВЗ): <b>' + (u.addr ? escapeHtml(u.addr) : 'инкогнито') + '</b>' +
-             '<br>ВК: ' + (u.vk ? '<a href="' + escapeHtml(u.vk) + '" target="_blank" style="color:var(--accent)">' + escapeHtml(u.vk) + '</a>' : '<b>не указан</b>') +
-             (u.addr ? '<button class="ghost admin-btn copy-addr" style="margin-top:0" onclick="copyText(this, \'' + escapeHtml(u.addr).replace(/'/g,"\\'") + '\')">скопировать адрес</button>' : '') +
-             '<br>Пара: <b>' + (pair ? escapeHtml(pair) : 'не назначена') + '</b></div>';
-        if (cover && cover.img) h += '<img class="adm-cover" src="' + cover.img + '" alt="обложка вишлиста">';
-        h += u.wishes.length ? u.wishes.map(w => wishHTML(w, false, -1)).join('') : '<p class="hint">вишлист пуст — участник ещё ничего не добавил</p>';
-        h += '<button class="ghost admin-btn" onclick="resetUserPass(\'' + name.replace(/'/g,"\\'") + '\')">сбросить пароль</button>' +
-             '<button class="red admin-btn" onclick="deleteUser(\'' + name.replace(/'/g,"\\'") + '\')">удалить участника</button>' +
-             '<button class="letter-btn admin-btn" style="padding:6px 14px;font-size:.78em;margin-top:8px;box-shadow:none;" onclick="openSantaLetter(\'' + name.replace(/'/g,"\\'") + '\')">👁 миссия</button>' +
-             '<button class="ghost admin-btn" style="margin-top:8px" onclick="sendVK(\'' + name.replace(/'/g,"\\'") + '\')">📋 ВК</button>';
+        h += `<h3 class="user">👤 ${name} · <span class="adm-pass">пароль: ${u.pass || '—'}</span></h3>`;
+        h += `<div class="user-info">
+                Маркетплейс: <b>${u.mp}</b><br>
+                Адрес (ПВЗ): <b>${u.addr ? u.addr : 'инкогнито'}</b>
+                ${u.addr ? `<button class="ghost admin-btn copy-addr" style="margin-top:0" onclick="copyText(this, '${u.addr.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')">скопировать адрес</button>` : ''}<br>
+                VK: ${vkLink}<br>
+                Email: <b>${u.email || 'не указан'}</b>
+              </div>`;
+
+        if (cover && cover.img) h += `<img class="adm-cover" src="${cover.img}" alt="обложка вишлиста ${name}">`;
+
+        h += u.wishes.length
+          ? u.wishes.map(w => wishHTML(w, false, -1)).join('')
+          : '<p class="hint">вишлист пуст — участник ещё ничего не добавил</p>';
+        h += `<button class="ghost admin-btn" onclick="resetUserPass('${name.replace(/'/g, "\\'")}')">сбросить пароль</button>
+              <button class="red admin-btn" onclick="deleteUser('${name.replace(/'/g, "\\'")}')">удалить участника</button>`;
         h += '</div>';
         return h;
       }).join('')
     : '<p class="hint">Пользователей пока нет. Как только кто-то зарегистрируется с телефона — он появится здесь сам.</p>';
+
   const res = document.getElementById('drawResult');
   const keys = Object.keys(db.draw);
   res.innerHTML = keys.length
-    ? keys.map(k => '<div class="pair-line"><b>' + escapeHtml(k) + '</b> дарит: <b>' + escapeHtml(db.draw[k]) + '</b>' +
-        '<button class="ghost admin-btn" style="margin-top:4px" onclick="sendVK(\'' + k.replace(/'/g,"\\'") + '\')">📋 скопировать для ВК</button></div>').join('')
+    ? keys.map(k => `<div class="pair-line"><b>${k}</b> дарит: <b>${db.draw[k]}</b></div>`).join('')
     : '<p class="hint">Жеребьёвка не проводилась.</p>';
 }
 
-/* ================= УВЕДОМЛЕНИЕ ПОСЛЕ ЖЕРЕБЬЁВКИ ================= */
-/* Уведомление НИКОГДА не исчезает: кнопка «Моя миссия» остаётся в кабинете,
-   открывать можно сколько угодно раз. Автопоказ — один раз после жеребьёвки. */
-function openSantaLetter(forName){
-  const name = forName || (currentUser && currentUser.name) || '';
-  if (!name) return;
+/* ================= УВЕДОМЛЕНИЯ: ПОЧТА + VK ================= */
+
+/* Рассылка писем Санте на email через Google-скрипт */
+function sendDrawEmails(){
   const db = loadDB();
-  const a = db.draw ? db.draw[name] : null;
-  if (!a){
-    showToast(forName ? 'У участника «' + forName + '» ещё нет пары — сначала проведите жеребьёвку' : 'Жеребьёвка ещё не проводилась — жди админа');
+  const givers = Object.keys(db.draw || {});
+  if (!givers.length) return showToast('Сначала проведите жеребьёвку');
+  const withEmail = givers.filter(n => db.users[n] && db.users[n].email);
+  if (!withEmail.length) return showToast('Ни у кого не указан email — пусть заполнят в профиле');
+  fetch(API_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action:'notify', data: JSON.parse(JSON.stringify(db)) })
+  });
+  showToast(`Письма уходят: ${withEmail.length}`);
+}
+
+/* Рассылка писем Санте в VK через сообщество */
+function sendDrawVk(){
+  const db = loadDB();
+  const givers = Object.keys(db.draw || {});
+  if (!givers.length) return showToast('Сначала проведите жеребьёвку');
+  const withVk = givers.filter(n => db.users[n] && db.users[n].vk);
+  if (!withVk.length) return showToast('Ни у кого не указан VK — пусть заполнят в профиле');
+  fetch(API_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action:'notifyvk', data: JSON.parse(JSON.stringify(db)) })
+  });
+  showToast(`Сообщения уходят в VK: ${withVk.length}. Отчёт появится в блоке ниже через минуту`);
+  /* скрипт работает около минуты — подтягиваем отчёт дважды */
+  setTimeout(() => pullRemote(false), 50000);
+  setTimeout(() => pullRemote(false), 90000);
+}
+
+/* Повторная отправка только тем, у кого ошибка */
+function retryVk(){
+  const db = loadDB();
+  if (!vkStatus || !vkStatus.per) return showToast('Пока нет отчёта — сначала запустите рассылку');
+  const failed = Object.keys(vkStatus.per).filter(g => !vkStatus.per[g].ok && db.draw[g]);
+  if (!failed.length) return showToast('Все сообщения уже доставлены — повторять нечего 🎉');
+
+  const retryDb = JSON.parse(JSON.stringify(db));
+  retryDb.draw = {};
+  failed.forEach(g => retryDb.draw[g] = db.draw[g]);
+
+  fetch(API_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action:'notifyvk', data: retryDb })
+  });
+  showToast(`Повторяю для ${failed.length}. Обновлённый отчёт появится через минуту`);
+  setTimeout(() => pullRemote(false), 50000);
+  setTimeout(() => pullRemote(false), 90000);
+}
+
+/* Живой отчёт VK-рассылки: у кого доставлено, у кого ошибка */
+function renderVkStatus(){
+  const box = document.getElementById('vkStatusBlock');
+  if (!box) return;
+  if (!vkStatus || !vkStatus.per){
+    box.innerHTML = '<p class="hint">Статус VK-рассылки появится здесь после первой отправки — обновится сам.</p>';
     return;
   }
-  showNotice(name);
+  const rows = Object.keys(vkStatus.per).map(g => {
+    const s = vkStatus.per[g];
+    return s.ok
+      ? `<div class="pair-line">✅ <b>${g}</b> — сообщение доставлено в личку</div>`
+      : `<div class="pair-line">⚠️ <b>${g}</b> — не ушло: ${String(s.error || 'ошибка').replace(/</g,'&lt;')}</div>`;
+  }).join('');
+  const failedCount = Object.values(vkStatus.per).filter(s => !s.ok).length;
+  const hint = failedCount
+    ? '<p class="hint">Не ушедшим чаще всего нужно нажать «Разрешить сообщения» в группе — после этого жмите «Повторить VK для ошибок».</p>'
+    : '<p class="hint">Все доставлены! 🎉</p>';
+  box.innerHTML = `<p class="hint">Отчёт VK-рассылки от ${vkStatus.time || ''}:</p>${rows}${hint}`;
 }
 
-function showNotice(name){
-  const db = loadDB();
-  const a = db.draw ? db.draw[name] : null;
-  document.getElementById('letterName').textContent = name || 'друг';
-  document.getElementById('assigneeName').textContent = a || 'Жеребьёвка ещё не проводилась';
-  const target = a ? ensureUser(db.users[a]) : null;
-  const box = document.getElementById('letterWishlistItems');
-  if (!target || !target.wishes.length){
-    box.innerHTML = '<div class="wish-list-empty">Вишлист подопечного пока пуст — выбери подарок сам! 🎅</div>';
-  } else {
-    box.innerHTML = target.wishes.map((w, i) =>
-      '<div class="wish-list-item">' +
-      (w.img ? '<img src="' + escapeHtml(w.img) + '" alt="подарок">' : '') +
-      '<div class="wish-list-info">' +
-      (w.link ? '<a href="' + escapeHtml(w.link) + '" target="_blank">Подарок ' + (i+1) + ' — открыть ссылку</a>' : '<b>Подарок ' + (i+1) + '</b> <span class="wish-list-note">(без ссылки — интрига)</span>') +
-      (w.note ? '<div class="wish-list-note">📝 Заметка: ' + escapeHtml(w.note) + '</div>' : '') +
-      (w.wish ? '<div class="wish-list-note" style="color:#a5641c;">💝 Пожелание: ' + escapeHtml(w.wish) + '</div>' : '') +
-      '</div></div>').join('');
+function vkEsc(name){
+  return String(name).replace(/[^a-zA-Zа-яА-Я0-9]/g, '_');
+}
+
+/* Ёлочное сообщение для VK (запасной ручной вариант) */
+function buildMessage(giver, recipient, db){
+  const r = db.users[recipient] || {};
+  const wishes = (r.wishes || []).map((w,i) =>
+    `${i + 1}️⃣ ${w.link || 'без ссылки'}${w.note ? '\n   📝 Заметка: ' + w.note : ''}${w.wish ? '\n   💝 Пожелание: ' + w.wish : ''}`).join('\n\n');
+  return `🎄🎁 Ты — Тайный Санта! 🎄🎁\n\n` +
+    `Жеребьёвка прошла, и твоя миссия на Новый год:\n` +
+    `✨ Ты даришь подарок: ${recipient} ✨\n\n` +
+    (r.addr ? `📍 Куда дарить (ПВЗ):\n${r.addr}\n\n` : '') +
+    (wishes ? `🎁 Вишлист получателя:\n${wishes}` : '🎁 Вишлист получателя пока пуст — выбери подарок сам!');
+}
+
+function renderNotify(db){
+  const box = document.getElementById('notifyBlock');
+  const keys = Object.keys(db.draw || {});
+  if (!keys.length){
+    box.innerHTML = '<p class="hint">Уведомления появятся после жеребьёвки.</p>';
+    return;
   }
-  document.getElementById('noticeCopyBtn').setAttribute('data-name', name || '');
-    const tgt = target; // target уже определён выше в showNotice
-  const nB = document.getElementById('noticeVKBtn');
-  nB.innerHTML = (tgt && tgt.vk)
-    ? '<a class="letter-btn" style="text-decoration:none;margin-top:6px;padding:10px 22px;font-size:.85em" href="' + escapeHtml(tgt.vk) + '" target="_blank">Написать подопечному в ВК</a>'
-    : '<p class="hint" style="color:#8a7a55">Подопечный не оставил ссылку ВК — спроси в общем чате.</p>';
-  document.getElementById('santaLetterModal').classList.add('show');
+
+  box.innerHTML = keys.map(giver => {
+    const u = db.users[giver] || {};
+    const vk = u.vk || '';
+    const msg = buildMessage(giver, db.draw[giver], db);
+    const id = vkEsc(giver);
+    const vkHref = vk ? (vk.startsWith('http') ? vk : 'https://' + vk) : '';
+
+    return `<div class="pair-line" style="padding:14px 0;">
+      <b>${giver}</b> дарит <b>${db.draw[giver]}</b>
+      <div class="notify-msg">${msg.replace(/</g,'&lt;')}</div>
+      <div class="notify-actions">
+        <button class="ghost admin-btn" style="margin-top:0" onclick="copyAndOpen(this,'ta_${id}','${vkHref.replace(/'/g,"\\'")}')">Скопировать и открыть чат VK</button>
+        ${vk
+          ? `<a class="ghost admin-btn" style="margin-top:0" href="${vkHref}" target="_blank">Открыть VK</a>`
+          : '<span class="hint" style="margin-top:0;padding:4px 0;">нет VK-ссылки</span>'}
+      </div>
+      <textarea id="ta_${id}" class="hidden-clipboard">${msg}</textarea>
+    </div>`;
+  }).join('');
 }
 
-function buildNoticeText(name, assignment){
-  const db = loadDB();
-  const target = ensureUser(db.users[assignment]);
-  let t = '🎄 С НОВЫМ ГОДОМ! 🎄\nТайный Санта · сезон 2026 · Скоттерсон\n\nПривет, ' + name + '!\nЖеребьёвка прошла! Ты даришь подарок: ' + assignment + '\n\n🎁 Вишлист подопечного:\n';
-  if (!target.wishes.length){
-    t += '— вишлист пока пуст, выбери подарок сам!\n';
-  } else {
-    target.wishes.forEach((w, i) => {
-      t += (i + 1) + '. ' + (w.link ? w.link : '(без ссылки)');
-      if (w.note) t += ' — Заметка: ' + w.note;
-      if (w.wish) t += ' — Пожелание: ' + w.wish;
-      t += '\n';
+function copyAndOpen(btn, taId, vkHref){
+  const ta = document.getElementById(taId);
+  if (!ta) return;
+  const send = () => {
+    btn.textContent = 'Готово — вставь в чат';
+    setTimeout(() => btn.textContent = 'Скопировать и открыть чат VK', 2500);
+    if (vkHref) window.open(vkHref, '_blank');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(send).catch(() => {
+      ta.select(); document.execCommand('copy'); send();
     });
+  } else {
+    ta.select(); document.execCommand('copy'); send();
   }
-  
-if (target.vk) t += '\nСтраница подопечного в ВК: ' + target.vk + '\n';
-  t += '\nХрани в секрете, кому ты даришь! ✨';
-  return t;
-}
-
-function copyNotice(){
-  const name = document.getElementById('noticeCopyBtn').getAttribute('data-name') || (currentUser && currentUser.name) || '';
-  const db = loadDB();
-  const a = db.draw ? db.draw[name] : null;
-  if (!a) return showToast('Жеребьёвка ещё не проводилась');
-  const text = buildNoticeText(name, a);
-  navigator.clipboard.writeText(text).then(() => {
-    showToast('Текст скопирован — вставь в сообщение ВК');
-  }).catch(() => showToast('Браузер не дал скопировать — выдели текст вручную'));
-}
-
-function sendVK(name){
-  const db = loadDB();
-  const a = db.draw ? db.draw[name] : null;
-  if (!a) return showToast('У «' + name + '» нет пары — сначала жеребьёвка');
-  const text = buildNoticeText(name, a);
-  navigator.clipboard.writeText(text).then(() => {
-    showToast('Текст для ' + name + ' скопирован — вставь в личку ВК');
-    window.open('https://vk.com/im', '_blank');
-  }).catch(() => showToast('Не удалось скопировать — проверь вручную'));
-}
-
-function closeSantaLetter(e){
-  if (e) e.stopPropagation();
-  document.getElementById('santaLetterModal').classList.remove('show');
-}
-document.getElementById('santaLetterModal').addEventListener('click', e => {
-  if (e.target === e.currentTarget) closeSantaLetter();
-});
-
-/* Автоуведомление: показывается один раз после жеребьёвки,
-   но кнопка «Моя миссия» остаётся в кабинете навсегда */
-function letterKey(name, assignment){ return 'noticeSeen_' + name + '_' + assignment; }
-function checkAutoLetter(){
-  if (!currentUser || currentUser.__admin) return;
-  const db = loadDB();
-  const a = db.draw ? db.draw[currentUser.name] : null;
-  if (!a) return;
-  if (localStorage.getItem(letterKey(currentUser.name, a))) return;
-  try { localStorage.setItem(letterKey(currentUser.name, a), '1'); } catch(e){}
-  showNotice(currentUser.name);
-  showToast('🎁 Прилетело уведомление от Санты!');
 }
 
 /* ================= ЖЕРЕБЬЁВКА ================= */
@@ -1004,6 +1313,7 @@ function runDraw(){
   const db = loadDB();
   const names = Object.keys(db.users);
   if (names.length < 2) return showMsg('drawMsg','Нужно минимум 2 участника', false);
+
   const shuffled = [...names];
   for (let i = shuffled.length - 1; i > 0; i--){
     const j = Math.floor(Math.random() * (i + 1));
@@ -1011,24 +1321,33 @@ function runDraw(){
   }
   const draw = {};
   for (let i = 0; i < names.length; i++) draw[shuffled[i]] = shuffled[(i + 1) % names.length];
-  db.draw = draw; saveDB(db);
-  showMsg('drawMsg','Жеребьёвка проведена! У каждого участника уведомление «Моя миссия» — не исчезает. Разошли тексты по ВК кнопкой «📋»', true);
+  db.draw = draw;
+  saveDB(db);
+  showMsg('drawMsg','Жеребьёвка проведена и сохранена в облако. Разошлите уведомления: письма на почту и/или сообщения в VK', true);
   renderAdmin();
+  renderNotify(db);
 }
+
 function resetDraw(){
   const db = loadDB();
   if (!Object.keys(db.draw).length) return showMsg('drawMsg','Жеребьёвка и так не проводилась', false);
   if (!confirm('Сбросить результаты жеребьёвки?')) return;
-  db.draw = {}; saveDB(db);
+  db.draw = {};
+  saveDB(db);
   showMsg('drawMsg','Результаты сброшены. Можно тасовать заново', true);
-  renderAdmin(); showToast('Результаты жеребьёвки сброшены');
+  renderAdmin();
+  renderNotify(db);
+  showToast('Результаты жеребьёвки сброшены');
 }
 
 /* ================= СТАРТ ================= */
 pullRemote(true);
+
+/* Мусорные записи без имени (undefined, пустые) в панель не попадают */
 if (dbCache.users){
   ['undefined', 'null', ''].forEach(k => delete dbCache.users[k]);
 }
+
 restoreSession();
 setInterval(() => pullRemote(false), 30000);
 window.addEventListener('focus', () => pullRemote(false));
@@ -1039,11 +1358,13 @@ window.addEventListener('focus', () => pullRemote(false));
 (function addEyeToggles(){
   const EYE_OPEN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffe9b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
   const EYE_SHUT = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5c95c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
   document.querySelectorAll('input[type="password"]').forEach(inp => {
     const wrap = document.createElement('div');
     wrap.className = 'pass-wrap';
     inp.parentNode.insertBefore(wrap, inp);
     wrap.appendChild(inp);
+
     const eye = document.createElement('button');
     eye.type = 'button';
     eye.className = 'pass-toggle';
