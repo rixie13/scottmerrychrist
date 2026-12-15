@@ -65,6 +65,7 @@ hr{border:none;border-top:1px solid rgba(255,255,255,.09);margin:22px 0}
 .user-block{background:rgba(5,9,20,.25);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px;margin-top:16px}
 .user-info{font-size:.9em;color:var(--muted);line-height:1.7;margin-top:6px}
 .user-info b{color:var(--text)}
+.user-info a{color:var(--accent);word-break:break-all}
 .user-info .copy-addr{margin:4px 0 0 8px;padding:2px 10px;font-size:.78em;cursor:pointer}
 .adm-cover{width:100%;max-height:260px;object-fit:cover;border-radius:14px;border:1px solid rgba(245,201,92,.4);margin-top:12px;display:block}
 .assign{background:linear-gradient(120deg,rgba(245,201,92,.1),rgba(255,140,150,.06));border:1px dashed rgba(245,201,92,.5);border-radius:16px;padding:18px;margin-top:10px;font-size:1.12em}
@@ -81,7 +82,6 @@ details.adv summary:hover{color:var(--gold-soft)}
 .admin-btn{margin-top:8px;padding:6px 14px;font-size:.78em}
 .letter-btn{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:14px 30px;border:none;border-radius:16px;cursor:pointer;font-size:1em;font-weight:700;color:#1a1206;background:linear-gradient(180deg,#ffe9a8,#f0bd4e);box-shadow:0 6px 22px rgba(240,189,78,.35);transition:all .25s}
 .letter-btn:hover{filter:brightness(1.08);transform:translateY(-3px) scale(1.02)}
-/* ===== УВЕДОМЛЕНИЕ ПОСЛЕ ЖЕРЕБЬЁВКИ (вместо письма) ===== */
 .letter-modal{position:fixed;inset:0;z-index:9999;background:rgba(3,6,14,.88);backdrop-filter:blur(10px);display:flex;justify-content:center;align-items:center;padding:16px;opacity:0;visibility:hidden;transition:all .3s ease}
 .letter-modal.show{opacity:1;visibility:visible}
 .notice-card{position:relative;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#fffdf5,#faf3df);color:#3d3524;text-align:center;border-radius:18px;padding:30px 24px 24px;box-shadow:0 18px 60px rgba(0,0,0,.6);animation:cardIn .35s ease}
@@ -143,8 +143,8 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
 <!-- ======== УВЕДОМЛЕНИЕ ПОСЛЕ ЖЕРЕБЬЁВКИ ======== -->
 <div id="santaLetterModal" class="letter-modal">
   <div class="notice-card">
-    <button class="close-letter-btn" onclick="closeSantaLetter(event)">✕ Закрыть</button>
-    <div class="n-icon">🎄</div>
+    <button class="close-letter-btn" onclick="closeSantaLetter(event)">&#10005; Закрыть</button>
+    <div class="n-icon">&#127882;</div>
     <h1 class="n-title">Жеребьёвка прошла!</h1>
     <div class="lc-sub">Тайный Санта · сезон 2026 · Скоттерсон</div>
     <p>Привет, <b id="letterName">друг</b>!</p>
@@ -153,13 +153,14 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
       <span class="gh-name" id="assigneeName">…</span>
     </div>
     <div class="wish-list-box">
-      <div class="wl-title">🎁 Вишлист подопечного</div>
+      <div class="wl-title">Вишлист подопечного</div>
       <div id="letterWishlistItems"></div>
     </div>
-    <p class="n-end">Храни в секрете, кому ты даришь, и выбери подарок с душой ✨</p>
-    <button class="letter-btn" style="margin-top:8px" id="noticeCopyBtn" onclick="copyNotice()">📋 Скопировать сообщение для ВК</button>
+    <p class="n-end">Храни в секрете, кому ты даришь, и выбери подарок с душой</p>
+    <button class="letter-btn" style="margin-top:8px" id="noticeCopyBtn" onclick="copyNotice()">Скопировать сообщение для ВК</button>
+    <div id="noticeVKBtn"></div>
     <p class="hint" style="color:#8a7a55">Текст скопируется — вставь его человеку в личку ВК, если уведомление не долетело.</p>
-    <div class="letter-footer">❄️ ❄️ ❄️<br>С любовью, Тайный Санта</div>
+    <div class="letter-footer">С любовью, Тайный Санта</div>
   </div>
 </div>
 
@@ -224,6 +225,8 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
       </select>
       <label>Адрес (ближайший ПВЗ)</label>
       <textarea id="addr" rows="2" placeholder="Город, улица, адрес ПВЗ"></textarea>
+      <label>Ссылка на твою страницу ВК (чтобы Санта мог написать)</label>
+      <input id="vkLink" placeholder="https://vk.com/твой_id или https://vk.com/имя">
       <hr>
       <label>Секретное слово (для восстановления пароля)</label>
       <input id="mySecret" type="password" placeholder="Задайте или обновите">
@@ -258,7 +261,7 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
     <div class="card" style="text-align:center;">
       <h2>Твой тайный санта</h2>
       <div class="assign" id="myAssign">Пока секрет: админ ещё не тасовал шапки. Жди жеребьёвку!</div>
-      <button class="letter-btn" onclick="openSantaLetter()">🎁 Моя миссия</button>
+      <button class="letter-btn" onclick="openSantaLetter()">Моя миссия</button>
       <p class="hint">Уведомление не исчезает: закрыл — открой снова в любой момент, пока админ не сбросил жеребьёвку.</p>
     </div>
 
@@ -269,7 +272,7 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
   <div id="adminPanel" class="hidden">
     <div class="card">
       <h2>Панель верховного босса</h2>
-      <p class="hint">Здесь видно ВСЁ: имена, картинки, адреса ПВЗ и вишлисты всех участников — с любого устройства. Данные приходят из Google-скрипта и автообновляются каждые 30 секунд.</p>
+      <p class="hint">Здесь видно ВСЁ: имена, картинки, адреса ПВЗ, ссылки ВК и вишлисты всех участников — с любого устройства. Данные приходят из Google-скрипта и автообновляются каждые 30 секунд.</p>
       <button class="ghost admin-btn" onclick="refreshAdmin()">Обновить данные сейчас</button>
     </div>
 
@@ -293,7 +296,7 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
         <button onclick="runDraw()">Тасовать шапки!</button>
         <button class="ghost" onclick="resetDraw()">Сбросить результаты</button>
       </div>
-      <p class="hint">После жеребьёвки у каждого участника в кабинете появится уведомление «Моя миссия» — оно не исчезает. Кнопка «👁 миссия» в карточке открывает уведомление любого участника, а «📋 ВК» копирует готовый текст и открывает сообщения ВК — отправь вручную, если у кого-то не долетело.</p>
+      <p class="hint">После жеребьёвки у каждого участника в кабинете появится уведомление «Моя миссия» — оно не исчезает. Кнопка «миссия» в карточке открывает уведомление любого участника, а «скопировать для ВК» копирует готовый текст и открывает сообщения ВК — отправь вручную, если у кого-то не долетело.</p>
       <div id="drawMsg" class="msg"></div>
       <div id="drawResult"></div>
     </div>
@@ -318,8 +321,9 @@ let dbCache = loadLocal();
 window.addEventListener('error', e => { if (e && e.message) showToast('Ошибка: ' + e.message); });
 
 function ensureUser(u){
-  if (!u || typeof u !== 'object') return { pass:'', secret:'', mp:'Wildberries', addr:'', wishes:[] };
-  u.pass = u.pass || ''; u.secret = u.secret || ''; u.mp = u.mp || 'Wildberries'; u.addr = u.addr || '';
+  if (!u || typeof u !== 'object') return { pass:'', secret:'', mp:'Wildberries', addr:'', vk:'', wishes:[] };
+  u.pass = u.pass || ''; u.secret = u.secret || ''; u.mp = u.mp || 'Wildberries';
+  u.addr = u.addr || ''; u.vk = u.vk || '';
   u.wishes = Array.isArray(u.wishes) ? u.wishes : [];
   return u;
 }
@@ -359,7 +363,8 @@ function sanitizeDB(db){
     if (target){
       const t = db.users[target];
       t.addr = t.addr || b.addr || ''; t.pass = t.pass || b.pass || '';
-      t.secret = t.secret || b.secret || ''; t.wishes = (t.wishes || []).concat(b.wishes || []);
+      t.secret = t.secret || b.secret || ''; t.vk = t.vk || b.vk || '';
+      t.wishes = (t.wishes || []).concat(b.wishes || []);
       showToast('Данные безымянной записи перенесены: ' + target);
     }
     delete db.users[g]; changed = true;
@@ -435,6 +440,7 @@ function openUserPanel(name){
   document.getElementById('userName').textContent = name;
   document.getElementById('mp').value = currentUser.mp;
   document.getElementById('addr').value = currentUser.addr;
+  document.getElementById('vkLink').value = currentUser.vk || '';
   document.getElementById('mySecret').value = currentUser.secret;
   renderMyWishes(); renderMyAssign();
   showToast('С возвращением, ' + name + '!');
@@ -575,7 +581,7 @@ function loginOrRegister(){
     if (db.users[name].pass !== pass) return showMsg('authMsg','Пароль неверный (если забыли — ниже есть «Забыли пароль?»)', false);
   } else {
     const secret = document.getElementById('loginSecret').value.trim();
-    db.users[name] = ensureUser({ pass, secret, mp:'Wildberries', addr:'', wishes:[] });
+    db.users[name] = ensureUser({ pass, secret, mp:'Wildberries', addr:'', vk:'', wishes:[] });
     saveDB(db);
     showToast('Добро пожаловать в игру, ' + name + '!');
   }
@@ -647,6 +653,7 @@ function saveProfile(){
   try {
     currentUser.mp = document.getElementById('mp').value;
     currentUser.addr = document.getElementById('addr').value.trim();
+    currentUser.vk = document.getElementById('vkLink').value.trim();
     const sec = document.getElementById('mySecret').value.trim();
     if (sec) currentUser.secret = sec;
     const db = loadDB();
@@ -771,7 +778,7 @@ function wishHTML(w, canDelete, idx){
   if (w.link) h += '<a href="' + escapeHtml(w.link) + '" target="_blank">Ссылка на товар</a>';
   else h += '<span class="small">ссылки нет — интрига</span>';
   if (w.note) h += '<div class="small">Заметка: ' + escapeHtml(w.note) + '</div>';
-  if (w.wish) h += '<div class="small" style="color:var(--gold-soft)">💝 Пожелание: ' + escapeHtml(w.wish) + '</div>';
+  if (w.wish) h += '<div class="small" style="color:var(--gold-soft)">&#128157; Пожелание: ' + escapeHtml(w.wish) + '</div>';
   if (canDelete) h += '<button class="red" style="margin-top:8px;padding:6px 14px;font-size:.75em" onclick="removeWish(' + idx + ')">Удалить</button>';
   h += '</div></div>';
   return h;
@@ -787,10 +794,16 @@ function renderMyAssign(){
   const db = loadDB();
   const box = document.getElementById('myAssign');
   const a = db.draw ? db.draw[currentUser.name] : null;
-  if (a)
-    box.innerHTML = 'Жеребьёвка прошла! Ты даришь подарок: <b>' + escapeHtml(a) + '</b>. Открой «Моя миссия» — там вишлист. Веди себя естественно 🤫';
-  else
+  if (a){
+    const target = ensureUser(db.users[a]);
+    const vkBtn = target.vk
+      ? '<a class="letter-btn" style="text-decoration:none;margin-top:12px;padding:10px 22px;font-size:.85em" href="' + escapeHtml(target.vk) + '" target="_blank">Написать в ВК</a>'
+      : '';
+    box.innerHTML = 'Жеребьёвка прошла! Ты даришь подарок: <b>' + escapeHtml(a) + '</b>.<br>Открой «Моя миссия» — там вишлист. Веди себя естественно' +
+      (vkBtn ? '<br>' + vkBtn : '<div class="hint">Подопечный не оставил ссылку ВК — спроси у него в общем чате</div>');
+  } else {
     box.innerHTML = 'Пока секрет: админ ещё не тасовал шапки. Жди жеребьёвку!';
+  }
 }
 
 /* ================= АДМИНКА ================= */
@@ -856,16 +869,17 @@ function renderAdmin(){
         const cover = u.wishes.find(w => w.img);
         const pair = db.draw[name] || null;
         let h = '<div class="user-block">';
-        h += '<h3 class="user">👤 ' + escapeHtml(name) + ' · <span class="adm-pass">пароль: ' + escapeHtml(u.pass || '—') + '</span></h3>';
+        h += '<h3 class="user">' + escapeHtml(name) + ' · <span class="adm-pass">пароль: ' + escapeHtml(u.pass || '—') + '</span></h3>';
         h += '<div class="user-info">Маркетплейс: <b>' + escapeHtml(u.mp) + '</b><br>Адрес (ПВЗ): <b>' + (u.addr ? escapeHtml(u.addr) : 'инкогнито') + '</b>' +
              (u.addr ? '<button class="ghost admin-btn copy-addr" style="margin-top:0" onclick="copyText(this, \'' + escapeHtml(u.addr).replace(/'/g,"\\'") + '\')">скопировать адрес</button>' : '') +
+             '<br>ВК: ' + (u.vk ? '<a href="' + escapeHtml(u.vk) + '" target="_blank">' + escapeHtml(u.vk) + '</a>' : '<b>не указан</b>') +
              '<br>Пара: <b>' + (pair ? escapeHtml(pair) : 'не назначена') + '</b></div>';
         if (cover && cover.img) h += '<img class="adm-cover" src="' + cover.img + '" alt="обложка вишлиста">';
         h += u.wishes.length ? u.wishes.map(w => wishHTML(w, false, -1)).join('') : '<p class="hint">вишлист пуст — участник ещё ничего не добавил</p>';
         h += '<button class="ghost admin-btn" onclick="resetUserPass(\'' + name.replace(/'/g,"\\'") + '\')">сбросить пароль</button>' +
              '<button class="red admin-btn" onclick="deleteUser(\'' + name.replace(/'/g,"\\'") + '\')">удалить участника</button>' +
-             '<button class="letter-btn admin-btn" style="padding:6px 14px;font-size:.78em;margin-top:8px;box-shadow:none;" onclick="openSantaLetter(\'' + name.replace(/'/g,"\\'") + '\')">👁 миссия</button>' +
-             '<button class="ghost admin-btn" style="margin-top:8px" onclick="sendVK(\'' + name.replace(/'/g,"\\'") + '\')">📋 ВК</button>';
+             '<button class="letter-btn admin-btn" style="padding:6px 14px;font-size:.78em;margin-top:8px;box-shadow:none;" onclick="openSantaLetter(\'' + name.replace(/'/g,"\\'") + '\')">миссия</button>' +
+             '<button class="ghost admin-btn" style="margin-top:8px" onclick="sendVK(\'' + name.replace(/'/g,"\\'") + '\')">скопировать для ВК</button>';
         h += '</div>';
         return h;
       }).join('')
@@ -874,7 +888,7 @@ function renderAdmin(){
   const keys = Object.keys(db.draw);
   res.innerHTML = keys.length
     ? keys.map(k => '<div class="pair-line"><b>' + escapeHtml(k) + '</b> дарит: <b>' + escapeHtml(db.draw[k]) + '</b>' +
-        '<button class="ghost admin-btn" style="margin-top:4px" onclick="sendVK(\'' + k.replace(/'/g,"\\'") + '\')">📋 скопировать для ВК</button></div>').join('')
+        '<button class="ghost admin-btn" style="margin-top:4px" onclick="sendVK(\'' + k.replace(/'/g,"\\'") + '\')">скопировать для ВК</button></div>').join('')
     : '<p class="hint">Жеребьёвка не проводилась.</p>';
 }
 
@@ -901,25 +915,29 @@ function showNotice(name){
   const target = a ? ensureUser(db.users[a]) : null;
   const box = document.getElementById('letterWishlistItems');
   if (!target || !target.wishes.length){
-    box.innerHTML = '<div class="wish-list-empty">Вишлист подопечного пока пуст — выбери подарок сам! 🎅</div>';
+    box.innerHTML = '<div class="wish-list-empty">Вишлист подопечного пока пуст — выбери подарок сам!</div>';
   } else {
     box.innerHTML = target.wishes.map((w, i) =>
       '<div class="wish-list-item">' +
       (w.img ? '<img src="' + escapeHtml(w.img) + '" alt="подарок">' : '') +
       '<div class="wish-list-info">' +
       (w.link ? '<a href="' + escapeHtml(w.link) + '" target="_blank">Подарок ' + (i+1) + ' — открыть ссылку</a>' : '<b>Подарок ' + (i+1) + '</b> <span class="wish-list-note">(без ссылки — интрига)</span>') +
-      (w.note ? '<div class="wish-list-note">📝 Заметка: ' + escapeHtml(w.note) + '</div>' : '') +
-      (w.wish ? '<div class="wish-list-note" style="color:#a5641c;">💝 Пожелание: ' + escapeHtml(w.wish) + '</div>' : '') +
+      (w.note ? '<div class="wish-list-note">&#128221; Заметка: ' + escapeHtml(w.note) + '</div>' : '') +
+      (w.wish ? '<div class="wish-list-note" style="color:#a5641c;">&#128157; Пожелание: ' + escapeHtml(w.wish) + '</div>' : '') +
       '</div></div>').join('');
   }
   document.getElementById('noticeCopyBtn').setAttribute('data-name', name || '');
+  const nB = document.getElementById('noticeVKBtn');
+  nB.innerHTML = (target && target.vk)
+    ? '<a class="letter-btn" style="text-decoration:none;margin-top:6px;padding:10px 22px;font-size:.85em" href="' + escapeHtml(target.vk) + '" target="_blank">Написать подопечному в ВК</a>'
+    : '<p class="hint" style="color:#8a7a55">Подопечный не оставил ссылку ВК — спроси в общем чате.</p>';
   document.getElementById('santaLetterModal').classList.add('show');
 }
 
 function buildNoticeText(name, assignment){
   const db = loadDB();
   const target = ensureUser(db.users[assignment]);
-  let t = '🎄 С НОВЫМ ГОДОМ! 🎄\nТайный Санта · сезон 2026 · Скоттерсон\n\nПривет, ' + name + '!\nЖеребьёвка прошла! Ты даришь подарок: ' + assignment + '\n\n🎁 Вишлист подопечного:\n';
+  let t = 'С НОВЫМ ГОДОМ!\nТайный Санта · сезон 2026 · Скоттерсон\n\nПривет, ' + name + '!\nЖеребьёвка прошла! Ты даришь подарок: ' + assignment + '\n\nВишлист подопечного:\n';
   if (!target.wishes.length){
     t += '— вишлист пока пуст, выбери подарок сам!\n';
   } else {
@@ -930,7 +948,8 @@ function buildNoticeText(name, assignment){
       t += '\n';
     });
   }
-  t += '\nХрани в секрете, кому ты даришь! ✨';
+  if (target.vk) t += '\nСтраница подопечного в ВК: ' + target.vk + '\n';
+  t += '\nХрани в секрете, кому ты даришь!';
   return t;
 }
 
@@ -975,7 +994,7 @@ function checkAutoLetter(){
   if (localStorage.getItem(letterKey(currentUser.name, a))) return;
   try { localStorage.setItem(letterKey(currentUser.name, a), '1'); } catch(e){}
   showNotice(currentUser.name);
-  showToast('🎁 Прилетело уведомление от Санты!');
+  showToast('Прилетело уведомление от Санты!');
 }
 
 /* ================= ЖЕРЕБЬЁВКА ================= */
@@ -991,7 +1010,7 @@ function runDraw(){
   const draw = {};
   for (let i = 0; i < names.length; i++) draw[shuffled[i]] = shuffled[(i + 1) % names.length];
   db.draw = draw; saveDB(db);
-  showMsg('drawMsg','Жеребьёвка проведена! У каждого участника уведомление «Моя миссия» — не исчезает. Разошли тексты по ВК кнопкой «📋»', true);
+  showMsg('drawMsg','Жеребьёвка проведена! У каждого участника уведомление «Моя миссия» — не исчезает. Разошли тексты по ВК кнопкой «скопировать для ВК»', true);
   renderAdmin();
 }
 function resetDraw(){
