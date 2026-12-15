@@ -81,35 +81,20 @@ details.adv summary:hover{color:var(--gold-soft)}
 .admin-btn{margin-top:8px;padding:6px 14px;font-size:.78em}
 .letter-btn{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:14px 30px;border:none;border-radius:16px;cursor:pointer;font-size:1em;font-weight:700;color:#1a1206;background:linear-gradient(180deg,#ffe9a8,#f0bd4e);box-shadow:0 6px 22px rgba(240,189,78,.35);transition:all .25s}
 .letter-btn:hover{filter:brightness(1.08);transform:translateY(-3px) scale(1.02)}
-.letter-modal{position:fixed;inset:0;z-index:9999;background:rgba(3,6,14,.88);backdrop-filter:blur(10px);display:flex;justify-content:center;align-items:center;opacity:0;visibility:hidden;transition:all .3s ease}
+/* ===== УВЕДОМЛЕНИЕ ПОСЛЕ ЖЕРЕБЬЁВКИ (вместо письма) ===== */
+.letter-modal{position:fixed;inset:0;z-index:9999;background:rgba(3,6,14,.88);backdrop-filter:blur(10px);display:flex;justify-content:center;align-items:center;padding:16px;opacity:0;visibility:hidden;transition:all .3s ease}
 .letter-modal.show{opacity:1;visibility:visible}
-.letter-container{position:relative;width:100%;max-width:500px;height:min(640px,92vh);display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1200px}
-.envelope-outer{position:absolute;width:92%;height:64%;display:flex;justify-content:center;align-items:center;cursor:pointer;transition:opacity .4s;z-index:10}
-.envelope-inner{position:relative;width:100%;height:100%;background:linear-gradient(160deg,#fdf9ef,#f1e9d6);border-radius:10px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.6);transform-style:preserve-3d;animation:envIn .5s ease}
-@keyframes envIn{from{transform:translateY(30px) scale(.9);opacity:0}}
-.envelope-flap{position:absolute;top:0;left:0;width:100%;height:50%;background:linear-gradient(180deg,#efe6cf,#e3d7bb);border-bottom:2px solid #d3c4a0;transform-origin:top center;z-index:5;transition:transform .5s cubic-bezier(.175,.885,.32,1.275);clip-path:polygon(0 0,50% 62%,100% 0)}
-.envelope-flap::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 60%)}
-.envelope-body{position:absolute;bottom:0;left:0;width:100%;height:50%;display:flex;align-items:center;justify-content:center;padding:20px;z-index:4;transition:opacity .25s}
-.envelope-outer.open .envelope-flap{transform:rotateX(-180deg);z-index:2}
-.envelope-outer.open .envelope-body{opacity:0}
-.envelope-outer.open{cursor:default}
-.letter-preview{text-align:center;color:#4a4232}
-.letter-preview .pv-title{font-size:.8em;letter-spacing:3px;text-transform:uppercase;color:#a29372;margin-bottom:8px}
-.letter-preview p{margin:4px 0;font-size:1.05em}
-.letter-preview b{color:#8a6d1f}
-.seal-wrapper{position:absolute;top:50%;left:50%;transform:translate(-50%,-38%);z-index:6;animation:sealPulse 2.4s infinite alternate}
-@keyframes sealPulse{from{filter:drop-shadow(0 0 3px rgba(191,120,42,.4))}to{filter:drop-shadow(0 0 12px rgba(191,120,42,.8))}}
-.wax-seal{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d99a4e,#a5641c 70%);display:flex;justify-content:center;align-items:center;color:#fff3d9;font-weight:800;font-size:1.35em;box-shadow:inset -6px -6px 12px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.35);position:relative;border:3px solid rgba(255,243,217,.35);transition:transform .3s}
-.envelope-outer:hover .wax-seal{transform:scale(1.12)}
-.letter-content{position:absolute;top:0;left:0;width:100%;height:100%;padding:30px 24px 70px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#fffdf5,#faf3df);color:#3d3524;text-align:center;border-radius:10px;z-index:8;transform:scale(.9) translateY(24px);opacity:0;transition:all .45s ease .1s}
-.letter-content.show{transform:scale(1) translateY(0);opacity:1}
-.letter-content h1{color:#8a6d1f;margin-bottom:8px;font-size:1.5em;font-weight:800;background:none;-webkit-text-fill-color:#8a6d1f;animation:none;text-shadow:0 0 14px rgba(245,201,92,.45)}
-.letter-content .lc-sub{color:#a29372;font-size:.9em;margin-bottom:16px}
-.letter-content p{line-height:1.65;margin-bottom:12px}
-.letter-content b{color:#8a6d1f}
-.gift-hint{background:rgba(245,201,92,.14);border:1.5px dashed #c9a94e;padding:16px 18px;border-radius:14px;margin:14px 0 6px;width:100%}
+.notice-card{position:relative;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#fffdf5,#faf3df);color:#3d3524;text-align:center;border-radius:18px;padding:30px 24px 24px;box-shadow:0 18px 60px rgba(0,0,0,.6);animation:cardIn .35s ease}
+@keyframes cardIn{from{transform:translateY(26px) scale(.95);opacity:0}}
+.n-icon{font-size:2.6em}
+.n-title{color:#8a6d1f;font-size:1.5em;font-weight:800;margin:6px 0 4px;background:none;-webkit-text-fill-color:#8a6d1f;animation:none}
+.lc-sub{color:#a29372;font-size:.9em;margin-bottom:14px}
+.notice-card p{line-height:1.65;margin-bottom:10px}
+.notice-card b{color:#8a6d1f}
+.gift-hint{background:rgba(245,201,92,.14);border:1.5px dashed #c9a94e;padding:14px 18px;border-radius:14px;margin:12px 0}
+.gift-hint .gh-label{font-size:.78em;letter-spacing:2px;text-transform:uppercase;color:#a29372}
 .gift-hint .gh-name{font-size:1.35em;font-weight:800;color:#8a6d1f;display:block;margin-top:4px}
-.wish-list-box{background:rgba(255,255,255,.55);border:1px solid rgba(201,169,78,.4);border-radius:14px;padding:16px;margin-top:16px;width:100%;text-align:left}
+.wish-list-box{background:rgba(255,255,255,.55);border:1px solid rgba(201,169,78,.4);border-radius:14px;padding:16px;margin-top:14px;width:100%;text-align:left}
 .wish-list-box .wl-title{font-weight:700;color:#8a6d1f;margin-bottom:10px;font-size:1em;text-align:center}
 .wish-list-item{display:flex;gap:12px;align-items:flex-start;background:rgba(245,201,92,.09);border:1px solid rgba(201,169,78,.25);border-radius:12px;padding:10px;margin-bottom:10px}
 .wish-list-item img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex-shrink:0;border:1px solid rgba(201,169,78,.5)}
@@ -118,9 +103,10 @@ details.adv summary:hover{color:var(--gold-soft)}
 .wish-list-info a:hover{text-decoration:underline}
 .wish-list-note{font-size:.82em;color:#6d6047;margin-top:4px}
 .wish-list-empty{text-align:center;color:#6d6047;font-size:.92em}
-.letter-footer{font-size:.8em;color:#a29372;margin-top:20px;letter-spacing:1px;text-align:center}
-.close-letter-btn{position:absolute;bottom:0;margin-top:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);color:#eef2fa;padding:10px 24px;border-radius:50px;cursor:pointer;font-size:.9em;backdrop-filter:blur(6px);transition:all .2s}
-.close-letter-btn:hover{background:rgba(255,255,255,.16);color:var(--gold-soft)}
+.n-end{font-size:.92em}
+.letter-footer{font-size:.8em;color:#a29372;margin-top:16px;letter-spacing:1px;text-align:center}
+.close-letter-btn{position:absolute;top:10px;right:10px;margin:0;background:rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.2);color:#5a4d2e;padding:6px 12px;border-radius:50px;cursor:pointer;font-size:.8em;box-shadow:none}
+.close-letter-btn:hover{background:rgba(0,0,0,.16)}
 .music-btn{position:fixed;bottom:24px;right:24px;z-index:300;width:56px;height:56px;border-radius:50%;border:1px solid rgba(245,201,92,.6);background:rgba(7,11,24,.92);color:var(--gold);font-size:1.3em;margin:0;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:transform .2s}
 .music-btn:hover{transform:scale(1.1)}
 .music-btn.playing{animation:musicPulse 1.4s infinite alternate}
@@ -140,7 +126,7 @@ details.adv summary:hover{color:var(--gold-soft)}
 @keyframes eq{from{height:6px;opacity:.5}to{height:24px;opacity:1}}
 footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color:#3d4a6e;user-select:none;text-transform:uppercase}
 .credits{text-align:center;color:#4a5578;font-size:.8em;margin-top:12px}
-@media (max-width:640px){.card{padding:18px;border-radius:18px}.wrap{padding:16px}.wish-item img{width:64px;height:64px}.audio-panel{width:calc(100vw - 32px);right:16px}.music-btn{right:16px;bottom:18px}.song-toast{left:16px;bottom:18px}.letter-content{padding:22px 16px 64px}.letter-content h1{font-size:1.3em}}
+@media (max-width:640px){.card{padding:18px;border-radius:18px}.wrap{padding:16px}.wish-item img{width:64px;height:64px}.audio-panel{width:calc(100vw - 32px);right:16px}.music-btn{right:16px;bottom:18px}.song-toast{left:16px;bottom:18px}.notice-card{padding:24px 16px 18px}.n-title{font-size:1.3em}}
 </style>
 </head>
 <body>
@@ -154,43 +140,26 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
 </div>
 <div class="song-toast" id="songToast"></div>
 
-<!-- ======== МОДАЛЬНОЕ ОКНО: КОНВЕРТ С ПИСЬМОМ ======== -->
+<!-- ======== УВЕДОМЛЕНИЕ ПОСЛЕ ЖЕРЕБЬЁВКИ ======== -->
 <div id="santaLetterModal" class="letter-modal">
-  <div class="letter-container">
-    <div class="envelope-outer" id="envelopeOuter" onclick="openEnvelope()">
-      <div class="envelope-inner">
-        <div class="envelope-flap"></div>
-        <div class="envelope-body">
-          <div class="letter-preview">
-            <div class="pv-title">Секретное послание</div>
-            <p>Для: <b id="envelopeTo">…</b></p>
-            <p>От: <b>Тайного Санты</b></p>
-            <p class="small" style="color:#a29372;margin-top:10px;">нажми на печать, чтобы вскрыть</p>
-          </div>
-        </div>
-        <div class="seal-wrapper"><div class="wax-seal">S</div></div>
-      </div>
+  <div class="notice-card">
+    <button class="close-letter-btn" onclick="closeSantaLetter(event)">✕ Закрыть</button>
+    <div class="n-icon">🎄</div>
+    <h1 class="n-title">Жеребьёвка прошла!</h1>
+    <div class="lc-sub">Тайный Санта · сезон 2026 · Скоттерсон</div>
+    <p>Привет, <b id="letterName">друг</b>!</p>
+    <div class="gift-hint">
+      <span class="gh-label">Ты даришь подарок</span>
+      <span class="gh-name" id="assigneeName">…</span>
     </div>
-
-    <div class="letter-content" id="letterContent">
-      <h1>🎄 С НОВЫМ ГОДОМ! 🎄</h1>
-      <div class="lc-sub">Тайный Санта · сезон 2026 · Скоттерсон</div>
-      <p>Привет, <b id="letterName">друг</b>!</p>
-      <p>Шапки затасованы, и жеребьёвка определила твою тайную миссию на этот Новый год. Храни её в секрете — никто не должен знать, кому ты даришь!</p>
-      <div class="gift-hint" id="giftHint">
-        <span style="font-size:.8em;letter-spacing:2px;text-transform:uppercase;color:#a29372;">Твоя миссия</span>
-        <span class="gh-name" id="assigneeName">…</span>
-        <span class="small" style="color:#a29372;display:block;margin-top:6px;">ниже — вишлист подопечного 🎁</span>
-      </div>
-      <div class="wish-list-box">
-        <div class="wl-title">🎁 Вишлист подопечного</div>
-        <div id="letterWishlistItems"></div>
-      </div>
-      <p style="font-size:.92em;">Пусть этот подарок попадёт в точку, а год будет полон чудес ✨</p>
-      <div class="letter-footer">❄️ ❄️ ❄️<br>С любовью, Тайный Санта</div>
+    <div class="wish-list-box">
+      <div class="wl-title">🎁 Вишлист подопечного</div>
+      <div id="letterWishlistItems"></div>
     </div>
-
-    <button class="close-letter-btn" onclick="closeSantaLetter(event)">✕ Закрыть письмо</button>
+    <p class="n-end">Храни в секрете, кому ты даришь, и выбери подарок с душой ✨</p>
+    <button class="letter-btn" style="margin-top:8px" id="noticeCopyBtn" onclick="copyNotice()">📋 Скопировать сообщение для ВК</button>
+    <p class="hint" style="color:#8a7a55">Текст скопируется — вставь его человеку в личку ВК, если уведомление не долетело.</p>
+    <div class="letter-footer">❄️ ❄️ ❄️<br>С любовью, Тайный Санта</div>
   </div>
 </div>
 
@@ -289,8 +258,8 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
     <div class="card" style="text-align:center;">
       <h2>Твой тайный санта</h2>
       <div class="assign" id="myAssign">Пока секрет: админ ещё не тасовал шапки. Жди жеребьёвку!</div>
-      <button class="letter-btn" onclick="openSantaLetter()">💌 Открыть письмо от Санты</button>
-      <p class="hint">Письмо остаётся здесь навсегда: закрыл — можно открыть снова хоть сто раз, пока админ не сбросит жеребьёвку.</p>
+      <button class="letter-btn" onclick="openSantaLetter()">🎁 Моя миссия</button>
+      <p class="hint">Уведомление не исчезает: закрыл — открой снова в любой момент, пока админ не сбросил жеребьёвку.</p>
     </div>
 
     <button class="red" onclick="logout()">Слинься (выйти)</button>
@@ -324,7 +293,7 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
         <button onclick="runDraw()">Тасовать шапки!</button>
         <button class="ghost" onclick="resetDraw()">Сбросить результаты</button>
       </div>
-      <p class="hint">После жеребьёвки у каждого участника в личном кабинете появится письмо от Санты, которое не исчезает. Кнопка «письмо» в карточке открывает письмо любого участника — можно показать на экране, пусть вскрывает сам!</p>
+      <p class="hint">После жеребьёвки у каждого участника в кабинете появится уведомление «Моя миссия» — оно не исчезает. Кнопка «👁 миссия» в карточке открывает уведомление любого участника, а «📋 ВК» копирует готовый текст и открывает сообщения ВК — отправь вручную, если у кого-то не долетело.</p>
       <div id="drawMsg" class="msg"></div>
       <div id="drawResult"></div>
     </div>
@@ -405,9 +374,12 @@ async function pullRemote(alertOnFail){
     if (!res.ok) throw new Error('bad status');
     const data = await res.json();
     if (data && data.users){
-      dbCache = { users:{}, draw:{} };
-      Object.keys(data.users).forEach(n => { dbCache.users[n] = ensureUser(JSON.parse(JSON.stringify(data.users[n]))); });
-      dbCache.draw = JSON.parse(JSON.stringify(data.draw || {}));
+      const localData = loadLocal();
+      const remoteUsers = {};
+      Object.keys(data.users).forEach(n => { remoteUsers[n] = ensureUser(JSON.parse(JSON.stringify(data.users[n]))); });
+      const mergedUsers = Object.assign({}, localData.users, remoteUsers);
+      const mergedDraw = Object.assign({}, localData.draw || {}, data.draw || {});
+      dbCache = { users: mergedUsers, draw: mergedDraw };
       const wasBroken = sanitizeDB(dbCache);
       localStorage.setItem(DB_KEY, JSON.stringify(dbCache));
       refreshCurrentView();
@@ -814,8 +786,9 @@ function renderMyWishes(){
 function renderMyAssign(){
   const db = loadDB();
   const box = document.getElementById('myAssign');
-  if (db.draw[currentUser.name])
-    box.innerHTML = 'Жеребьёвка прошла! Открой письмо от Санты — там твоя миссия и вишлист подопечного. Веди себя естественно 🤫';
+  const a = db.draw ? db.draw[currentUser.name] : null;
+  if (a)
+    box.innerHTML = 'Жеребьёвка прошла! Ты даришь подарок: <b>' + escapeHtml(a) + '</b>. Открой «Моя миссия» — там вишлист. Веди себя естественно 🤫';
   else
     box.innerHTML = 'Пока секрет: админ ещё не тасовал шапки. Жди жеребьёвку!';
 }
@@ -891,7 +864,8 @@ function renderAdmin(){
         h += u.wishes.length ? u.wishes.map(w => wishHTML(w, false, -1)).join('') : '<p class="hint">вишлист пуст — участник ещё ничего не добавил</p>';
         h += '<button class="ghost admin-btn" onclick="resetUserPass(\'' + name.replace(/'/g,"\\'") + '\')">сбросить пароль</button>' +
              '<button class="red admin-btn" onclick="deleteUser(\'' + name.replace(/'/g,"\\'") + '\')">удалить участника</button>' +
-             '<button class="letter-btn admin-btn" style="padding:6px 14px;font-size:.78em;margin-top:8px;box-shadow:none;" onclick="openSantaLetter(\'' + name.replace(/'/g,"\\'") + '\')">💌 письмо</button>';
+             '<button class="letter-btn admin-btn" style="padding:6px 14px;font-size:.78em;margin-top:8px;box-shadow:none;" onclick="openSantaLetter(\'' + name.replace(/'/g,"\\'") + '\')">👁 миссия</button>' +
+             '<button class="ghost admin-btn" style="margin-top:8px" onclick="sendVK(\'' + name.replace(/'/g,"\\'") + '\')">📋 ВК</button>';
         h += '</div>';
         return h;
       }).join('')
@@ -899,38 +873,33 @@ function renderAdmin(){
   const res = document.getElementById('drawResult');
   const keys = Object.keys(db.draw);
   res.innerHTML = keys.length
-    ? keys.map(k => '<div class="pair-line"><b>' + escapeHtml(k) + '</b> дарит: <b>' + escapeHtml(db.draw[k]) + '</b></div>').join('')
+    ? keys.map(k => '<div class="pair-line"><b>' + escapeHtml(k) + '</b> дарит: <b>' + escapeHtml(db.draw[k]) + '</b>' +
+        '<button class="ghost admin-btn" style="margin-top:4px" onclick="sendVK(\'' + k.replace(/'/g,"\\'") + '\')">📋 скопировать для ВК</button></div>').join('')
     : '<p class="hint">Жеребьёвка не проводилась.</p>';
 }
 
-/* ================= КОНВЕРТ С ПИСЬМОМ ================= */
-/* Письмо НИКОГДА не исчезает: открывается по кнопке и клику на конверт,
-   закрывается только вручную — и снова доступно в любое время. */
+/* ================= УВЕДОМЛЕНИЕ ПОСЛЕ ЖЕРЕБЬЁВКИ ================= */
+/* Уведомление НИКОГДА не исчезает: кнопка «Моя миссия» остаётся в кабинете,
+   открывать можно сколько угодно раз. Автопоказ — один раз после жеребьёвки. */
 function openSantaLetter(forName){
-  const db = loadDB();
   const name = forName || (currentUser && currentUser.name) || '';
-  const assignment = db.draw ? db.draw[name] : null;
-
-  fillLetter(name, assignment);
-
-  const modal = document.getElementById('santaLetterModal');
-  const env = document.getElementById('envelopeOuter');
-  const content = document.getElementById('letterContent');
-
-  env.classList.remove('open');
-  env.style.display = 'flex';
-  content.classList.remove('show');
-  modal.classList.add('show');
-}
-function fillLetter(name, assignment){
-  document.getElementById('envelopeTo').textContent = name || '…';
-  document.getElementById('letterName').textContent = name || 'друг';
-  document.getElementById('assigneeName').textContent = assignment || 'Жеребьёвка ещё не проводилась';
-
+  if (!name) return;
   const db = loadDB();
-  const target = assignment ? ensureUser(db.users[assignment]) : null;
-  const box = document.getElementById('letterWishlistItems');
+  const a = db.draw ? db.draw[name] : null;
+  if (!a){
+    showToast(forName ? 'У участника «' + forName + '» ещё нет пары — сначала проведите жеребьёвку' : 'Жеребьёвка ещё не проводилась — жди админа');
+    return;
+  }
+  showNotice(name);
+}
 
+function showNotice(name){
+  const db = loadDB();
+  const a = db.draw ? db.draw[name] : null;
+  document.getElementById('letterName').textContent = name || 'друг';
+  document.getElementById('assigneeName').textContent = a || 'Жеребьёвка ещё не проводилась';
+  const target = a ? ensureUser(db.users[a]) : null;
+  const box = document.getElementById('letterWishlistItems');
   if (!target || !target.wishes.length){
     box.innerHTML = '<div class="wish-list-empty">Вишлист подопечного пока пуст — выбери подарок сам! 🎅</div>';
   } else {
@@ -943,46 +912,70 @@ function fillLetter(name, assignment){
       (w.wish ? '<div class="wish-list-note" style="color:#a5641c;">💝 Пожелание: ' + escapeHtml(w.wish) + '</div>' : '') +
       '</div></div>').join('');
   }
+  document.getElementById('noticeCopyBtn').setAttribute('data-name', name || '');
+  document.getElementById('santaLetterModal').classList.add('show');
 }
-/* Клик по конверту — письмо открывается сразу */
-function openEnvelope(){
-  const env = document.getElementById('envelopeOuter');
-  if (env.classList.contains('open')) return;
-  env.classList.add('open');
-  setTimeout(() => {
-    const c = document.getElementById('letterContent');
-    c.classList.add('show');
-    c.scrollTop = 0;
-  }, 350);
+
+function buildNoticeText(name, assignment){
+  const db = loadDB();
+  const target = ensureUser(db.users[assignment]);
+  let t = '🎄 С НОВЫМ ГОДОМ! 🎄\nТайный Санта · сезон 2026 · Скоттерсон\n\nПривет, ' + name + '!\nЖеребьёвка прошла! Ты даришь подарок: ' + assignment + '\n\n🎁 Вишлист подопечного:\n';
+  if (!target.wishes.length){
+    t += '— вишлист пока пуст, выбери подарок сам!\n';
+  } else {
+    target.wishes.forEach((w, i) => {
+      t += (i + 1) + '. ' + (w.link ? w.link : '(без ссылки)');
+      if (w.note) t += ' — Заметка: ' + w.note;
+      if (w.wish) t += ' — Пожелание: ' + w.wish;
+      t += '\n';
+    });
+  }
+  t += '\nХрани в секрете, кому ты даришь! ✨';
+  return t;
 }
+
+function copyNotice(){
+  const name = document.getElementById('noticeCopyBtn').getAttribute('data-name') || (currentUser && currentUser.name) || '';
+  const db = loadDB();
+  const a = db.draw ? db.draw[name] : null;
+  if (!a) return showToast('Жеребьёвка ещё не проводилась');
+  const text = buildNoticeText(name, a);
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('Текст скопирован — вставь в сообщение ВК');
+  }).catch(() => showToast('Браузер не дал скопировать — выдели текст вручную'));
+}
+
+function sendVK(name){
+  const db = loadDB();
+  const a = db.draw ? db.draw[name] : null;
+  if (!a) return showToast('У «' + name + '» нет пары — сначала жеребьёвка');
+  const text = buildNoticeText(name, a);
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('Текст для ' + name + ' скопирован — вставь в личку ВК');
+    window.open('https://vk.com/im', '_blank');
+  }).catch(() => showToast('Не удалось скопировать — проверь вручную'));
+}
+
 function closeSantaLetter(e){
   if (e) e.stopPropagation();
-  const modal = document.getElementById('santaLetterModal');
-  document.getElementById('letterContent').classList.remove('show');
-  document.getElementById('envelopeOuter').classList.remove('open');
-  setTimeout(() => modal.classList.remove('show'), 450);
+  document.getElementById('santaLetterModal').classList.remove('show');
 }
 document.getElementById('santaLetterModal').addEventListener('click', e => {
   if (e.target === e.currentTarget) closeSantaLetter();
 });
 
-/* Автописьмо: вылетает один раз на каждую жеребьёвку, но письмо всегда доступно по кнопке */
-function letterKey(name, assignment){ return 'letterSeen_' + name + '_' + assignment; }
-function markLetterOpened(name, assignment){ try { localStorage.setItem(letterKey(name, assignment), '1'); } catch(e){} }
+/* Автоуведомление: показывается один раз после жеребьёвки,
+   но кнопка «Моя миссия» остаётся в кабинете навсегда */
+function letterKey(name, assignment){ return 'noticeSeen_' + name + '_' + assignment; }
 function checkAutoLetter(){
   if (!currentUser || currentUser.__admin) return;
   const db = loadDB();
-  const assignment = db.draw ? db.draw[currentUser.name] : null;
-  if (!assignment) return;
-  if (localStorage.getItem(letterKey(currentUser.name, assignment))) return;
-  fillLetter(currentUser.name, assignment);
-  const modal = document.getElementById('santaLetterModal');
-  const env = document.getElementById('envelopeOuter');
-  env.classList.remove('open'); env.style.display = 'flex';
-  document.getElementById('letterContent').classList.remove('show');
-  modal.classList.add('show');
-  markLetterOpened(currentUser.name, assignment);
-  showToast('🎁 Прилетело письмо от Санты!');
+  const a = db.draw ? db.draw[currentUser.name] : null;
+  if (!a) return;
+  if (localStorage.getItem(letterKey(currentUser.name, a))) return;
+  try { localStorage.setItem(letterKey(currentUser.name, a), '1'); } catch(e){}
+  showNotice(currentUser.name);
+  showToast('🎁 Прилетело уведомление от Санты!');
 }
 
 /* ================= ЖЕРЕБЬЁВКА ================= */
@@ -998,7 +991,7 @@ function runDraw(){
   const draw = {};
   for (let i = 0; i < names.length; i++) draw[shuffled[i]] = shuffled[(i + 1) % names.length];
   db.draw = draw; saveDB(db);
-  showMsg('drawMsg','Жеребьёвка проведена! У каждого участника письмо от Санты — оно не исчезает, можно открывать снова и снова', true);
+  showMsg('drawMsg','Жеребьёвка проведена! У каждого участника уведомление «Моя миссия» — не исчезает. Разошли тексты по ВК кнопкой «📋»', true);
   renderAdmin();
 }
 function resetDraw(){
