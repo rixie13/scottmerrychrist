@@ -185,6 +185,9 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
       <label>Секретное слово (для восстановления пароля) — только для нового аккаунта</label>
       <input id="loginSecret" type="password" placeholder="Например: кличка кота. Не рассказывай никому!">
       <p class="hint">Если забыли пароль — введёте это слово и зададите новый.</p>
+      <label>Ссылка на твою страницу ВК (для нового аккаунта — чтобы Санта мог написать)</label>
+      <input id="loginVK" placeholder="https://vk.com/твой_id или https://vk.com/имя">
+      <p class="hint">Можно оставить пустым и добавить позже в кабинете, но лучше сразу — так Санта найдёт тебя в личке.</p>
     </div>
     <button onclick="loginOrRegister()">Я готов(а) расчехлять свой кэш</button>
     <div id="authMsg" class="msg"></div>
@@ -218,6 +221,10 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
   <div id="userPanel" class="hidden">
     <div class="card">
       <h2>Вишлист — <span id="userName"></span></h2>
+      <label>Ссылка на твою страницу ВК — так Санта напишет тебе в личку</label>
+      <input id="vkLink" placeholder="https://vk.com/твой_id или https://vk.com/имя">
+      <p class="hint">Пример: https://vk.com/id123456789. Не забудь нажать «Сохранить». Оставишь пустым — Санта не найдёт тебя и придётся гадать в общем чате.</p>
+      <hr>
       <label>Выбери маркетплейс</label>
       <select id="mp">
         <option value="Wildberries">Wildberries</option>
@@ -225,8 +232,6 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
       </select>
       <label>Адрес (ближайший ПВЗ)</label>
       <textarea id="addr" rows="2" placeholder="Город, улица, адрес ПВЗ"></textarea>
-      <label>Ссылка на твою страницу ВК (чтобы Санта мог написать)</label>
-      <input id="vkLink" placeholder="https://vk.com/твой_id или https://vk.com/имя">
       <hr>
       <label>Секретное слово (для восстановления пароля)</label>
       <input id="mySecret" type="password" placeholder="Задайте или обновите">
@@ -262,7 +267,7 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
       <h2>Твой тайный санта</h2>
       <div class="assign" id="myAssign">Пока секрет: админ ещё не тасовал шапки. Жди жеребьёвку!</div>
       <button class="letter-btn" onclick="openSantaLetter()">Моя миссия</button>
-      <p class="hint">Уведомление не исчезает: закрыл — открой снова в любой момент, пока админ не сбросил жеребьёвку.</p>
+      <p class="hint">Уведомление с миссией показывается автоматически при каждом заходе на сайт и никуда не пропадает: закрыл — нажми «Моя миссия» и открой снова. Живёт, пока админ не сбросит жеребьёвку.</p>
     </div>
 
     <button class="red" onclick="logout()">Слинься (выйти)</button>
@@ -296,7 +301,7 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
         <button onclick="runDraw()">Тасовать шапки!</button>
         <button class="ghost" onclick="resetDraw()">Сбросить результаты</button>
       </div>
-      <p class="hint">После жеребьёвки у каждого участника в кабинете появится уведомление «Моя миссия» — оно не исчезает. Кнопка «миссия» в карточке открывает уведомление любого участника, а «скопировать для ВК» копирует готовый текст и открывает сообщения ВК — отправь вручную, если у кого-то не долетело.</p>
+      <p class="hint">После жеребьёвки у каждого участника в кабинете появится уведомление «Моя миссия» — оно показывается при каждом заходе на сайт и не исчезает. Кнопка «миссия» в карточке открывает уведомление любого участника, а «скопировать для ВК» копирует готовый текст и открывает сообщения ВК — отправь вручную, если у кого-то не долетело.</p>
       <div id="drawMsg" class="msg"></div>
       <div id="drawResult"></div>
     </div>
@@ -443,6 +448,7 @@ function openUserPanel(name){
   document.getElementById('vkLink').value = currentUser.vk || '';
   document.getElementById('mySecret').value = currentUser.secret;
   renderMyWishes(); renderMyAssign();
+  checkAutoLetter();
   showToast('С возвращением, ' + name + '!');
 }
 
@@ -581,24 +587,27 @@ function loginOrRegister(){
     if (db.users[name].pass !== pass) return showMsg('authMsg','Пароль неверный (если забыли — ниже есть «Забыли пароль?»)', false);
   } else {
     const secret = document.getElementById('loginSecret').value.trim();
-    db.users[name] = ensureUser({ pass, secret, mp:'Wildberries', addr:'', vk:'', wishes:[] });
+    const vk = document.getElementById('loginVK').value.trim();
+    db.users[name] = ensureUser({ pass, secret, mp:'Wildberries', addr:'', vk, wishes:[] });
     saveDB(db);
     showToast('Добро пожаловать в игру, ' + name + '!');
   }
   currentUser = ensureUser(JSON.parse(JSON.stringify(db.users[name])));
   currentUser.name = name;
+  shownAssign = null;
   saveSession(false, name);
   openUserPanel(name);
   pullRemote(false);
 }
 function logout(){
-  currentUser = null; clearSession();
+  currentUser = null; clearSession(); shownAssign = null;
   document.getElementById('userPanel').classList.add('hidden');
   document.getElementById('adminPanel').classList.add('hidden');
   document.getElementById('recoveryCard').classList.add('hidden');
   document.getElementById('authCard').classList.remove('hidden');
   document.getElementById('loginPass').value = '';
   document.getElementById('loginSecret').value = '';
+  document.getElementById('loginVK').value = '';
 }
 
 /* ================= ВОССТАНОВЛЕНИЕ ПАРОЛЯ ================= */
@@ -893,8 +902,8 @@ function renderAdmin(){
 }
 
 /* ================= УВЕДОМЛЕНИЕ ПОСЛЕ ЖЕРЕБЬЁВКИ ================= */
-/* Уведомление НИКОГДА не исчезает: кнопка «Моя миссия» остаётся в кабинете,
-   открывать можно сколько угодно раз. Автопоказ — один раз после жеребьёвки. */
+/* Уведомление НЕ исчезает: показывается автоматически при каждом заходе на сайт,
+   а кнопка «Моя миссия» всегда в кабинете. Закрыть можно только кнопкой. */
 function openSantaLetter(forName){
   const name = forName || (currentUser && currentUser.name) || '';
   if (!name) return;
@@ -904,6 +913,7 @@ function openSantaLetter(forName){
     showToast(forName ? 'У участника «' + forName + '» ещё нет пары — сначала проведите жеребьёвку' : 'Жеребьёвка ещё не проводилась — жди админа');
     return;
   }
+  if (!forName) shownAssign = a;
   showNotice(name);
 }
 
@@ -979,22 +989,18 @@ function closeSantaLetter(e){
   if (e) e.stopPropagation();
   document.getElementById('santaLetterModal').classList.remove('show');
 }
-document.getElementById('santaLetterModal').addEventListener('click', e => {
-  if (e.target === e.currentTarget) closeSantaLetter();
-});
 
-/* Автоуведомление: показывается один раз после жеребьёвки,
-   но кнопка «Моя миссия» остаётся в кабинете навсегда */
-function letterKey(name, assignment){ return 'noticeSeen_' + name + '_' + assignment; }
+/* Автоуведомление: показывается при каждом заходе на сайт,
+   пока у участника есть пара и админ не сбросил жеребьёвку.
+   За одну сессию — один раз на каждую пару (чтобы не мешало), но кнопка «Моя миссия» всегда под рукой */
+let shownAssign = null;
 function checkAutoLetter(){
   if (!currentUser || currentUser.__admin) return;
   const db = loadDB();
   const a = db.draw ? db.draw[currentUser.name] : null;
-  if (!a) return;
-  if (localStorage.getItem(letterKey(currentUser.name, a))) return;
-  try { localStorage.setItem(letterKey(currentUser.name, a), '1'); } catch(e){}
+  if (!a || shownAssign === a) return;
+  shownAssign = a;
   showNotice(currentUser.name);
-  showToast('Прилетело уведомление от Санты!');
 }
 
 /* ================= ЖЕРЕБЬЁВКА ================= */
