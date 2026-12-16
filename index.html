@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HAPPY NEW YEAR SCOTTERSON</title>
@@ -188,7 +189,7 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
       <label>Ссылка на твой VK-профиль (чтобы Санта мог написать)</label>
       <input id="myVk" placeholder="https://vk.com/твой_логин">
       <hr>
-      <label>Email (сюда придёт письмо, кому ты дарить)</label>
+      <label>Email (сюда придёт письмо, кому ты даришь)</label>
       <input id="myEmail" type="email" placeholder="you@mail.ru">
       <hr>
       <label>Секретное слово (для восстановления пароля)</label>
@@ -292,7 +293,7 @@ function ensureUser(u){
 function loadLocal(){ try { return JSON.parse(localStorage.getItem(DB_KEY) || '{"users":{},"draw":{}}'); } catch(e){ return { users:{}, draw:{} }; } }
 function loadDB(){ return dbCache; }
 function escapeHtml(str){ if (str === null || str === undefined) return ''; return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
-function normVk(v){ if (!v) return ''; return v.indexOf('http') === 0 ? v : 'https://' + v; }
+function normVk(v){ if (!v) return ''; return String(v).indexOf('http') === 0 ? v : 'https://' + v; }
 let saveQueue = Promise.resolve();
 function saveDB(db){
   dbCache = db;
@@ -339,7 +340,7 @@ async function pullRemote(alertOnFail){
       refreshCurrentView();
       setCloudPill('облако: синхронизировано', false);
       vkStatus = data.vkStatus || null;
-      renderVkStatus();
+      if (currentUser && currentUser.__admin) renderVkStatus();
       if (wasBroken) saveDB(dbCache);
     }
   } catch(e){
@@ -704,20 +705,25 @@ function renderMyWishes(){
     ? currentUser.wishes.map((w,i) => wishHTML(w, true, i)).join('')
     : '<p class="hint">Вишлист пока пуст. Вставь первую ссылку — и Enter.</p>';
 }
-/* МИССИЯ: постоянный блок в кабинете. Виден всегда, пока есть пара в жеребьёвке:
-   не исчезает после закрытия, обновления страницы и входа с другого устройства. */
+/* МИССИЯ: постоянный блок в кабинете. Всегда отрисован: если пары нет — понятная заглушка,
+   если есть — имя подопечного, адрес ПВЗ, ссылка VK и вишлист. Обновляется из базы,
+   поэтому не исчезает после закрытия, обновления страницы или входа с другого устройства. */
 function renderMyAssign(){
   const db = loadDB();
   const box = document.getElementById('myAssign');
   const mbox = document.getElementById('missionBox');
-  const a = db.draw ? db.draw[currentUser.name] : null;
+  const a = (db.draw && db.draw[currentUser.name]) ? db.draw[currentUser.name] : null;
   if (!a){
     box.innerHTML = 'Пока секрет: админ ещё не тасовал шапки. Жди жеребьёвку!';
-    mbox.innerHTML = '';
+    mbox.innerHTML = '<div class="mw-box"><div class="mw-title">Твоя миссия</div>' +
+      '<div class="mw-row">Подопечный: <b>ещё не назначен</b></div>' +
+      '<div class="mw-row">Адрес ПВЗ: <span>пока не указан</span></div>' +
+      '<div class="mw-row">VK подопечного: <span>нет ссылки</span></div>' +
+      '<div class="mw-hint hint">Как только админ проведёт жеребьёвку — здесь появятся имя, адрес и вишлист подопечного.</div></div>';
     return;
   }
   box.innerHTML = 'Жеребьёвка прошла! Ты даришь подарок: <b>' + escapeHtml(a) + '</b>. Веди себя естественно 🤫';
-  const t = ensureUser(db.users[a] || {});
+  const t = ensureUser(db.users[a] ? JSON.parse(JSON.stringify(db.users[a])) : {});
   let h = '<div class="mw-box">';
   h += '<div class="mw-title">Твоя миссия</div>';
   h += '<div class="mw-row">Кому дарить: <b>' + escapeHtml(a) + '</b></div>';
@@ -725,12 +731,12 @@ function renderMyAssign(){
     h += '<div class="mw-row">Куда дарить (ПВЗ): <b>' + escapeHtml(t.addr) + '</b>' +
          '<button class="ghost mw-copy-btn" onclick="copyMissionAddr()">скопировать адрес</button></div>';
   } else {
-    h += '<div class="mw-row">Адрес подопечного пока не указан — он может заполнить его в профиле.</div>';
+    h += '<div class="mw-row">Адрес ПВЗ: <span>подопечный ещё не указал — напомни ему заполнить профиль</span></div>';
   }
   if (t.vk){
-    h += '<a class="mw-vk-btn" href="' + escapeHtml(normVk(t.vk)) + '" target="_blank">Написать в ВК подопечному</a>';
+    h += '<a class="mw-vk-btn" href="' + escapeHtml(normVk(t.vk)) + '" target="_blank">Написать в VK подопечному</a>';
   } else {
-    h += '<div class="hint" style="margin-top:10px">Подопечный не оставил ссылку ВК — спроси у него в общем чате.</div>';
+    h += '<div class="hint" style="margin-top:10px">Подопечный не оставил ссылку VK — спроси у него в общем чате.</div>';
   }
   h += '<div class="mw-title" style="margin-top:14px">Вишлист подопечного</div>';
   if (!t.wishes.length){
@@ -741,7 +747,7 @@ function renderMyAssign(){
       (w.img ? '<img src="' + escapeHtml(w.img) + '" alt="подарок">' : '') +
       '<div class="mw-info">' +
       (w.link ? '<a href="' + escapeHtml(w.link) + '" target="_blank">Подарок ' + (i+1) + ' — открыть ссылку</a>' : '<b>Подарок ' + (i+1) + '</b> <span class="mw-note">(без ссылки — интрига)</span>') +
-      (w.note ? '<div class="mw-note">Заметка: ' + escapeHtml(w.note) + '</div>' : '') +
+      (w.note ? '<div class="mw-note">📝 Заметка: ' + escapeHtml(w.note) + '</div>' : '') +
       (w.wish ? '<div class="mw-note gold">💝 Пожелание: ' + escapeHtml(w.wish) + '</div>' : '') +
       '</div></div>').join('');
   }
@@ -792,11 +798,19 @@ function deleteUser(name){
   saveDB(db); renderAdmin(); renderNotify(db);
   showToast('Участник ' + name + ' удалён');
 }
+function clearUserWishes(name){
+  const db = loadDB();
+  if (!db.users[name]) return;
+  if (!confirm('Очистить вишлист участника «' + name + '»?\nСами пароль и профиль останутся.')) return;
+  db.users[name].wishes = [];
+  saveDB(db); renderAdmin(); renderNotify(db);
+  showToast('Вишлист участника ' + name + ' очищен');
+}
 function clearAllWishes(){
   const db = loadDB();
   const names = Object.keys(db.users);
   if (!names.length) return alert('Пользователей пока нет — удалять нечего');
-  if (!confirm('Удалить все подарки у ' + names.length + ' участников?\nОтменить будет нельзя.')) return;
+  if (!confirm('Удалить все подарки у ' + names.length + ' участников?\nПрофили и пароли останутся. Отменить будет нельзя.')) return;
   names.forEach(n => db.users[n].wishes = []);
   saveDB(db); renderAdmin(); renderNotify(db);
   showToast('Все вишлисты очищены');
@@ -829,6 +843,7 @@ function renderAdmin(){
         if (cover && cover.img) h += '<img class="adm-cover" src="' + cover.img + '" alt="обложка вишлиста">';
         h += u.wishes.length ? u.wishes.map(w => wishHTML(w, false, -1)).join('') : '<p class="hint">вишлист пуст — участник ещё ничего не добавил</p>';
         h += '<button class="ghost admin-btn" onclick="resetUserPass(\'' + name.replace(/'/g,"\\'") + '\')">сбросить пароль</button>' +
+             '<button class="ghost admin-btn" onclick="clearUserWishes(\'' + name.replace(/'/g,"\\'") + '\')">очистить вишлист</button>' +
              '<button class="red admin-btn" onclick="deleteUser(\'' + name.replace(/'/g,"\\'") + '\')">удалить участника</button>';
         h += '</div>';
         return h;
@@ -954,7 +969,7 @@ function runDraw(){
   const draw = {};
   for (let i = 0; i < names.length; i++) draw[shuffled[i]] = shuffled[(i + 1) % names.length];
   db.draw = draw; saveDB(db);
-  showMsg('drawMsg','Жеребьёвка проведена и сохранена в облако. У каждого участника блок «Твой тайный санта» теперь постоянный: кому дарить, адрес и вишлист подопечного. Разошлите уведомления: письма на почту и/или сообщения в VK', true);
+  showMsg('drawMsg','Жеребьёвка проведена и сохранена в облако. У каждого участника блок «Твоя миссия» теперь постоянный: кому дарить, адрес и вишлист подопечного. Разошлите уведомления: письма на почту и/или сообщения в VK', true);
   renderAdmin(); renderNotify(db);
 }
 function resetDraw(){
