@@ -243,10 +243,10 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
       <div id="allWishes"></div>
       <hr>
       <button class="red" onclick="clearAllWishes()">Удалить все вишлисты</button>
-      <p class="hint">Эта кнопка стирает только подарки у всех участников. Профили, пароли, адреса ПВЗ, VK, email и жеребьёвка останутся на месте.</p>
+      <p class="hint">Эта кнопка стирает ТОЛЬКО подарки у всех участников. Профили, пароли, адреса ПВЗ, VK-ссылки и жеребьёвка останутся на месте. Удалить подарки только у одного человека — кнопкой «очистить вишлист» в его карточке.</p>
       <hr>
       <button class="red" onclick="clearAllUsers()">Удалить всех пользователей</button>
-      <p class="hint">Эта кнопка удаляет всех участников ПОЛНОСТЬЮ: пароли, вишлисты, адреса ПВЗ, VK-ссылки, email и результаты жеребьёвки. Сайт спросит подтверждение дважды — отменить будет нельзя. Удалить одного человека можно кнопками «очистить вишлист» и «удалить участника» в его карточке.</p>
+      <p class="hint">Эта кнопка удаляет всех участников ПОЛНОСТЬЮ: пароли, вишлисты, адреса ПВЗ, VK-ссылки и результаты жеребьёвки. Сайт дважды спросит подтверждение, отменить после будет нельзя. Удалить только одного человека — кнопкой «удалить участника» в его карточке.</p>
     </div>
     <div id="adminTab1" class="hidden card">
       <h2>Жеребьёвка</h2>
@@ -254,7 +254,6 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
         <button onclick="runDraw()">Тасовать шапки!</button>
         <button class="ghost" onclick="resetDraw()">Сбросить результаты</button>
       </div>
-      <p class="hint">После тасовки письма с миссией уходят на почту автоматически — всем, у кого указан email. Жеребьёвка хранится в облаке отдельно от вишлистов и сразу видна всем устройствам.</p>
       <div id="drawMsg" class="msg"></div>
       <div id="drawResult"></div>
     </div>
@@ -263,10 +262,10 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
       <div class="btn-row">
         <button onclick="sendDrawEmails()">Разослать письма на почту ещё раз</button>
       </div>
-      <p class="hint">Сразу после «Тасовать шапки!» письма с миссией уходят на почту сами — всем, у кого он указан в профиле. Эта кнопка отправляет их повторно: удобно, если кто-то вписал email позже. VK-сообщения отправляются вручную кнопками «Скопировать и открыть чат VK» ниже — они копируют готовый текст миссии и открывают чат с Сантой. Автоматическая VK-рассылка включится, когда появится токен сообщества в скрипте.</p>
+      <p class="hint">Сразу после «Тасовать шапки!» письма с миссией уходят сами всем, у кого указан email в профиле. Эта кнопка отправляет их повторно — например, тем, кто вписал почту позже. Сообщения в VK отправляются вручную: у каждой пары ниже кнопка копирует готовый текст и открывает чат.</p>
       <div id="vkStatusBlock"></div>
       <hr>
-      <p class="hint">Запасные сообщения для VK: кнопка копирует текст и открывает чат — удобно отправить вручную, если письмо в почту не дошло.</p>
+      <p class="hint">Запасные сообщения для VK: кнопка копирует текст и открывает чат — удобно, если хочешь написать подопечному сама.</p>
       <div id="notifyBlock"></div>
     </div>
     <button class="red" onclick="logout()">Выйти</button>
@@ -275,7 +274,7 @@ footer{text-align:center;margin-top:40px;font-size:.9em;letter-spacing:4px;color
   <p class="credits">Скоты · музыка играет по клику на гирлянду</p>
 </div>
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbxoir3X739_K1b_ZK8OeK1JsqbbYmNULk7GE-tQ3Ubf92uPdIadFPySj08p_unercjS/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzkeezG_-Ndht5aoTqV7qvoMLEo6ZYHgXAWF3JQZZJlfPaOrYxCke2WcJiJe4DOgkEn/exec';
 const DB_KEY = 'secretSantaDB';
 const SESSION_KEY = 'secretSantaSession';
 const ADMIN_LOGIN = 'admin';
@@ -283,7 +282,7 @@ const ADMIN_PASSWORD = 'santa2026';
 let currentUser = null;
 let dbCache = loadLocal();
 let vkStatus = null;
-let syncedOnce = false, pendingSync = false, cloudOk = false;
+let syncedOnce = false, pendingSync = false, cloudDown = false;
 window.addEventListener('error', e => { if (e && e.message) showToast('Ошибка: ' + e.message); });
 function ensureUser(u){
   if (!u || typeof u !== 'object') return { pass:'', secret:'', mp:'Wildberries', addr:'', vk:'', email:'', wishes:[] };
@@ -292,84 +291,75 @@ function ensureUser(u){
   u.wishes = Array.isArray(u.wishes) ? u.wishes : [];
   return u;
 }
-function loadLocal(){ try { return JSON.parse(localStorage.getItem(DB_KEY) || '{"users":{},"draw":{}}'); } catch(e){ return { users:{}, draw:{} }; } }
+function loadLocal(){
+  try {
+    const d = JSON.parse(localStorage.getItem(DB_KEY) || 'null');
+    if (d && d.users) return { users: d.users, draw: d.draw || {}, deleted: d.deleted || [] };
+  } catch(e){}
+  return { users:{}, draw:{}, deleted:[] };
+}
 function loadDB(){ return dbCache; }
 function escapeHtml(str){ if (str === null || str === undefined) return ''; return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
 function normVk(v){ if (!v) return ''; return String(v).indexOf('http') === 0 ? v : 'https://' + v; }
 let saveQueue = Promise.resolve();
-/* Сохраняем ПОЛЬЗОВАТЕЛЕЙ (ячейка A1) и ЖЕРЕБЬЁВКУ (ячейка B1) разными командами:
-   сохранение вишлиста физически не может затереть пары, и наоборот. */
 function saveDB(db){
   dbCache = db;
-  localStorage.setItem(DB_KEY, JSON.stringify(db));
-  if (!syncedOnce){ pendingSync = true; return; }
-  const snapshot = JSON.parse(JSON.stringify(db.users || {}));
+  const local = loadLocal();
+  local.users = db.users; local.deleted = db.deleted || []; local.draw = db.draw || {};
+  localStorage.setItem(DB_KEY, JSON.stringify(local));
+  if (!syncedOnce){
+    pendingSync = true;
+    console.warn('Облако ещё не прочитано — отправка отложена, чтобы не затереть чужие данные');
+    return;
+  }
+  const payload = JSON.stringify({ action:'sync', data: { users: db.users, deleted: db.deleted || [] } });
   saveQueue = saveQueue.then(() =>
-    fetch(API_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:'sync', data: snapshot }) })
+    fetch(API_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: payload })
   ).then(() => { setCloudPill('облако: отправляю...', false); setTimeout(() => pullRemote(false), 3000); })
   .catch(err => { console.error('Не удалось отправить данные в облако:', err); setCloudPill('облако: не удалось отправить изменения (данные сохранены локально)', true); });
 }
 function saveDraw(draw){
-  const db = loadDB();
-  db.draw = draw || {};
-  dbCache = db;
-  localStorage.setItem(DB_KEY, JSON.stringify(db));
-  if (!syncedOnce){ pendingSync = true; return; }
-  const snapDraw = JSON.parse(JSON.stringify(db.draw));
+  dbCache.draw = draw;
+  const local = loadLocal();
+  local.users = dbCache.users; local.deleted = dbCache.deleted || []; local.draw = draw;
+  localStorage.setItem(DB_KEY, JSON.stringify(local));
+  if (!syncedOnce){
+    pendingSync = true;
+    return;
+  }
+  const payload = JSON.stringify({ action:'syncdraw', data: draw });
   saveQueue = saveQueue.then(() =>
-    fetch(API_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:'syncdraw', draw: snapDraw }) })
-  ).then(() => { setCloudPill('облако: отправляю...', false); setTimeout(() => pullRemote(false), 3000); })
+    fetch(API_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: payload })
+  ).then(() => { setCloudPill('облако: жеребьёвка отправлена', false); setTimeout(() => pullRemote(false), 3000); })
   .catch(err => { console.error('Не удалось отправить жеребьёвку в облако:', err); setCloudPill('облако: не удалось отправить жеребьёвку (сохранена локально)', true); });
 }
 function sanitizeDB(db){
   let changed = false;
-  const garbage = Object.keys(db.users).filter(n => !n || n === 'undefined' || n === 'null');
-  const real = Object.keys(db.users).filter(n => !garbage.includes(n));
-  garbage.forEach(g => {
-    const b = db.users[g] || {};
-    let target = null;
-    if (b.pass) target = real.find(n => db.users[n].pass === b.pass) || null;
-    if (!target && real.length === 1) target = real[0];
-    if (target){
-      const t = db.users[target];
-      t.addr = t.addr || b.addr || ''; t.vk = t.vk || b.vk || ''; t.email = t.email || b.email || '';
-      t.pass = t.pass || b.pass || ''; t.secret = t.secret || b.secret || '';
-      t.wishes = (t.wishes || []).concat(b.wishes || []);
-      showToast('Данные безымянной записи перенесены: ' + target);
-    }
-    delete db.users[g]; changed = true;
-  });
+  ['undefined','null',''].forEach(k => { if (db.users[k]){ delete db.users[k]; changed = true; } });
   return changed;
 }
-/* Облако — источник правды. Пока устройство не прочитало облако первый раз,
-   оно не может его перезаписать: регистрация хранится локально и уедет после первой синхронизации. */
 async function pullRemote(alertOnFail){
   setCloudPill('облако: синхронизация...', false);
   try {
     const res = await fetch(API_URL + '?t=' + Date.now());
     if (!res.ok) throw new Error('bad status');
     const data = await res.json();
-    cloudOk = true;
-    if (data && (data.users || data.draw)){
+    cloudDown = false;
+    if (data && typeof data === 'object' && data.users !== undefined){
       const localData = loadLocal();
+      const remoteDeleted = Array.isArray(data.deleted) ? data.deleted : [];
+      const mergedDeleted = Array.from(new Set([].concat(localData.deleted || [], remoteDeleted)));
       const remoteUsers = {};
-      Object.keys(data.users || {}).forEach(n => { if (n) remoteUsers[n] = ensureUser(JSON.parse(JSON.stringify(data.users[n]))); });
-      const users = syncedOnce ? remoteUsers : Object.assign({}, localData.users || {}, remoteUsers);
-      let draw;
-      if (!syncedOnce && (!data.draw || !Object.keys(data.draw).length) && localData.draw && Object.keys(localData.draw).length){
-        draw = localData.draw;
-      } else {
-        draw = data.draw || {};
-      }
-      dbCache = { users: users, draw: draw };
+      Object.keys(data.users || {}).forEach(n => { remoteUsers[n] = ensureUser(JSON.parse(JSON.stringify(data.users[n]))); });
+      const users = {};
+      Object.keys(localData.users || {}).forEach(n => { if (!mergedDeleted.includes(n)) users[n] = localData.users[n]; });
+      Object.keys(remoteUsers).forEach(n => { users[n] = remoteUsers[n]; });
+      dbCache = { users: users, deleted: mergedDeleted };
+      dbCache.draw = (data.draw && Object.keys(data.draw).length) ? Object.assign({}, data.draw) : (localData.draw || {});
       const wasBroken = sanitizeDB(dbCache);
       localStorage.setItem(DB_KEY, JSON.stringify(dbCache));
       syncedOnce = true;
-      if (pendingSync){
-        pendingSync = false;
-        saveDB(dbCache);
-        if (dbCache.draw && Object.keys(dbCache.draw).length) saveDraw(dbCache.draw);
-      }
+      if (pendingSync){ pendingSync = false; saveDB(dbCache); }
       refreshCurrentView();
       setCloudPill('облако: синхронизировано', false);
       vkStatus = data.vkStatus || null;
@@ -377,7 +367,7 @@ async function pullRemote(alertOnFail){
       if (wasBroken) saveDB(dbCache);
     }
   } catch(e){
-    cloudOk = false;
+    cloudDown = true;
     setCloudPill('облако: недоступно, локальный режим', true);
     if (alertOnFail) showToast('Не удалось связаться с Google-скриптом — данные показаны из локальной копии');
   }
@@ -739,8 +729,10 @@ function renderMyWishes(){
     ? currentUser.wishes.map((w,i) => wishHTML(w, true, i)).join('')
     : '<p class="hint">Вишлист пока пуст. Вставь первую ссылку — и Enter.</p>';
 }
-/* МИССИЯ: постоянный блок в кабинете. Рисуется всегда: если пары нет — заглушка,
-   если есть — имя, адрес ПВЗ, VK и вишлист подопечного. Обновляется из базы при каждой синхронизации. */
+/* МИССИЯ: постоянный блок в кабинете. Пары берутся из жеребьёвки в облаке (отдельная ячейка B1,
+   сохраняется командой syncdraw — сохранение вишлиста не может её затереть). Страховочная копия
+   в браузере срабатывает только когда облако недоступно, поэтому после сброса жеребьёвки
+   старая пара не всплывает. */
 function backupMission(name, a){
   if (!name || !a) return;
   try {
@@ -766,7 +758,7 @@ function renderMyAssign(){
   const box = document.getElementById('myAssign');
   const mbox = document.getElementById('missionBox');
   let a = (db.draw && db.draw[currentUser.name]) ? db.draw[currentUser.name] : null;
-  if (!a && !cloudOk) a = getMissionBackup(currentUser.name);
+  if (!a && cloudDown) a = getMissionBackup(currentUser.name);
   if (a) backupMission(currentUser.name, a);
   if (!a){
     box.innerHTML = 'Пока секрет: админ ещё не тасовал шапки. Жди жеребьёвку!';
@@ -774,7 +766,7 @@ function renderMyAssign(){
       '<div class="mw-row">Подопечный: <b>ещё не назначен</b></div>' +
       '<div class="mw-row">Адрес ПВЗ: <span>пока не указан</span></div>' +
       '<div class="mw-row">VK подопечного: <span>нет ссылки</span></div>' +
-      '<div class="hint">Как только админ проведёт жеребьёвку — здесь появятся имя, адрес и вишлист подопечного.</div></div>';
+      '<div class="mw-hint hint">Как только админ проведёт жеребьёвку — здесь появятся имя, адрес и вишлист подопечного.</div></div>';
     return;
   }
   box.innerHTML = 'Жеребьёвка прошла! Ты даришь подарок: <b>' + escapeHtml(a) + '</b>. Веди себя естественно 🤫';
@@ -811,7 +803,8 @@ function renderMyAssign(){
 }
 function copyMissionAddr(){
   const db = loadDB();
-  const a = db.draw ? db.draw[currentUser.name] : null;
+  let a = db.draw ? db.draw[currentUser.name] : null;
+  if (!a && cloudDown) a = getMissionBackup(currentUser.name);
   if (!a) return;
   const t = ensureUser(db.users[a] || {});
   if (!t.addr) return showToast('У подопечного пока нет адреса');
@@ -847,12 +840,15 @@ function deleteUser(name){
   if (!confirm('Удалить участника «' + name + '» со всеми подарками?\nОтменить будет нельзя.')) return;
   const db = loadDB();
   delete db.users[name];
+  if (!db.deleted.includes(name)) db.deleted.push(name);
   const draw = {};
-  Object.keys(db.draw || {}).forEach(g => { if (g !== name && db.draw[g] !== name) draw[g] = db.draw[g]; });
+  Object.keys(db.draw).forEach(g => { if (g !== name && db.draw[g] !== name) draw[g] = db.draw[g]; });
+  db.draw = draw;
   clearMissionBackup(name);
+  Object.keys(db.draw).forEach(g => { if (db.draw[g] === name) clearMissionBackup(g); });
   saveDB(db);
-  saveDraw(draw);
-  renderAdmin(); renderNotify(loadDB());
+  saveDraw(db.draw);
+  renderAdmin(); renderNotify(db);
   showToast('Участник ' + name + ' удалён');
 }
 function clearUserWishes(name){
@@ -877,11 +873,13 @@ function clearAllUsers(){
   if (!Object.keys(db.users).length) return alert('Пользователей и так нет');
   if (!confirm('Удалить ВСЕХ пользователей с паролями, вишлистами и жеребьёвкой?\nОтменить будет нельзя.')) return;
   if (!confirm('Точно удаляем ВСЁ? Последний шанс передумать.')) return;
-  Object.keys(db.users).forEach(n => clearMissionBackup(n));
-  db.users = {};
+  const names = Object.keys(db.users);
+  db.deleted = Array.from(new Set([].concat(db.deleted || [], names)));
+  db.users = {}; db.draw = {};
+  try { localStorage.removeItem('missionBackup'); } catch(e){}
   saveDB(db);
-  saveDraw({});
-  renderAdmin(); renderNotify(loadDB());
+  saveDraw(db.draw);
+  renderAdmin(); renderNotify(db);
   showToast('Все пользователи и жеребьёвка удалены');
 }
 function renderAdmin(){
@@ -910,25 +908,25 @@ function renderAdmin(){
       }).join('')
     : '<p class="hint">Пользователей пока нет. Как только кто-то зарегистрируется с телефона — он появится здесь сам.</p>';
   const res = document.getElementById('drawResult');
-  const keys = Object.keys(db.draw || {});
+  const keys = Object.keys(db.draw);
   res.innerHTML = keys.length
     ? keys.map(k => '<div class="pair-line"><b>' + escapeHtml(k) + '</b> дарит: <b>' + escapeHtml(db.draw[k]) + '</b></div>').join('')
     : '<p class="hint">Жеребьёвка не проводилась.</p>';
 }
-function sendDrawEmails(silent){
+function sendDrawEmails(){
   const db = loadDB();
   const givers = Object.keys(db.draw || {});
-  if (!givers.length){ if (!silent) showToast('Сначала проведите жеребьёвку'); return; }
+  if (!givers.length) return showToast('Сначала проведите жеребьёвку');
   const withEmail = givers.filter(n => db.users[n] && db.users[n].email);
-  if (!withEmail.length){ if (!silent) showToast('Ни у кого не указан email — пусть заполнят в профиле'); return; }
+  if (!withEmail.length) return showToast('Ни у кого не указан email — пусть заполнят в профиле');
   fetch(API_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:'notify', data: JSON.parse(JSON.stringify(db)) }) });
-  showToast('Письма с миссией уходят на почту: ' + withEmail.length);
+  showToast('Письма уходят: ' + withEmail.length);
 }
 function renderVkStatus(){
   const box = document.getElementById('vkStatusBlock');
   if (!box) return;
   if (!vkStatus || !vkStatus.per){
-    box.innerHTML = '<p class="hint">VK-рассылка запускается вручную кнопками ниже (или вручит через «Скопировать и открыть чат VK»). Отчёт об автоп рассылке появится здесь, когда в скрипте будет указан токен сообщества.</p>';
+    box.innerHTML = '<p class="hint">Статус VK-рассылки появится здесь после первой отправки — обновится сам.</p>';
     return;
   }
   const rows = Object.keys(vkStatus.per).map(g => {
@@ -937,7 +935,11 @@ function renderVkStatus(){
       ? '<div class="pair-line">✅ <b>' + escapeHtml(g) + '</b> — сообщение доставлено в личку</div>'
       : '<div class="pair-line">⚠️ <b>' + escapeHtml(g) + '</b> — не ушло: ' + escapeHtml(String(s.error || 'ошибка')) + '</div>';
   }).join('');
-  box.innerHTML = '<p class="hint">Отчёт VK-рассылки от ' + escapeHtml(vkStatus.time || '') + ':</p>' + rows;
+  const failedCount = Object.values(vkStatus.per).filter(s => !s.ok).length;
+  const hint = failedCount
+    ? '<p class="hint">Не ушедшим чаще всего нужно нажать «Разрешить сообщения» в группе — после этого запустите рассылку повторно.</p>'
+    : '<p class="hint">Все доставлены! 🎉</p>';
+  box.innerHTML = '<p class="hint">Отчёт VK-рассылки от ' + escapeHtml(vkStatus.time || '') + ':</p>' + rows + hint;
 }
 function vkEsc(name){ return String(name).replace(/[^a-zA-Zа-яА-Я0-9]/g, '_'); }
 function buildMessage(giver, recipient, db){
@@ -1001,16 +1003,17 @@ function runDraw(){
   const draw = {};
   for (let i = 0; i < names.length; i++) draw[shuffled[i]] = shuffled[(i + 1) % names.length];
   saveDraw(draw);
-  showMsg('drawMsg','Жеребьёвка проведена и сохранена в облако. Письма с миссией уже уходят на почту всем, у кого указан email. Блок «Твоя миссия» у участников наполнится сам: кому дарить, адрес ПВЗ и вишлист подопечного.', true);
+  showMsg('drawMsg','Жеребьёвка проведена и сохранена в облако (отдельной командой — вишлисты её не затрут). Письма с миссией уходят на почту сами тем, у кого он указан. VK-сообщения — кнопкой «Скопировать и открыть чат VK» в карточке «Уведомления Санте»', true);
   renderAdmin(); renderNotify(loadDB());
-  sendDrawEmails(true);
+  sendDrawEmails();
 }
 function resetDraw(){
   const db = loadDB();
-  if (!Object.keys(db.draw || {}).length) return showMsg('drawMsg','Жеребьёвка и так не проводилась', false);
+  if (!Object.keys(db.draw).length) return showMsg('drawMsg','Жеребьёвка и так не проводилась', false);
   if (!confirm('Сбросить результаты жеребьёвки?')) return;
   saveDraw({});
-  showMsg('drawMsg','Результаты сброшены. Можно тасовать заново', true);
+  try { localStorage.removeItem('missionBackup'); } catch(e){}
+  showMsg('drawMsg','Результаты сброшены и в облаке тоже. Можно тасовать заново', true);
   renderAdmin(); renderNotify(loadDB());
   showToast('Результаты жеребьёвки сброшены');
 }
