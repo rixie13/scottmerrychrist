@@ -82,8 +82,8 @@ input[type="password"]{padding-right:46px}
 <div class="top-garland" id="garland"></div>
 <div id="snowfield"></div>
 <div class="wrap">
-  <h1>Тайный Санта</h1>
-  <div class="sub">HAPPY NEW YEAR SCOTTERSON</div>
+  <h1>HAPPY NEW YEAR SCOTTERSON</h1>
+  <div class="sub">Тайный Санта</div>
   <div class="top-line"><div class="countdown" id="countdown"></div></div>
 
   <div id="authScreen">
@@ -108,7 +108,7 @@ input[type="password"]{padding-right:46px}
         <label>Повтори пароль</label>
         <input id="regPass2" type="password" placeholder="Ещё раз">
         <div id="regMsg" class="msg"></div>
-        <button onclick="doRegister()">Зарегистрироваться 🎄</button>
+        <button onclick="doRegister()">Зарегистрироваться</button>
       </div>
     </div>
   </div>
@@ -382,7 +382,6 @@ function fillProfile(){
   $('pfMp').value = u.mp || 'Wildberries';
   if(document.activeElement!==$('pfAddr')) $('pfAddr').value = u.addr||'';
   if(document.activeElement!==$('pfVk')) $('pfVk').value = u.vk||'';
-  if(document.activeElement!==$('pfEmail')) $('pfEmail').value = u.email||'';
 }
 function saveProfile(showMsg){
   const u = dbCache.users[currentUser.name];
@@ -390,7 +389,6 @@ function saveProfile(showMsg){
   u.mp = $('pfMp').value;
   u.addr = $('pfAddr').value.trim();
   u.vk = normVk($('pfVk').value);
-  u.email = $('pfEmail').value.trim();
   touch(currentUser.name);
   saveLocal(); schedulePush();
   if(showMsg){ const m=$('pfMsg'); m.className='msg ok'; m.textContent='Профиль сохранён ✓'; setTimeout(()=>m.className='msg',2500); }
@@ -750,7 +748,6 @@ if(currentUser){
 $('pfMp').addEventListener('change', ()=>saveProfile(false));
 $('pfAddr').addEventListener('change', ()=>saveProfile(false));
 $('pfVk').addEventListener('change', ()=>saveProfile(false));
-$('pfEmail').addEventListener('change', ()=>saveProfile(false));
 </script>
 <script>
 (function addEyeToggles(){
