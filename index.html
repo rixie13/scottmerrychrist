@@ -487,7 +487,7 @@ function adminTab(n, el){
 }
 function renderAdmin(){
   if(!currentUser || !currentUser.admin) return;
-  renderAllWishes(); renderDraw(); renderNotify(); renderVkStatus();
+  renderAllWishes(); renderDraw(); renderNotify();
 }
 let admNames = [];
 function renderAllWishes(){
@@ -597,8 +597,7 @@ function runDraw(){
   dbCache.drawVersion = (dbCache.drawVersion||0) + 1;
   saveLocal(); pushDraw();
   renderAdmin(); 
-  toast('Жеребьёвка готова! Рассылаю письма...');
-  sendDrawEmails(true);
+  toast('Жеребьёвка готова!');
 }
 function resetDraw(){
   if(!confirm('Сбросить жеребьёвку? Пары исчезнут у всех участников.')) return;
