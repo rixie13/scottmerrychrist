@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Тайный Санта</title>
+<title>🎄Тайный Санта</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 :root{--gold:#f5c95c;--gold-soft:#ffe9b8;--accent:#8fc4ff;--green:#9df0c6;--red:#ff9aa5;--text:#eef2fa;--muted:#9aa8c7}
@@ -93,7 +93,7 @@ small.msgline{display:block;color:var(--muted);font-size:.82em;margin-top:10px}
         <label>Пароль</label>
         <input id="loginPass" type="password" placeholder="Твой пароль" onkeydown="if(event.key==='Enter')doLogin()">
         <div id="loginMsg" class="msg"></div>
-        <button onclick="doLogin()">Войти 🎅</button>
+        <button onclick="doLogin()">Войти</button>
       </div>
       <div id="authReg" class="hidden">
         <label>Имя участника</label>
@@ -131,7 +131,7 @@ small.msgline{display:block;color:var(--muted);font-size:.82em;margin-top:10px}
         <label>Email для письма от Санты</label>
         <input id="pfEmail" placeholder="почта@пример.ру">
         <div id="pfMsg" class="msg"></div>
-        <div class="btn-row"><button onclick="saveProfile(true)">Сохранить профиль 💾</button></div>
+        <div class="btn-row"><button onclick="saveProfile(true)">Сохранить профиль</button></div>
         <p class="hint">Профиль сохраняется автоматически при изменении полей, кнопка — для верности. Адрес ПВЗ и ссылка ВК увидит твой тайный Санта.</p>
       </div>
 
@@ -145,12 +145,12 @@ small.msgline{display:block;color:var(--muted);font-size:.82em;margin-top:10px}
         <input id="wPic" placeholder="https://... (можно пропустить)">
         <label>Комментарий / пожелание</label>
         <textarea id="wNote" rows="2" placeholder="Размер, цвет, оттенок — всё, что поможет Санте"></textarea>
-        <button onclick="addWish()">Добавить в вишлист ✨</button>
+        <button onclick="addWish()">Добавить в вишлист</button>
         <div id="myWishes"></div>
       </div>
 
       <div class="card mission">
-        <h2>🎄 Твоя миссия</h2>
+        <h2>Твоя миссия</h2>
         <div id="missionBlock"></div>
       </div>
 
@@ -159,7 +159,8 @@ small.msgline{display:block;color:var(--muted);font-size:.82em;margin-top:10px}
 
     <div id="adminScreen" class="hidden">
       <div class="card">
-        <h2>👑 Админ-панель</h2>
+        <h2>Админ-адольф
+        </h2>
         <p class="hint">Здесь видно всех участников: пароли, ПВЗ, ВК, почту, пары и вишлисты. Изменения улетают в облако автоматически.</p>
       </div>
       <div class="tabs">
@@ -179,7 +180,7 @@ small.msgline{display:block;color:var(--muted);font-size:.82em;margin-top:10px}
       <div id="adminTab1" class="hidden card">
         <h2>Жеребьёвка</h2>
         <div class="btn-row">
-          <button onclick="runDraw()">Тасовать шапки! 🎩</button>
+          <button onclick="runDraw()">Провести жеребьёвки</button>
           <button class="ghost" onclick="resetDraw()">Сбросить результаты</button>
         </div>
         <p class="hint">После тасовки письма с миссией уходят на почту автоматически. Сброс стирает пары у всех — уведомления о сбросе участникам не уходят.</p>
@@ -198,7 +199,7 @@ small.msgline{display:block;color:var(--muted);font-size:.82em;margin-top:10px}
   </div>
 
   <footer>HAPPY NEW YEAR SCOTTERSON</footer>
-  <p class="hint" style="text-align:center">🎵 Музыка играет по клику на гирлянду</p>
+  <p class="hint" style="text-align:center">Музыка играет по клику на гирлянду</p>
 </div>
 <div id="toast"></div>
 <script>
@@ -343,7 +344,7 @@ function doRegister(){
   saveLocal(); schedulePush();
   currentUser = {name:name, admin:false};
   saveSession(); enterApp();
-  toast('Регистрация готова! Заполни профиль 🎄');
+  toast('Регистрация готова! Заполни профиль');
 }
 function doLogout(){
   currentUser = null; saveSession();
@@ -359,10 +360,10 @@ function enterApp(){
   $('userScreen').classList.toggle('hidden', !!currentUser.admin);
   $('adminScreen').classList.toggle('hidden', !currentUser.admin);
   if(currentUser.admin){
-    $('helloTitle').textContent = '👑 Админ-панель';
+    $('helloTitle').textContent = 'Админ-панель';
     renderAdmin();
   } else {
-    $('helloTitle').textContent = '🎁 Привет, ' + currentUser.name + '!';
+    $('helloTitle').textContent = 'Привет, ' + currentUser.name + '!';
     fillProfile(); renderWishes(); renderMission();
   }
   syncNow();
@@ -504,13 +505,13 @@ function renderAllWishes(){
     const pair = (dbCache.draw && dbCache.draw[n]) || '';
     const vk = u.vk ? '<a href="'+esc(u.vk)+'" target="_blank" rel="noopener">'+esc(u.vk)+'</a>' : '<b>не указан</b>';
     h += '<div class="card" style="padding:18px;margin-bottom:14px">'
-      + '<h3 class="user">👤 '+esc(n)+' · <span class="adm-pass">пароль: '+esc(u.pass)+'</span></h3>'
+      + '<h3 class="user"> '+esc(n)+' · <span class="adm-pass">пароль: '+esc(u.pass)+'</span></h3>'
       + '<div class="uinfo">'
       + 'Маркетплейс: <b>'+esc(u.mp)+'</b><br>'
       + 'Адрес (ПВЗ): <b>'+esc(u.addr || 'не указан')+'</b><br>'
       + 'VK: '+vk+'<br>'
       + 'Email: <b>'+esc(u.email || 'не указан')+'</b><br>'
-      + 'Пара: '+(pair ? '<span class="pair-chip">🎁 '+esc(pair)+'</span>' : '<b>не назначена</b>')
+      + 'Пара: '+(pair ? '<span class="pair-chip"> '+esc(pair)+'</span>' : '<b>не назначена</b>')
       + '</div>'
       + '<hr style="margin:14px 0">'
       + (u.wishes.length ? wishItemsHtml(u.wishes,false) : '<p class="hint">вишлист пуст — участник ещё ничего не добавил</p>')
@@ -600,7 +601,7 @@ function runDraw(){
   dbCache.drawVersion = (dbCache.drawVersion||0) + 1;
   saveLocal(); pushDraw();
   renderAdmin(); 
-  toast('Жеребьёвка готова! Рассылаю письма... 📬');
+  toast('Жеребьёвка готова! Рассылаю письма...');
   sendDrawEmails(true);
 }
 function resetDraw(){
@@ -617,7 +618,7 @@ function renderDraw(){
   const keys = Object.keys(dbCache.draw||{});
   if(!keys.length){ box.innerHTML = '<p class="hint">Пары ещё не назначены. Нажми «Тасовать шапки!»</p>'; return; }
   let h = '<hr>';
-  keys.forEach(k=>{ h += '<p style="margin:6px 0">🎁 <b>'+esc(k)+'</b> → '+esc(dbCache.draw[k])+'</p>'; });
+  keys.forEach(k=>{ h += '<p style="margin:6px 0"> <b>'+esc(k)+'</b> → '+esc(dbCache.draw[k])+'</p>'; });
   box.innerHTML = h;
 }
 
@@ -629,7 +630,7 @@ function sendDrawEmails(auto){
     if(j && j.ok){
       const rep = 'Письма: отправлено ' + (j.sent||0) + ', без почты ' + (j.skipped||0) + (j.errors&&j.errors.length ? ', ошибок ' + j.errors.length : '') + ' · ' + new Date().toLocaleString('ru-RU');
       dbCache.vkreport = rep; saveLocal(); renderVkStatus();
-      toast(auto ? 'Письма с миссией разосланы 📬' : 'Письма разосланы повторно 📬');
+      toast(auto ? 'Письма с миссией разосланы' : 'Письма разосланы повторно');
     } else {
       toast('Не удалось разослать письма — проверь интернет или деплой скрипта');
     }
@@ -638,11 +639,11 @@ function sendDrawEmails(auto){
 function renderVkStatus(){
   const box = $('vkStatusBlock');
   if(!box) return;
-  box.innerHTML = dbCache.vkreport ? '<div class="notice">📨 '+esc(dbCache.vkreport)+'</div>' : '';
+  box.innerHTML = dbCache.vkreport ? '<div class="notice"> '+esc(dbCache.vkreport)+'</div>' : '';
 }
 function missionMessage(santa, target){
   const t = dbCache.users[target] || ensureUser(null);
-  let msg = '🎅 Тайный Санта · миссия для ' + santa + '\n\n';
+  let msg = 'Тайный Санта · миссия для ' + santa + '\n\n';
   msg += 'Ты тайный Санта для: ' + target + '\n';
   msg += 'Маркетплейс: ' + (t.mp||'Wildberries') + '\n';
   msg += 'Адрес ПВЗ: ' + (t.addr||'не указан') + '\n';
@@ -662,7 +663,7 @@ function renderNotify(){
   keys.forEach((k,i)=>{
     const s = dbCache.users[k];
     const vkBtn = (s && s.vk) ? '<button class="ghost" onclick="copyVkMsg('+i+')">Скопировать и открыть чат VK</button>' : '<button class="ghost" onclick="copyVkMsg('+i+')">Скопировать сообщение</button>';
-    h += '<div class="card" style="padding:14px;margin-top:12px"><b>🎁 '+esc(k)+'</b> → '+esc(dbCache.draw[k])+'<div class="btn-row">'+vkBtn+'</div></div>';
+    h += '<div class="card" style="padding:14px;margin-top:12px"><b> '+esc(k)+'</b> → '+esc(dbCache.draw[k])+'<div class="btn-row">'+vkBtn+'</div></div>';
   });
   box.innerHTML = h;
 }
@@ -722,7 +723,7 @@ function makeGarland(){
 }
 let audioEl = null;
 function toggleMusic(){
-  if(!MUSIC_URL){ toast('Впиши прямую ссылку на музыку в MUSIC_URL в начале кода 🎵'); return; }
+  if(!MUSIC_URL){ toast('aespa - Jingle Bell Rock.mp3', 'Mariah Carey - All I Want For Christmas Is You.mp3'); return; }
   if(!audioEl){ audioEl = new Audio(MUSIC_URL); audioEl.loop = true; }
   if(audioEl.paused){ audioEl.play().then(markPlaying).catch(()=>toast('Браузер не дал включить звук — нажми ещё раз')); }
   else { audioEl.pause(); markPlaying(); }
