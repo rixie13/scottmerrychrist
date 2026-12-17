@@ -189,9 +189,6 @@ input[type="password"]{padding-right:46px}
       </div>
       <div class="card">
         <h2>Уведомления Санте</h2>
-        <div class="btn-row"><button onclick="sendDrawEmails(false)">Разослать письма на почту ещё раз</button></div>
-        <p class="hint">Письмо с новогодним дизайном уйдёт на email каждому, у кого он указан в профиле. Это повторная отправка — сразу после «Тасовать шапки!» письма уходят сами. VK-сообщения отправляются вручную: ниже у каждой пары есть кнопка «Скопировать и открыть чат VK».</p>
-        <hr>
         <div id="vkStatusBlock"></div>
         <div id="notifyBlock"></div>
       </div>
@@ -621,25 +618,6 @@ function renderDraw(){
   box.innerHTML = h;
 }
 
-/* ---------- Уведомления ---------- */
-function sendDrawEmails(auto){
-  const keys = Object.keys(dbCache.draw||{});
-  if(!keys.length){ toast('Сначала проведи жеребьёвку'); return; }
-  post({action:'sendemails', users:dbCache.users, draw:dbCache.draw}, j=>{
-    if(j && j.ok){
-      const rep = 'Письма: отправлено ' + (j.sent||0) + ', без почты ' + (j.skipped||0) + (j.errors&&j.errors.length ? ', ошибок ' + j.errors.length : '') + ' · ' + new Date().toLocaleString('ru-RU');
-      dbCache.vkreport = rep; saveLocal(); renderVkStatus();
-      toast(auto ? 'Письма с миссией разосланы' : 'Письма разосланы повторно');
-    } else {
-      toast('Не удалось разослать письма — проверь интернет или деплой скрипта');
-    }
-  });
-}
-function renderVkStatus(){
-  const box = $('vkStatusBlock');
-  if(!box) return;
-  box.innerHTML = dbCache.vkreport ? '<div class="notice"> '+esc(dbCache.vkreport)+'</div>' : '';
-}
 function missionMessage(santa, target){
   const t = dbCache.users[target] || ensureUser(null);
   let msg = 'Тайный Санта · миссия для ' + santa + '\n\n';
