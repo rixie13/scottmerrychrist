@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>🎄Тайный Санта</title>
+<title>Тайный Санта</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 :root{--gold:#f5c95c;--gold-soft:#ffe9b8;--accent:#8fc4ff;--green:#9df0c6;--red:#ff9aa5;--text:#eef2fa;--muted:#9aa8c7}
@@ -71,6 +72,10 @@ footer{text-align:center;color:#5a6588;font-size:.85em;margin:30px 0 10px;letter
 .uinfo a{color:var(--accent);word-break:break-all}
 small.msgline{display:block;color:var(--muted);font-size:.82em;margin-top:10px}
 @media(max-width:640px){.card{padding:20px}.wrap{padding:14px}}
+.pass-wrap{position:relative}
+.pass-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;margin:0;padding:4px;cursor:pointer;line-height:0;z-index:2;box-shadow:none}
+.pass-toggle:hover{filter:brightness(1.2);transform:translateY(-50%)}
+input[type="password"]{padding-right:46px}
 </style>
 </head>
 <body>
@@ -121,15 +126,11 @@ small.msgline{display:block;color:var(--muted);font-size:.82em;margin-top:10px}
         <select id="pfMp">
           <option>Wildberries</option>
           <option>Ozon</option>
-          <option>Яндекс Маркет</option>
-          <option>Другой</option>
         </select>
         <label>Адрес пункта выдачи (ПВЗ)</label>
         <textarea id="pfAddr" rows="2" placeholder="Город, улица, номер ПВЗ"></textarea>
         <label>Ссылка на ВКонтакте</label>
         <input id="pfVk" placeholder="https://vk.com/id...">
-        <label>Email для письма от Санты</label>
-        <input id="pfEmail" placeholder="почта@пример.ру">
         <div id="pfMsg" class="msg"></div>
         <div class="btn-row"><button onclick="saveProfile(true)">Сохранить профиль</button></div>
         <p class="hint">Профиль сохраняется автоматически при изменении полей, кнопка — для верности. Адрес ПВЗ и ссылка ВК увидит твой тайный Санта.</p>
@@ -717,20 +718,10 @@ function makeGarland(){
     b.style.top = (10 + (i%2?26:0))+'px';
     b.style.background = colors[i%colors.length];
     b.style.color = colors[i%colors.length];
-    b.onclick = toggleMusic;
     g.appendChild(b);
   }
 }
-let audioEl = null;
-function toggleMusic(){
-  if(!MUSIC_URL){ toast('aespa - Jingle Bell Rock.mp3', 'Mariah Carey - All I Want For Christmas Is You.mp3'); return; }
-  if(!audioEl){ audioEl = new Audio(MUSIC_URL); audioEl.loop = true; }
-  if(audioEl.paused){ audioEl.play().then(markPlaying).catch(()=>toast('Браузер не дал включить звук — нажми ещё раз')); }
-  else { audioEl.pause(); markPlaying(); }
-}
-function markPlaying(){
-  document.querySelectorAll('.bulb').forEach(b=>b.classList.toggle('playing', audioEl && !audioEl.paused));
-}
+
 function countdown(){
   const now = new Date();
   let ny = new Date(now.getFullYear()+1, 0, 1);
@@ -760,6 +751,31 @@ $('pfMp').addEventListener('change', ()=>saveProfile(false));
 $('pfAddr').addEventListener('change', ()=>saveProfile(false));
 $('pfVk').addEventListener('change', ()=>saveProfile(false));
 $('pfEmail').addEventListener('change', ()=>saveProfile(false));
+</script>
+<script>
+(function addEyeToggles(){
+  const EYE_OPEN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffe9b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_SHUT = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5c95c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+  document.querySelectorAll('input[type="password"]').forEach(inp => {
+    if (inp.closest('.pass-wrap')) return; // глазок уже есть — не дублируем
+    const wrap = document.createElement('div');
+    wrap.className = 'pass-wrap';
+    inp.parentNode.insertBefore(wrap, inp);
+    wrap.appendChild(inp);
+    const eye = document.createElement('button');
+    eye.type = 'button';
+    eye.className = 'pass-toggle';
+    eye.innerHTML = EYE_OPEN;
+    eye.title = 'Показать/скрыть пароль';
+    eye.setAttribute('aria-label', 'Показать или скрыть пароль');
+    eye.onclick = () => {
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      eye.innerHTML = show ? EYE_SHUT : EYE_OPEN;
+    };
+    wrap.appendChild(eye);
+  });
+})();
 </script>
 </body>
 </html>
