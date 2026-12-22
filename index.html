@@ -232,9 +232,10 @@ function normalizeDb(d){
   return d;
 }
 function ensureUser(u){
-  if(!u || typeof u!=='object') return {pass:'',mp:'Wildberries',addr:'',vk:'',email:'',wishes:[],upd:0};
+  if(!u || typeof u!=='object') return {pass:'',mp:'Wildberries',addr:'',vk:'',email:'',wishes:[],upd:0,reg:0};
   u.pass=u.pass||''; u.mp=u.mp||'Wildberries'; u.addr=u.addr||''; u.vk=u.vk||''; u.email=u.email||'';
   u.wishes=Array.isArray(u.wishes)?u.wishes:[]; u.upd=u.upd||0;
+  u.reg=u.reg||0;
   return u;
 }
 function saveLocal(){ try{ localStorage.setItem(DB_KEY, JSON.stringify(dbCache)); }catch(e){} }
@@ -286,13 +287,21 @@ function applyCloud(data){
     Object.keys(cloudUsers).forEach(n=>names[n]=1);
     Object.keys(dbCache.users).forEach(n=>names[n]=1);
     for(const n in names){
-      if(dbCache.deleted[n] || cloudDel[n]) continue;
+      const delT = Math.max(dbCache.deleted[n]||0, cloudDel[n]||0);
       const a = dbCache.users[n], b = cloudUsers[n] ? ensureUser(cloudUsers[n]) : null;
+      if(delT){
+        const cand = (a && (a.reg||a.upd||0) > delT) ? a : ((b && (b.reg||b.upd||0) > delT) ? b : null);
+        if(cand){ merged[n] = cand; delete dbCache.deleted[n]; }
+        continue;
+      }
       if(a && b) merged[n] = (b.upd||0) >= (a.upd||0) ? b : a;
       else merged[n] = a || b;
     }
     dbCache.users = merged;
-    for(const n in cloudDel){ dbCache.deleted[n] = cloudDel[n]; }
+    for(const n in cloudDel){
+      if(dbCache.users[n] && (dbCache.users[n].reg||0) > cloudDel[n]) continue;
+      dbCache.deleted[n] = cloudDel[n];
+    }
     saveLocal();
   }
   const cv = data.drawVersion || 0;
@@ -319,7 +328,7 @@ function doLogin(){
   const m = $('loginMsg'); m.className='msg';
   if(!name || !pass){ m.className='msg err'; m.textContent='Заполни имя и пароль'; return; }
   if(name===ADMIN_LOGIN){
-    if(pass===ADMIN_PASSWORD){ currentUser={name:'Админ', admin:true}; saveSession(); enterApp(); return; }
+    if(pass===ADMIN_PASSWORD){currentUser = {name:name, admin:false, reg: u.reg||0}; saveSession(); enterApp(); return; }
     m.className='msg err'; m.textContent='Неверный пароль админа'; return;
   }
   const u = dbCache.users[name];
@@ -337,13 +346,16 @@ function doRegister(){
   if(p1.length<3){ m.className='msg err'; m.textContent='Пароль от 3 символов'; return; }
   if(p1!==p2){ m.className='msg err'; m.textContent='Пароли не совпадают'; return; }
   if(dbCache.users[name]){ m.className='msg err'; m.textContent='Такое имя уже есть — попробуй другое или войди'; return; }
-  dbCache.users[name] = {pass:p1, mp:'Wildberries', addr:'', vk:'', email:'', wishes:[], upd:Date.now()};
-  delete dbCache.deleted[name];
+  const now = Date.now();
+  dbCache.users[name] = {pass:p1, mp:'Wildberries', addr:'', vk:'', email:'', wishes:[], reg: now, upd: now};
+  delete dbCache.deleted[name]; // имя свободно: регистрация после удаления сильнее надгробия
+  const mb = missionBackup(); delete mb[name]; saveMissionBackup(mb);
   saveLocal(); schedulePush();
-  currentUser = {name:name, admin:false};
+  currentUser = {name:name, admin:false, reg: now};
   saveSession(); enterApp();
   toast('Регистрация готова! Заполни профиль');
 }
+
 function doLogout(){
   currentUser = null; saveSession();
   $('appScreen').classList.add('hidden');
@@ -368,9 +380,25 @@ function enterApp(){
 }
 function refreshScreens(){
   if(!currentUser) return;
-  if(currentUser.admin){ renderAdmin(); }
-  else { fillProfile(); renderWishes(); renderMission(); }
+  if(currentUser.admin){ renderAdmin(); return; }
+  const u = dbCache.users[currentUser.name];
+  if(!u){
+    currentUser = null; saveSession();
+    $('appScreen').classList.add('hidden');
+    $('authScreen').classList.remove('hidden');
+    toast('Аккаунт удалён админом — зарегистрируйтесь заново');
+    return;
+  }
+  if(currentUser.reg !== undefined && (u.reg||0) !== currentUser.reg){
+    currentUser = null; saveSession();
+    $('appScreen').classList.add('hidden');
+    $('authScreen').classList.remove('hidden');
+    toast('Аккаунт создан заново — войдите с новым паролем');
+    return;
+  }
+  fillProfile(); renderWishes(); renderMission();
 }
+
 
 /* ---------- Профиль ---------- */
 function fillProfile(){
@@ -547,6 +575,7 @@ function delUser(i){
   }
   dbCache.drawVersion = (dbCache.drawVersion||0) + 1;
   saveLocal(); schedulePush(); pushDraw();
+  const mb = missionBackup(); delete mb[name]; saveMissionBackup(mb);
   renderAdmin();
 }
 function clearAllWishes(){
