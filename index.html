@@ -338,6 +338,7 @@ function doRegister(){
   if(p1!==p2){ m.className='msg err'; m.textContent='Пароли не совпадают'; return; }
   if(dbCache.users[name]){ m.className='msg err'; m.textContent='Такое имя уже есть — попробуй другое или войди'; return; }
   dbCache.users[name] = {pass:p1, mp:'Wildberries', addr:'', vk:'', email:'', wishes:[], upd:Date.now()};
+  delete dbCache.deleted[name];
   saveLocal(); schedulePush();
   currentUser = {name:name, admin:false};
   saveSession(); enterApp();
@@ -395,7 +396,8 @@ function saveProfile(showMsg){
 function addWish(){
   const name = $('wName').value.trim();
   if(!name){ toast('Напиши, что хочешь получить'); return; }
-  const u = dbCache.users[currentUser.name];
+  let u = dbCache.users[currentUser.name];
+  if(!u){ u = ensureUser({}); dbCache.users[currentUser.name] = u; saveLocal(); schedulePush(); }
   u.wishes.push({n:name, l:$('wLink').value.trim(), p:$('wPic').value.trim(), c:$('wNote').value.trim()});
   touch(currentUser.name); saveLocal(); schedulePush();
   $('wName').value=''; $('wLink').value=''; $('wPic').value=''; $('wNote').value='';
