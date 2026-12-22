@@ -327,14 +327,14 @@ function doLogin(){
   const pass = $('loginPass').value;
   const m = $('loginMsg'); m.className='msg';
   if(!name || !pass){ m.className='msg err'; m.textContent='Заполни имя и пароль'; return; }
-  if(name===ADMIN_LOGIN){
-    if(pass===ADMIN_PASSWORD){currentUser = {name:name, admin:false, reg: u.reg||0}; saveSession(); enterApp(); return; }
+if(name===ADMIN_LOGIN){
+    if(pass===ADMIN_PASSWORD){ currentUser = {name:'Админ', admin:true}; saveSession(); enterApp(); return; }
     m.className='msg err'; m.textContent='Неверный пароль админа'; return;
-  }
+}
   const u = dbCache.users[name];
   if(!u){ m.className='msg err'; m.textContent='Такого имени нет — зарегистрируйся!'; return; }
   if(u.pass !== pass){ m.className='msg err'; m.textContent='Неверный пароль'; return; }
-  currentUser = {name:name, admin:false};
+  currentUser = {name:name, admin:false, reg: u.reg||0};
   saveSession(); enterApp();
 }
 function doRegister(){
